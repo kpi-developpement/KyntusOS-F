@@ -34,7 +34,9 @@ public class ContestationController {
     public ResponseEntity<byte[]> generate(
             @RequestParam("fichierGlobal") MultipartFile fichierGlobal,
             @RequestParam("fichierFacture") MultipartFile fichierFacture,
-            @RequestParam(value = "fichierCa", required = false) MultipartFile fichierCa) {
+            @RequestParam(value = "fichierCa", required = false) MultipartFile fichierCa,
+            @RequestParam(value = "fichierEtatVf", required = false) MultipartFile fichierEtatVf,
+            @RequestParam(value = "typeFacture", required = false, defaultValue = "KYNTUS") String typeFacture) {
 
         boolean acquired;
         try {
@@ -52,16 +54,19 @@ public class ContestationController {
             System.out.println("⚖️ [CONTESTATION] Début du traitement...");
             IOUtils.setByteArrayMaxOverride(300_000_000);
 
-            ContestationService.Result r = service.generate(fichierGlobal, fichierFacture, fichierCa);
+            boolean tisseo = ContestationService.TYPE_TISSEO.equalsIgnoreCase(typeFacture);
+            ContestationService.Result r = service.generate(fichierGlobal, fichierFacture, fichierCa, fichierEtatVf,
+                    tisseo ? ContestationService.TYPE_TISSEO : ContestationService.TYPE_KYNTUS);
 
-            String name = "Contestation_" + LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")) + ".xlsx";
+            String name = (tisseo ? "Contestation_Tisseo_" : "Contestation_Kyntus_") + LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")) + ".xlsx";
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
             headers.setContentDispositionFormData("attachment", name);
             headers.add("X-Contestation-Stats", "lignes=" + r.lignes() + ";ras=" + r.ras()
                     + ";anomalies=" + r.anomalies() + ";aCompleter=" + r.aCompleter()
                     + ";sansFacture=" + r.sansFacture() + ";sansCa=" + r.sansCa()
-                    + ";multiVersions=" + r.multiVersions());
+                    + ";multiVersions=" + r.multiVersions()
+                    + ";nokDech=" + r.nokDech() + ";tvcNok=" + r.tvcNok());
             headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, "X-Contestation-Stats, Content-Disposition");
 
             System.out.println("✅ [CONTESTATION] " + r.lignes() + " EPS en "

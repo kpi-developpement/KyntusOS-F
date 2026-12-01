@@ -28,6 +28,9 @@ import java.util.regex.Pattern;
  *   2. FACTURE : INST, MES, MATERIEL, SUPPORT, LOGISTIQUE, GOULOTTE, TOTAL, Diff (montants dyalna).
  *   3. CA      : Type d'installation validé par la CA, Typologie PBO-PTO validée par la CA,
  *                Typologie PBO-PTO déclarée par le technicien, Statut du RDV.
+ *   4. ETAT VF : EPS + ETAT VF (OK ou NOK) -> complète la colonne TVC.
+ *
+ * Kyntus : identifiants EPS-xxxx ; Tisseo : identifiants LOR-xxxx (même logique).
  *
  * Règles :
  *   - Vr : ch7al mn mera l-EPS ja f EN_ATTENTE_VALIDATION_PARTENAIRE f l-global
@@ -43,7 +46,22 @@ import java.util.regex.Pattern;
 public class ContestationService {
 
     public static final String ETAT_EAVP = "EN_ATTENTE_VALIDATION_PARTENAIRE";
+    public static final String TYPE_KYNTUS = "KYNTUS";
+    public static final String TYPE_TISSEO = "TISSEO";
     private static final Pattern EPS_PATTERN = Pattern.compile("EPS-\\d+", Pattern.CASE_INSENSITIVE);
+    private static final Pattern LOR_PATTERN = Pattern.compile("LOR-\\d+", Pattern.CASE_INSENSITIVE);
+
+    // ---------- Règle NOK_DECH ----------
+    static final String NOK_DECH = "NOK_DECH";
+    static final String NOK_INIT_EXIST = "NOK_INIT_EXIST";
+    static final String NOK_EMUT = "NOK_EMUT";
+    static final String ACTION_CONTESTER = "Contester";
+    static final String COMMENT_HORS_DECH = "Contestable - Hors NOK_DECH";
+    /** Facture 3 des dossiers NOK_DECH : INST et MATERIEL fixés, SUPPORT remis à 0. */
+    static final double DECH_INST = 67.0;
+    static final double DECH_MATERIEL = 1.46;
+    static final String TVC_NOK = "NOK";
+    static final String TVC_NOK_TYPOLOGIE = "TVC NOK ( Typologie )";
     private static final Pattern PERIODE_PATTERN = Pattern.compile("(\\d{4})\\D{0,3}(\\d{1,2})");
     private static final int HEADER_SCAN_ROWS = 25;
 
@@ -53,10 +71,11 @@ public class ContestationService {
     private static final Map<String, String[]> GLOBAL_COLS = new LinkedHashMap<>();
     private static final Map<String, String[]> FACTURE_COLS = new LinkedHashMap<>();
     private static final Map<String, String[]> CA_COLS = new LinkedHashMap<>();
+    private static final Map<String, String[]> ETATVF_COLS = new LinkedHashMap<>();
     private static final String[] KEY_ALIASES = {
             "idintervention", "intervention", "eps", "ideps", "numeroeps", "refeps",
             "iddossier", "dossier", "numerodossier", "ndossier", "nodossier", "referencedossier",
-            "reference", "ref", "referenceintervention"
+            "reference", "ref", "referenceintervention", "lor", "idlor", "numerolor"
     };
 
     static {
@@ -91,20 +110,35 @@ public class ContestationService {
         CA_COLS.put("Typologie PBO-PTO validée par la CA", new String[]{"typologiepboptovalideeparlaca"});
         CA_COLS.put("Typologie PBO-PTO déclarée par le technicien", new String[]{"typologiepboptodeclareeparletechnicien"});
         CA_COLS.put("Statut du RDV", new String[]{"statutdurdv"});
+
+        ETATVF_COLS.put("ETAT VF", new String[]{"etatvfokounok", "etatvfoknok", "etatvf"});
     }
 
     /** Résultat : le fichier + quelques compteurs pour le front. */
     public record Result(byte[] bytes, int lignes, int ras, int anomalies, int aCompleter,
-                         int sansFacture, int sansCa, int multiVersions) {
+                         int sansFacture, int sansCa, int multiVersions, int nokDech, int tvcNok) {
+    }
+
+    /** Décision par dossier : Anomalie + Commentaire Actuel + ACTION (+ tarif NOK_DECH ou non). */
+    record Decision(String anomalie, String commentaire, String action, boolean nokDech) {
     }
 
     // =====================================================================
     // ENTRY POINT
     // =====================================================================
     public Result generate(MultipartFile global, MultipartFile facture, MultipartFile ca) throws Exception {
-        Table g = readTable(global, GLOBAL_COLS, "GLOBAL");
-        Table f = readTable(facture, FACTURE_COLS, "FACTURE");
-        Table c = (ca == null || ca.isEmpty()) ? null : readTable(ca, CA_COLS, "CA");
+        return generate(global, facture, ca, null, TYPE_KYNTUS);
+    }
+
+    public Result generate(MultipartFile global, MultipartFile facture, MultipartFile ca,
+                           MultipartFile etatVf, String type) throws Exception {
+        Pattern idPattern = TYPE_TISSEO.equalsIgnoreCase(type) ? LOR_PATTERN : EPS_PATTERN;
+        String idLabel = TYPE_TISSEO.equalsIgnoreCase(type) ? "LOR-xxxxxxx" : "EPS-xxxxxxx";
+        Table g = readTable(global, GLOBAL_COLS, "GLOBAL", idPattern, idLabel);
+        Table f = readTable(facture, FACTURE_COLS, "FACTURE", idPattern, idLabel);
+        Table c = (ca == null || ca.isEmpty()) ? null : readTable(ca, CA_COLS, "CA", idPattern, idLabel);
+        Table vf = (etatVf == null || etatVf.isEmpty()) ? null : readTable(etatVf, ETATVF_COLS, "ETAT VF", idPattern, idLabel);
+        Map<String, Map<String, Object>> etatVfByEps = vf == null ? Map.of() : mergeDuplicates(vf.rows);
 
         // ---- 1. GLOBAL : regroupement par EPS ----
         Map<String, List<Map<String, Object>>> globalByEps = new LinkedHashMap<>();
@@ -133,6 +167,7 @@ public class ContestationService {
             sheet.createFreezePane(1, 1);
 
             int rowIdx = 1, ras = 0, anomalies = 0, aCompleter = 0, sansFacture = 0, sansCa = 0, multi = 0;
+            int nokDech = 0, tvcNok = 0;
 
             for (Map.Entry<String, List<Map<String, Object>>> e : globalByEps.entrySet()) {
                 String eps = e.getKey();
@@ -158,17 +193,32 @@ public class ContestationService {
                 for (String m : MONTANTS) totalFacture += fac == null ? 0 : num(fac.get(m));
                 double diff2 = totalBytel - totalFacture;
 
+                Decision dec = decide(cur, diff2);
+                String anomalie = dec.anomalie();
+                if (dec.nokDech()) nokDech++;
+
                 double[] bloc3 = new double[MONTANTS.length];
                 double total3 = 0;
                 for (int i = 0; i < MONTANTS.length; i++) {
                     double a = num(cur.get(MONTANTS[i]));
                     double b = fac == null ? 0 : num(fac.get(MONTANTS[i]));
                     bloc3[i] = Math.max(a, b);
+                    if (dec.nokDech()) {
+                        // Facture 3 des dossiers NOK_DECH : tarif fixe
+                        switch (MONTANTS[i]) {
+                            case "INST" -> bloc3[i] = DECH_INST;
+                            case "MATERIEL" -> bloc3[i] = DECH_MATERIEL;
+                            case "SUPPORT" -> bloc3[i] = 0;
+                            default -> { }
+                        }
+                    }
                     total3 += bloc3[i];
                 }
                 double diff3 = totalBytel - total3;
 
-                String anomalie = anomalie(cur, diff2);
+                String tvc = tvc(totalFacture, caRow, etatVfByEps.get(eps), fac);
+                if (normalize(tvc).startsWith("tvcnok") || normalize(tvc).equals("nok")) tvcNok++;
+
                 if ("RAS".equals(anomalie)) ras++;
                 else if (anomalie.isEmpty()) aCompleter++;
                 else anomalies++;
@@ -187,9 +237,9 @@ public class ContestationService {
                 value(row, ci++, cur.get("Commentaire Bytel"), st.body);
                 // G..I Commentaire Bytel V0..V2 / J..L Commentaire V0..V2
                 for (int k = 0; k < 6; k++) text(row, ci++, "-", st.bodyCenter);
-                // M Commentaire Actuel / N ACTION / O Injection (à remplir par le pilote)
-                text(row, ci++, "", st.body);
-                text(row, ci++, "", st.body);
+                // M Commentaire Actuel / N ACTION (pré-remplis par la règle NOK_DECH) / O Injection
+                text(row, ci++, dec.commentaire(), st.body);
+                text(row, ci++, dec.action(), dec.action().isEmpty() ? st.body : st.bodyAnomalie);
                 text(row, ci++, "", st.body);
                 // P..U contrôles + période
                 for (String k : new String[]{"A3_FIN_CMD", "KX", "C1_NOK_POSE", "C1_PHOTO", "sousCategorieControlePhoto", "periode"}) {
@@ -207,8 +257,8 @@ public class ContestationService {
                 for (String m : MONTANTS) number(row, ci++, fac == null ? null : fac.get(m), st.num2);
                 formula(row, ci++, "SUM(" + colRef(start2) + excelRow + ":" + colRef(ci - 2) + excelRow + ")", totalFacture, st.num2Bold);
                 formula(row, ci++, tb + "-" + colRef(ci - 2) + excelRow, diff2, diff2 < -0.005 ? st.numNeg : st.numPos);
-                // AK TVC
-                value(row, ci++, fac == null ? null : fac.get("TVC"), st.body);
+                // AK TVC (règles : Total facture = 0, typologie CA, puis ETAT VF)
+                text(row, ci++, tvc, tvc.toUpperCase(Locale.ROOT).contains("NOK") ? st.bodyAnomalie : st.body);
                 // AL..AQ bloc 3 + AR TOTAL + AS Diff
                 int start3 = ci;
                 for (double v : bloc3) {
@@ -231,13 +281,82 @@ public class ContestationService {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             wb.write(out);
             wb.dispose();
-            return new Result(out.toByteArray(), rowIdx - 1, ras, anomalies, aCompleter, sansFacture, sansCa, multi);
+            return new Result(out.toByteArray(), rowIdx - 1, ras, anomalies, aCompleter, sansFacture, sansCa, multi,
+                    nokDech, tvcNok);
         }
     }
 
     // =====================================================================
     // RÈGLE ANOMALIE
     // =====================================================================
+    /**
+     * Règle NOK_DECH (prioritaire) : Commentaire Bytel vide / 0 / "Avancement automatique..."
+     * ET A3_FIN_CMD = NOK_DECH.
+     *   - KX, C1_NOK_POSE, C1_PHOTO, sousCategorieControlePhoto tous OK
+     *       -> Anomalie NOK_DECH, Commentaire "Contestable - Hors NOK_DECH", ACTION Contester.
+     *   - sinon, si les seuls NOK sont NOK_INIT_EXIST / NOK_EMUT
+     *       -> Anomalie "NOK_DECH / NOK_INIT_EXIST" (ou NOK_EMUT),
+     *          Commentaire "Contestable - Hors NOK_DECH / OK_INIT_EXIST" (ou OK_EMUT), ACTION Contester.
+     * Sinon : règle classique (anomalie()).
+     */
+    static Decision decide(Map<String, Object> r, double diff) {
+        String com = str(r.get("Commentaire Bytel")).trim();
+        String a3 = normalize(str(r.get("A3_FIN_CMD")));
+        if (isNeutralComment(com) && a3.contains("nokdech")) {
+            boolean allOk = true, other = false, initExist = false, emut = false;
+            for (String k : new String[]{"KX", "C1_NOK_POSE", "C1_PHOTO", "sousCategorieControlePhoto"}) {
+                String v = str(r.get(k)).trim();
+                if (isOk(v)) continue;
+                allOk = false;
+                String n = normalize(v);
+                if (n.contains("nokinitexist")) initExist = true;
+                else if (n.contains("nokemut")) emut = true;
+                else other = true;
+            }
+            if (allOk) {
+                return new Decision(NOK_DECH, COMMENT_HORS_DECH, ACTION_CONTESTER, true);
+            }
+            if (!other) {
+                StringBuilder an = new StringBuilder(NOK_DECH);
+                StringBuilder cm = new StringBuilder(COMMENT_HORS_DECH);
+                if (initExist) { an.append(" / ").append(NOK_INIT_EXIST); cm.append(" / OK_INIT_EXIST"); }
+                if (emut) { an.append(" / ").append(NOK_EMUT); cm.append(" / OK_EMUT"); }
+                return new Decision(an.toString(), cm.toString(), ACTION_CONTESTER, true);
+            }
+        }
+        return new Decision(anomalie(r, diff), "", "", false);
+    }
+
+    /**
+     * Colonne TVC :
+     *   1. TOTAL facture = 0                                   -> NOK
+     *   2. Type d'installation CA = E1 / E2 / E3 / O, ou
+     *      Typologie PBO-PTO (CA ou technicien) = Immeuble     -> "TVC NOK ( Typologie )"
+     *   3. encore vide                                         -> ETAT VF (OK ou NOK) du fichier 4
+     *   4. sinon                                               -> TVC du fichier facture
+     */
+    static String tvc(double totalFacture, Map<String, Object> caRow, Map<String, Object> etatVf,
+                      Map<String, Object> fac) {
+        String out = "";
+        if (Math.abs(totalFacture) < 0.005) out = TVC_NOK;
+        if (caRow != null && (isTypologieInstall(str(caRow.get("Type d'installation validé par la CA")))
+                || normalize(str(caRow.get("Typologie PBO-PTO validée par la CA"))).contains("immeuble")
+                || normalize(str(caRow.get("Typologie PBO-PTO déclarée par le technicien"))).contains("immeuble"))) {
+            out = TVC_NOK_TYPOLOGIE;
+        }
+        if (out.isEmpty() && etatVf != null) out = str(etatVf.get("ETAT VF")).trim();
+        if (out.isEmpty() && fac != null) out = str(fac.get("TVC")).trim();
+        return out;
+    }
+
+    /** "E1", "E2", "E3", "O" (éventuellement suivis d'un libellé : "E2 - ..."). */
+    static boolean isTypologieInstall(String v) {
+        String t = v.trim().toUpperCase(Locale.ROOT);
+        if (t.isEmpty()) return false;
+        String first = t.split("[^A-Z0-9]+", 2)[0];
+        return first.equals("E1") || first.equals("E2") || first.equals("E3") || first.equals("O");
+    }
+
     static String anomalie(Map<String, Object> r, double diff) {
         String com = str(r.get("Commentaire Bytel")).trim();
         if (!isNeutralComment(com)) return com;
@@ -272,7 +391,8 @@ public class ContestationService {
         int score = -1;
     }
 
-    private Table readTable(MultipartFile file, Map<String, String[]> wanted, String label) throws Exception {
+    private Table readTable(MultipartFile file, Map<String, String[]> wanted, String label,
+                            Pattern idPattern, String idLabel) throws Exception {
         Table best = new Table();
         try (InputStream is = file.getInputStream();
              Workbook wb = StreamingReader.builder()
@@ -319,13 +439,13 @@ public class ContestationService {
                     }
 
                     String eps = null;
-                    if (keyCol >= 0) eps = extractEps(cellString(safeCell(row, keyCol)));
+                    if (keyCol >= 0) eps = extractEps(cellString(safeCell(row, keyCol)), idPattern);
                     if (eps == null) {
                         int last = row.getLastCellNum();
                         for (int i = 0; i < last && eps == null; i++) {
                             Cell cell = safeCell(row, i);
                             if (cell != null && cell.getCellType() == CellType.STRING) {
-                                eps = extractEps(cell.getStringCellValue());
+                                eps = extractEps(cell.getStringCellValue(), idPattern);
                             }
                         }
                     }
@@ -352,7 +472,7 @@ public class ContestationService {
         }
         if (best.rows.isEmpty()) {
             throw new IllegalArgumentException("Fichier " + label + " (" + file.getOriginalFilename()
-                    + ") : aucune ligne avec un EPS (EPS-xxxxxxx) trouvée.");
+                    + ") : aucune ligne avec un identifiant " + idLabel + " trouvée. Vérifiez le type (Kyntus / Tisseo).");
         }
         System.out.println("   ↳ CONTESTATION " + label + " : " + best.rows.size() + " lignes");
         return best;
@@ -380,9 +500,9 @@ public class ContestationService {
         return n.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
     }
 
-    private static String extractEps(String s) {
+    private static String extractEps(String s, Pattern idPattern) {
         if (s == null || s.isEmpty()) return null;
-        Matcher m = EPS_PATTERN.matcher(s);
+        Matcher m = idPattern.matcher(s);
         return m.find() ? m.group().toUpperCase(Locale.ROOT) : null;
     }
 

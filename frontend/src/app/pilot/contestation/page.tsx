@@ -21,7 +21,8 @@ import { KxHeader } from "@/components/kx";
 // Proxy /api de Next.js (rewrites -> backend)
 const BACKEND_URL = "/api/contestation/generate";
 
-type SlotKey = "global" | "facture" | "ca";
+type SlotKey = "global" | "facture" | "ca" | "etatvf";
+type ContestType = "KYNTUS" | "TISSEO";
 type Filter = "ALL" | "ANOMALIE" | "VIDE" | "RAS" | "VR";
 
 const SLOTS: {
@@ -31,7 +32,7 @@ const SLOTS: {
   title: string;
   desc: string;
   required: boolean;
-  tone: "orange" | "navy" | "salmon";
+  tone: "orange" | "navy" | "salmon" | "green";
   columns: string[];
 }[] = [
   {
@@ -73,7 +74,19 @@ const SLOTS: {
       "Statut du RDV",
     ],
   },
+  {
+    key: "etatvf",
+    field: "fichierEtatVf",
+    index: "04",
+    title: "État VF",
+    desc: "Complète la colonne TVC restée vide après les règles Total = 0 et typologie CA.",
+    required: false,
+    tone: "green",
+    columns: ["EPS", "ETAT VF (OK ou NOK)"],
+  },
 ];
+
+const EMPTY_FILES: Record<SlotKey, File | null> = { global: null, facture: null, ca: null, etatvf: null };
 
 // Indices des colonnes dans le fichier généré (ordre du modèle Contestation)
 const C = {
@@ -104,7 +117,8 @@ function parseStats(header: string | null): Stats {
 }
 
 export default function ContestationPage() {
-  const [files, setFiles] = useState<Record<SlotKey, File | null>>({ global: null, facture: null, ca: null });
+  const [files, setFiles] = useState<Record<SlotKey, File | null>>(EMPTY_FILES);
+  const [contestType, setContestType] = useState<ContestType>("KYNTUS");
   const [dragOver, setDragOver] = useState<SlotKey | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -114,7 +128,7 @@ export default function ContestationPage() {
   const [rows, setRows] = useState<unknown[][]>([]);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [query, setQuery] = useState("");
-  const inputs = useRef<Record<SlotKey, HTMLInputElement | null>>({ global: null, facture: null, ca: null });
+  const inputs = useRef<Record<SlotKey, HTMLInputElement | null>>({ global: null, facture: null, ca: null, etatvf: null });
 
   const ready = !!files.global && !!files.facture;
 
@@ -131,7 +145,7 @@ export default function ContestationPage() {
   };
 
   const reset = () => {
-    setFiles({ global: null, facture: null, ca: null });
+    setFiles(EMPTY_FILES);
     setBlob(null);
     setStats(null);
     setRows([]);
@@ -150,6 +164,7 @@ export default function ContestationPage() {
       const f = files[s.key];
       if (f) fd.append(s.field, f);
     });
+    fd.append("typeFacture", contestType);
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15 * 60 * 1000);
@@ -173,7 +188,7 @@ export default function ContestationPage() {
       const m = disp.match(/filename="?([^";]+)"?/);
       const d = new Date();
       const pad = (n: number) => String(n).padStart(2, "0");
-      setFileName(m?.[1] || `Contestation_${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}.xlsx`);
+      setFileName(m?.[1] || `Contestation_${contestType === "TISSEO" ? "Tisseo" : "Kyntus"}_${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}.xlsx`);
       setStats(parseStats(res.headers.get("X-Contestation-Stats")));
       setBlob(b);
 
@@ -256,6 +271,27 @@ export default function ContestationPage() {
         ) : undefined}
       />
 
+      {/* TYPE DE FACTURE */}
+      <section className={styles.typeSwitch} role="radiogroup" aria-label="Type de facture">
+        {([
+          { id: "KYNTUS", name: "Kyntus", hint: "Identifiants EPS-…" },
+          { id: "TISSEO", name: "Tisseo", hint: "Identifiants LOR-…" },
+        ] as { id: ContestType; name: string; hint: string }[]).map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="radio"
+            aria-checked={contestType === t.id}
+            className={`${styles.typeOption} ${contestType === t.id ? styles.typeOptionOn : ""}`}
+            onClick={() => setContestType(t.id)}
+            disabled={isProcessing}
+          >
+            <b>Facture {t.name}</b>
+            <small>{t.hint}</small>
+          </button>
+        ))}
+      </section>
+
       {/* FILE SLOTS */}
       <section className={styles.slots} aria-label="Fichiers sources">
         {SLOTS.map((s) => {
@@ -333,9 +369,9 @@ export default function ContestationPage() {
       {/* ACTION BAR */}
       <section className={styles.actionBar}>
         <div className={styles.progress}>
-          <span className={styles.progressLabel}>{loaded}/3 fichiers chargés</span>
+          <span className={styles.progressLabel}>{loaded}/{SLOTS.length} fichiers chargés</span>
           <div className={styles.progressTrack}>
-            <div className={styles.progressFill} style={{ width: `${(loaded / 3) * 100}%` }} />
+            <div className={styles.progressFill} style={{ width: `${(loaded / SLOTS.length) * 100}%` }} />
           </div>
           {!files.ca && ready && (
             <span className={styles.hint}>Sans le fichier CA, les 4 dernières colonnes resteront vides.</span>
@@ -385,12 +421,14 @@ export default function ContestationPage() {
           </div>
 
           <div className={styles.kpis}>
-            <Kpi label="EPS" value={stats.lignes ?? rows.length} />
+            <Kpi label={contestType === "TISSEO" ? "LOR" : "EPS"} value={stats.lignes ?? rows.length} />
             <Kpi label="RAS" value={stats.ras ?? counts.ras} tone="ok" />
             <Kpi label="Anomalies" value={stats.anomalies ?? counts.anomalie} tone="bad" />
             <Kpi label="À compléter" value={stats.aCompleter ?? counts.vide} tone="warn" hint="Diff < 0 sans motif détecté" />
             <Kpi label="Vr ≥ V1" value={stats.multiVersions ?? counts.vr} hint="Repassés en attente validation" />
-            <Kpi label="Sans facture" value={stats.sansFacture ?? 0} hint="EPS absents du fichier facture" />
+            <Kpi label="Sans facture" value={stats.sansFacture ?? 0} hint="Dossiers absents du fichier facture" />
+            <Kpi label="NOK_DECH" value={stats.nokDech ?? 0} tone="bad" hint="À contester · facture 3 au tarif fixe" />
+            <Kpi label="TVC NOK" value={stats.tvcNok ?? 0} tone="warn" hint="Total = 0, typologie CA ou État VF" />
           </div>
 
           <div className={styles.toolbar}>
