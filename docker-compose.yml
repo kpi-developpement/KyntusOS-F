@@ -72,7 +72,9 @@ services:
       #    f confusion : qbel kan build=http://backend:8082 w
       #    runtime=http://10.10.10.25:8082, w l-runtime ma-kan-ch kay-khdem walou)
       - BACKEND_URL=http://backend:8082
-    mem_limit: 1g
+    # Next.js garde en RAM une copie de chaque upload qui passe par le proxy /api
+    # (factures = plusieurs centaines de Mo) : 1g faisait tuer le conteneur.
+    mem_limit: 2g
     healthcheck:
       test: ["CMD-SHELL", "wget -q -T 5 -O /dev/null http://127.0.0.1:3827/login || exit 1"]
       interval: 30s

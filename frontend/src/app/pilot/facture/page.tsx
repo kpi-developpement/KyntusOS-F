@@ -157,21 +157,61 @@ export default function FacturePage() {
     setStatusText(`CALCUL ${factureType} EN COURS...`);
     setErrorMessage(null);
 
-    const formData = new FormData();
-    formData.append("fichierAVide", filesMap.vide);
-    formData.append("fichierTVC", filesMap.tvc);
-    formData.append("fichierRepeteur", filesMap.rep);
-    formData.append("fichierDiagWifi", filesMap.diag);
-    formData.append("fichierQA", filesMap.qa);
-    if (filesMap.intervention) formData.append("fichierIntervention", filesMap.intervention);
-    if (Object.keys(devisMap).length > 0) formData.append("devisData", JSON.stringify(devisMap));
-    formData.append("typeFacture", factureType);
+    // 1) Copie des fichiers en mémoire AVANT l'envoi. Si un fichier a été
+    //    modifié / déplacé / est encore ouvert dans Excel (ou synchronisé par
+    //    OneDrive) depuis sa sélection, Chrome coupe l'upload avec un simple
+    //    "net::ERR_FAILED". Ici on détecte le fichier fautif et on le nomme.
+    const snapshot: Partial<Record<FileKey, File>> = {};
+    for (const it of FILE_ITEMS) {
+      const f = filesMap[it.key];
+      if (!f) continue;
+      try {
+        const buf = await f.arrayBuffer();
+        snapshot[it.key] = new File([buf], f.name, { type: f.type || "application/octet-stream" });
+      } catch {
+        setErrorMessage(
+          `Impossible de lire le fichier « ${f.name} » (${it.label}). Il a été modifié, déplacé ou est encore ouvert dans Excel depuis sa sélection. Fermez-le, puis re-sélectionnez-le.`,
+        );
+        setIsProcessing(false);
+        return;
+      }
+    }
+    const totalMb = Object.values(snapshot).reduce((n, f) => n + (f?.size || 0), 0) / (1024 * 1024);
+
+    const buildForm = () => {
+      const formData = new FormData();
+      formData.append("fichierAVide", snapshot.vide!);
+      formData.append("fichierTVC", snapshot.tvc!);
+      formData.append("fichierRepeteur", snapshot.rep!);
+      formData.append("fichierDiagWifi", snapshot.diag!);
+      formData.append("fichierQA", snapshot.qa!);
+      if (snapshot.intervention) formData.append("fichierIntervention", snapshot.intervention);
+      if (Object.keys(devisMap).length > 0) formData.append("devisData", JSON.stringify(devisMap));
+      formData.append("typeFacture", factureType);
+      return formData;
+    };
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15 * 60 * 1000); // 15 min, kif proxyTimeout
 
     try {
-      const response = await fetch(BACKEND_URL, { method: "POST", body: formData, signal: controller.signal });
+      setStatusText(`ENVOI ${totalMb.toFixed(1)} Mo · CALCUL ${factureType} EN COURS...`);
+      let response: Response;
+      try {
+        response = await fetch(BACKEND_URL, { method: "POST", body: buildForm(), signal: controller.signal });
+      } catch (netErr) {
+        if ((netErr as Error)?.name === "AbortError") throw netErr;
+        // 2) Coupure réseau ponctuelle (redémarrage du proxy, Wi-Fi…) : on
+        //    attend que le serveur réponde de nouveau puis on réessaie une fois.
+        setStatusText("CONNEXION INTERROMPUE · NOUVELLE TENTATIVE...");
+        let healthy = false;
+        for (let i = 0; i < 10 && !healthy; i++) {
+          await new Promise((r) => setTimeout(r, 3000));
+          healthy = await fetch("/api/health", { cache: "no-store" }).then((r) => r.ok).catch(() => false);
+        }
+        if (!healthy) throw netErr;
+        response = await fetch(BACKEND_URL, { method: "POST", body: buildForm(), signal: controller.signal });
+      }
       clearTimeout(timeoutId);
 
       if (!response.ok) {
@@ -212,7 +252,12 @@ export default function FacturePage() {
       if (err.name === "AbortError") {
         setErrorMessage("TIMEOUT : le serveur a mis trop de temps à répondre.");
       } else if (String(err.message).includes("Failed to fetch")) {
-        setErrorMessage("ERREUR RÉSEAU : le serveur est injoignable. Vérifiez que les conteneurs kyntus-frontend et kyntus-backend tournent.");
+        const up = await fetch("/api/health", { cache: "no-store" }).then((r) => r.ok).catch(() => false);
+        setErrorMessage(
+          up
+            ? "ERREUR RÉSEAU : la connexion a été coupée pendant l'envoi alors que le serveur répond. Fermez les fichiers ouverts dans Excel, re-sélectionnez-les puis relancez."
+            : "ERREUR RÉSEAU : le serveur ne répond plus (redémarrage ou mémoire saturée). Patientez une minute puis relancez ; si ça se répète, envoyez « docker logs kyntus-frontend » et « docker logs kyntus-backend » à l'admin.",
+        );
       } else {
         setErrorMessage(err.message || "Erreur de connexion au serveur backend.");
       }
