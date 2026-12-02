@@ -19,16 +19,29 @@ const norm = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCas
 export default function PilotNavbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const [user, setUser] = useState<{ username?: string } | null>(null);
+  const [user, setUser] = useState<{ username?: string; role?: string } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const { can } = useAccess();
 
   useEffect(() => {
     const stored = localStorage.getItem("kyntus_user");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture unique au montage
     if (stored) setUser(JSON.parse(stored));
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    // ombre « scrolled » + ligne de progression de lecture (1 transform par image max)
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const k = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${k})`;
+    };
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     const onKey = (e: KeyboardEvent) => {
@@ -39,6 +52,7 @@ export default function PilotNavbar() {
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
     };
@@ -50,23 +64,26 @@ export default function PilotNavbar() {
   };
 
   const name = user?.username || "Pilote";
+  const role = String(user?.role || "").toUpperCase() === "ADMIN" ? "Administrateur" : "Pilote";
 
   return (
     <>
       <nav className={`${styles.wrap} ${scrolled ? styles.scrolled : ""}`} aria-label="Navigation pilote">
         <div className={styles.bar}>
+          <span className={styles.sheen} aria-hidden="true"><i /></span>
+          <span className={styles.progress} aria-hidden="true"><i ref={progressRef} /></span>
           <Link href="/pilot/home" className={styles.brand} aria-label="Accueil Kyntus OS" onClick={(e) => { e.preventDefault(); navigate(router, "/pilot/home", { x: e.clientX, y: e.clientY }); }}>
             <span className={styles.mark}><Terminal size={17} strokeWidth={2.6} /></span>
             <span className={styles.word}>Kyntus<b>OS</b></span>
           </Link>
 
-          <ul className={styles.dock}>
+          <ul className={styles.dock} onPointerLeave={() => setHovered(null)}>
             {NAV.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href || pathname?.startsWith(item.href + "/");
               const allowed = can(item.key);
               return (
-                <li key={item.href} className={styles.item}>
+                <li key={item.href} className={styles.item} onPointerEnter={() => setHovered(allowed && !active ? item.href : null)}>
                   {allowed ? (
                     <Link
                       href={item.href}
@@ -75,6 +92,19 @@ export default function PilotNavbar() {
                       aria-label={item.label}
                       onClick={(e) => { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); navigate(router, item.href, { x: e.clientX, y: e.clientY }); } }}
                     >
+                      {/* pilule blanche qui glisse d'une icône à l'autre au survol */}
+                      <AnimatePresence>
+                        {hovered === item.href && !active && (
+                          <motion.span
+                            layoutId="pilot-nav-hover"
+                            className={styles.hoverPill}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ type: "spring", stiffness: 560, damping: 40, opacity: { duration: 0.15 } }}
+                          />
+                        )}
+                      </AnimatePresence>
                       {active && (
                         <motion.span layoutId="pilot-nav-pill" className={styles.pill} transition={{ type: "spring", stiffness: 520, damping: 38 }} />
                       )}
@@ -101,7 +131,10 @@ export default function PilotNavbar() {
             </button>
             <span className={styles.user} title={name}>
               <span className={styles.avatar}>{name.slice(0, 1).toUpperCase()}</span>
-              <span className={styles.userName}>{name}</span>
+              <span className={styles.userText}>
+                <span className={styles.userName}>{name}</span>
+                <small>{role}</small>
+              </span>
               <span className={styles.online} aria-hidden="true" />
             </span>
             <button type="button" onClick={logout} className={styles.logout} aria-label="Se déconnecter" title="Se déconnecter">
@@ -167,13 +200,14 @@ function CommandPalette({ onClose, onGo, can }: { onClose: () => void; onGo: (hr
           {items.map((it, i) => {
             const Icon = it.icon;
             return (
-              <li key={it.href} role="option" aria-selected={i === idx}>
+              <li key={it.href} role="option" aria-selected={i === idx} style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
                 <button
                   type="button"
                   className={`${styles.pItem} ${i === idx ? styles.pItemOn : ""}`}
                   onMouseEnter={() => setIdx(i)}
                   onClick={() => onGo(it.href)}
                 >
+                  {i === idx && <motion.span layoutId="palette-active" className={styles.pActive} transition={{ type: "spring", stiffness: 600, damping: 42 }} />}
                   <span className={styles.pIcon}><Icon size={17} /></span>
                   <span className={styles.pText}><b>{it.label}</b><small>{it.hint}</small></span>
                   {i === idx && <CornerDownLeft size={15} className={styles.pEnter} />}

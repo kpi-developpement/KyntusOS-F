@@ -23,9 +23,10 @@ public class MatParametrageService {
         String actionClean = action.trim().toLowerCase();
 
         // Si c'est Valide -> On ne touche à rien
-        if (actionClean.startsWith("valid")) return updates;
+        // contains (comme INST / MES) : « A contester », « à contester »… sont bien traités
+        if (actionClean.contains("valid")) return updates;
         // Si ce n'est pas Contester -> On ne touche à rien
-        if (!actionClean.startsWith("contest")) return updates;
+        if (!actionClean.contains("contest")) return updates;
 
         // --- DEBUT DU REVERSE-ENGINEERING MAT ---
 

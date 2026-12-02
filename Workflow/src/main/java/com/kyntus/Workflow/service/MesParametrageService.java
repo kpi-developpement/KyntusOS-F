@@ -24,6 +24,19 @@ public class MesParametrageService {
     }
 
     private static final Map<Double, MesRule> DICTIONARY = new HashMap<>();
+    /** Grille Tisseo (colonnes « MT TISEO » et « MES 1P + DIAG TISSEO »). */
+    private static final Map<Double, MesRule> TISSEO = new HashMap<>();
+
+    static {
+        TISSEO.put(7.0, new MesRule(false, true, false, 1, false));     // Branchement IAD
+        TISSEO.put(12.0, new MesRule(false, true, false, 1, true));     // Branchement IAD TV
+        TISSEO.put(25.3, new MesRule(true, false, false, 1, false));    // MES 1P
+        TISSEO.put(47.3, new MesRule(true, false, true, 1, false));     // MES 1P + DIAG
+        TISSEO.put(31.63, new MesRule(true, false, false, 2, false));   // MES 2P
+        TISSEO.put(53.63, new MesRule(true, false, true, 2, false));    // MES 2P + DIAG
+        TISSEO.put(37.95, new MesRule(true, false, false, 3, false));   // MES 3P
+        TISSEO.put(59.95, new MesRule(true, false, true, 3, false));    // MES 3P + DIAG
+    }
 
     static {
         // --- BRANCHEMENT IAD ---
@@ -52,7 +65,12 @@ public class MesParametrageService {
     }
 
     private MesRule getRuleFuzzy(double price) {
-        for (Map.Entry<Double, MesRule> entry : DICTIONARY.entrySet()) {
+        return getRuleFuzzy(ParametrageGrille.KYNTUS, price);
+    }
+
+    private MesRule getRuleFuzzy(ParametrageGrille grille, double price) {
+        Map<Double, MesRule> dict = grille == ParametrageGrille.TISSEO ? TISSEO : DICTIONARY;
+        for (Map.Entry<Double, MesRule> entry : dict.entrySet()) {
             if (Math.abs(entry.getKey() - price) <= 0.05) {
                 return entry.getValue();
             }
@@ -60,8 +78,21 @@ public class MesParametrageService {
         return null;
     }
 
+    public boolean knowsPrice(ParametrageGrille grille, double price) {
+        return getRuleFuzzy(grille, price) != null;
+    }
+
+    /** Compatibilité : grille Kyntus. */
     public Map<String, Object> processMesLogic(
             double mesPrice, String action,
+            Boolean currentInternet, Boolean currentTel, Boolean currentTv,
+            Boolean currentMes, Boolean currentBranchement, Boolean currentWifi) {
+        return processMesLogic(ParametrageGrille.KYNTUS, mesPrice, action, currentInternet, currentTel, currentTv,
+                currentMes, currentBranchement, currentWifi);
+    }
+
+    public Map<String, Object> processMesLogic(
+            ParametrageGrille grille, double mesPrice, String action,
             Boolean currentInternet, Boolean currentTel, Boolean currentTv,
             Boolean currentMes, Boolean currentBranchement, Boolean currentWifi) {
 
@@ -75,7 +106,7 @@ public class MesParametrageService {
         if (!actionClean.contains("contest")) return updates;
 
         // Récupération de la règle avec tolérance (0.05)
-        MesRule rule = getRuleFuzzy(mesPrice);
+        MesRule rule = getRuleFuzzy(grille, mesPrice);
         if (rule == null) return updates;
 
         // 1️⃣ UPDATE BOOLEANS DE BASE (Logique Additive)

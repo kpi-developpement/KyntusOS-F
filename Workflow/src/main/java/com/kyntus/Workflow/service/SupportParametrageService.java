@@ -14,8 +14,9 @@ public class SupportParametrageService {
         if (action == null || action.trim().isEmpty()) return updates;
         String actionClean = action.trim().toLowerCase();
 
-        if (actionClean.startsWith("valid")) return updates;
-        if (!actionClean.startsWith("contest")) return updates;
+        // contains (comme INST / MES) : « A contester », « à contester »… sont bien traités
+        if (actionClean.contains("valid")) return updates;
+        if (!actionClean.contains("contest")) return updates;
 
         double actualDevis = (currentMontantDevis != null) ? currentMontantDevis : 0.0;
 
