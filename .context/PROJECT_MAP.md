@@ -1,5 +1,5 @@
 # Project: KyntusOS-F
-_llm_extractor v3.0 · 2026-12-02 09:41 · 29 files · ~13,144 tokens_
+_llm_extractor v3.0 · 2026-12-02 09:57 · 27 files · ~12,874 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
@@ -32,9 +32,9 @@ _llm_extractor v3.0 · 2026-12-02 09:41 · 29 files · ~13,144 tokens_
 - **TissueEquipeController**: POST /api/tissue-equipe-export/track (exportEquipeTrack)
 - **TissueRecordController**: POST /api/tissue-records/import/{pilotId} (importTissueData) · GET /api/tissue-records/{pilotId} (getTissueRecords) · DELETE /api/tissue-records/clear (clearDatabase) · DELETE /api/tissue-records/delete-file (deleteSpecificFile) · GET /api/tissue-records/export/{pilotId} (exportTissueRecords) · GET /api/tissue-records/versions (getAvailableVersions) · GET /api/tissue-records/etats (getAvailableEtats) · GET /api/tissue-records/history/{eps} (getEpsHistory) · POST /api/tissue-records/export-track-global (exportGlobalTrackHistory) · POST /api/tissue-records/export-global-search (exportGlobalSearch) · GET /api/tissue-records/imported-files (getImportedFiles) · GET /api/tissue-records/alerts (getValidationAlerts) · GET /api/tissue-records/alerts-comments (getDuplicateCommentAlerts) · GET /api/tissue-records/export-alerts (exportAlertsToExcel) · GET /api/tissue-records/export-alerts-comments (exportCommentAlertsToExcel) · DELETE /api/tissue-records/deduplicate (removeDuplicates) · DELETE /api/tissue-records/fix-69-files (fixRetroactiveDuplicates)
 - **TissueSecureUploadController**: POST /api/tissue-secure-upload/import/{pilotId} (importSecureData) · GET /api/tissue-secure-upload/logs (getImportLogs) · PUT /api/tissue-secure-upload/reorder (reorderFiles)
-- **UserController**: GET /api/users/pilots (getPilots) · GET /api/users/{id} (getUserById) · PATCH /api/users/{id}/toggle-status (toggleUserStatus) · PATCH /api/users/{id}/reset-password (resetPassword) · PATCH /api/users/{id}/permissions (updatePermissions)
+- **UserController**: GET /api/users/pilots (getPilots) · GET /api/users/{id} (getUserById) · PATCH /api/users/{id}/toggle-status (toggleUserStatus) · PATCH /api/users/{id}/reset-password (resetPassword) · GET /api/users/{id}/preferences (getPreferences) · PUT /api/users/{id}/preferences/{key} (putPreference) · DELETE /api/users/{id}/preferences/{key} (deletePreference) · PATCH /api/users/{id}/permissions (updatePermissions)
 - **VentilationController**: POST /api/ventilation/import (importVentilation) · GET /api/ventilation/data (getVentilationData) · DELETE /api/ventilation/purge (purgeVentilationData)
-- **WorkflowTemplateController**: ANY /api/templates (js) · GET / (getTemplates) · POST / (create)
+- **WorkflowTemplateController**: ANY /api/templates (js) · GET /pilot/{userId} (getPilotMissions) · GET / (getTemplates) · POST / (create)
 
 ### Front routes
 - pages: `/` · `/admin/audit` · `/admin/check` · `/admin/data` · `/admin/eps-tracer` · `/admin/export` · `/admin/kanban` · `/admin/live-board` · `/admin/stats` · `/admin/strategic` · `/admin/tasks` · `/admin/templates` · `/admin/users` · `/import` · `/login` · `/pilot/api` · `/pilot/board` · `/pilot/contestation` · `/pilot/facture` · `/pilot/history` · `/pilot/home` · `/pilot/kanban` · `/pilot/parametrage` · `/pilot/recorde` · `/pilot/tissue-records` · `/pilot/ventilation` · `/portal`
@@ -50,14 +50,7 @@ KyntusOS-F/
     src/
       main/
         java/com/kyntus/Workflow/
-          bytel/
-            controller/
-              BytelDiagController.java [sig]
-              BytelLocaliserController.java [sig]
-              BytelApiController.java [omitted]
-            model/ (4 files omitted)
-            repository/ (3 files omitted)
-            service/ (7 files omitted)
+          bytel/ (17 files omitted)
           config/
             ApiExceptionHandler.java [sig]
             CorsConfig.java [omitted]
@@ -164,52 +157,6 @@ public class WorkflowApplication {
 		SpringApplication.run(WorkflowApplication.class, args);
 	}
 
-}
-```
-
-### Workflow/src/main/java/com/kyntus/Workflow/bytel/controller/BytelDiagController.java · signatures only
-```java
-@RestController
-@RequestMapping("/api/bytel")
-public class BytelDiagController {
-
-    @Value("${bytel.dashboard.url:http://10.10.10.25:8117/api/dashboard/interventions}")
-    private String dashboardUrl;
-
-    @GetMapping("/diag")
-    public ResponseEntity<Map<String, Object>> diag(
-            @RequestParam(defaultValue = "2026_M01") String period,
-            @RequestParam(defaultValue = "1") int size) { … }
-}
-```
-
-### Workflow/src/main/java/com/kyntus/Workflow/bytel/controller/BytelLocaliserController.java · signatures only
-```java
-@RestController
-@RequestMapping("/api/bytel")
-public class BytelLocaliserController {
-
-    private final ObjectMapper mapper;
-    private final RestClient restClient;
-
-    @Value("${bytel.dashboard.url:http://10.10.10.25:8117/api/dashboard/interventions}")
-    private String dashboardUrl;
-
-    @Value("${bytel.dashboard.page-size:500}")
-    private int pageSize;
-
-    public BytelLocaliserController(ObjectMapper mapper) { … }
-
-    public record LocaliserRequest(List<String> epsList, String eps, List<String> periodes) {}
-
-    @PostMapping("/localiser")
-    public ResponseEntity<Map<String, Object>> localiser(@RequestBody LocaliserRequest req) { … }
-
-    private Map<String, Integer> repartition(Map<String, String> trouves) { … }
-
-    private void ajouterTokens(Set<String> cible, String brut) { … }
-
-    private List<String> periodesParDefaut() { … }
 }
 ```
 
@@ -623,6 +570,15 @@ public class UserController {
     @PatchMapping("/{id}/reset-password")
     public ResponseEntity<?> resetPassword(@PathVariable Long id, @RequestBody Map<String, String> payload) { … }
 
+    @GetMapping("/{id}/preferences")
+    public ResponseEntity<Map<String, Object>> getPreferences(@PathVariable Long id) { … }
+
+    @PutMapping("/{id}/preferences/{key}")
+    public ResponseEntity<?> putPreference(@PathVariable Long id, @PathVariable String key, @RequestBody Object value) { … }
+
+    @DeleteMapping("/{id}/preferences/{key}")
+    public ResponseEntity<?> deletePreference(@PathVariable Long id, @PathVariable String key) { … }
+
     @PatchMapping("/{id}/permissions")
     public ResponseEntity<?> updatePermissions(@PathVariable Long id, @RequestBody Map<String, Boolean> newPermissions) { … }
 }
@@ -662,6 +618,11 @@ public class WorkflowTemplateController {
     private final TaskRepository taskRepository;
 
     public WorkflowTemplateController(WorkflowTemplateService templateService, TaskRepository taskRepository) { … }
+
+    @GetMapping("/pilot/{userId}")
+    public ResponseEntity<List<Map<String, Object>>> getPilotMissions(@PathVariable Long userId) { … }
+
+    private static long num(Object o) { … }
 
     @GetMapping
     public ResponseEntity<List<WorkflowTemplate>> getTemplates(
@@ -1058,4 +1019,4 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
 export function SmoothScroll() { … }
 ```
 ## Not included
-- omitted (budget): 230 files — see `[omitted]` in Structure
+- omitted (budget): 232 files — see `[omitted]` in Structure
