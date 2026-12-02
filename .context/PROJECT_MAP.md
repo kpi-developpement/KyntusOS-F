@@ -1,11 +1,11 @@
 # Project: KyntusOS-F
-_llm_extractor v3.0 · 2026-12-02 10:48 · 27 files · ~12,874 tokens_
+_llm_extractor v3.0 · 2026-12-02 17:10 · 27 files · ~12,934 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, TypeScript, Framer Motion
-**Files:** java 108, tsx 88, css 43, ts 9, md 2, yaml 2, dockerfile 2, json 2, xml 1, properties 1, js 1, text 1
+**Files:** java 110, tsx 88, css 44, ts 9, md 2, yaml 2, dockerfile 2, json 2, xml 1, properties 1, js 1, text 1
 **Manifests:**
 - `frontend/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @react-spring/three@10.0.3, @react-three/drei@10.7.7, @react-three/fiber@9.5.0, @stomp/stompjs@7.3.0, framer-motion@12.38.0, lenis@1.3.11, lucide-react@0.563.0, next@16.1.6, react@19.2.3, react-dom@19.2.3, sockjs-client@1.6.1, three@0.182.0, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, @types/three, babel-plugin-react-compiler, eslint, eslint-config-next, typescript
 
@@ -84,11 +84,11 @@ KyntusOS-F/
           dto/ (8 files omitted)
           model/ (12 files omitted)
           repository/ (8 files omitted)
-          service/ (31 files omitted)
+          service/ (32 files omitted)
           WorkflowApplication.java
           DataSeeder.java [omitted]
         resources/ (1 files omitted)
-      test/java/com/kyntus/Workflow/ (2 files omitted)
+      test/java/com/kyntus/Workflow/ (3 files omitted)
     Dockerfile [omitted]
     pom.xml [omitted]
   frontend/
@@ -112,7 +112,7 @@ KyntusOS-F/
           history/ (2 files omitted)
           home/ (3 files omitted)
           kanban/ (4 files omitted)
-          parametrage/ (1 files omitted)
+          parametrage/ (2 files omitted)
           recorde/ (5 files omitted)
           tissue-records/ (5 files omitted)
           ventilation/ (2 files omitted)
@@ -340,7 +340,11 @@ public class ParametrageController {
     public ParametrageController(ParametrageMasterService parametrageMasterService) { … }
 
     @PostMapping("/process")
-    public ResponseEntity<byte[]> processParametrage(@RequestParam("file") MultipartFile file) { … }
+    public ResponseEntity<byte[]> processParametrage(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(value = "typeFacture", required = false, defaultValue = "KYNTUS") String typeFacture) { … }
+
+    private static ResponseEntity<byte[]> error(HttpStatus status, String msg) { … }
 }
 ```
 
@@ -1019,4 +1023,4 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
 export function SmoothScroll() { … }
 ```
 ## Not included
-- omitted (budget): 233 files — see `[omitted]` in Structure
+- omitted (budget): 236 files — see `[omitted]` in Structure
