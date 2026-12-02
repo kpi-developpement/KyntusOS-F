@@ -10,7 +10,7 @@
 /* FLOATING PANEL (column filter, cell picker)                                */
 /* ========================================================================== */
 
-.floatPanel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--blue-200); border-radius: 16px; box-shadow: 0 24px 60px -16px rgba(15, 37, 87, 0.3), 0 8px 20px -8px rgba(29, 78, 216, 0.22); overflow: hidden; animation: popIn 0.18s var(--ease); }
+.floatPanel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--blue-200); border-radius: 16px; box-shadow: 0 24px 60px -16px rgba(15, 37, 87, 0.3), 0 8px 20px -8px rgba(29, 78, 216, 0.22); overflow: hidden; transform-origin: top center; animation: popIn 0.26s cubic-bezier(0.34, 1.4, 0.64, 1); }
 .floatHeader { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 10px 14px; background: var(--blue-700); color: var(--white); }
 .floatTitle { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
 .floatTitle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -55,7 +55,8 @@
 
 /* values list */
 .valueList { display: flex; flex-direction: column; gap: 1px; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); scrollbar-width: thin; scrollbar-color: var(--blue-300) transparent; }
-.valueRow, .valueRowAll { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: none; border-radius: 7px; background: transparent; color: var(--ink-2); font-family: inherit; font-size: 0.75rem; font-weight: 600; text-align: left; cursor: pointer; transition: background 0.12s ease; }
+.valueRow, .valueRowAll { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: none; border-radius: 7px; background: transparent; color: var(--ink-2); font-family: inherit; font-size: 0.75rem; font-weight: 600; text-align: left; cursor: pointer; transition: background 0.12s ease, transform 0.25s var(--ease); }
+.valueRow:hover { transform: translateX(2px); }
 .valueRowAll { color: var(--blue-700); font-weight: 800; border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; margin-bottom: 2px; }
 .valueRow:hover, .valueRowAll:hover { background: var(--blue-50); }
 .valueRowChecked { background: var(--blue-100); color: var(--blue-900); }
@@ -100,7 +101,7 @@
 /* ========================================================================== */
 
 .modalBackdrop { position: fixed; inset: 0; z-index: 100500; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: rgba(15, 37, 87, 0.32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fadeIn 0.18s ease; }
-.modalCard { width: 100%; max-height: calc(100vh - 48px); display: flex; flex-direction: column; background: var(--white); border-radius: 20px; border: 1px solid var(--blue-100); box-shadow: 0 40px 90px -24px rgba(15, 37, 87, 0.45); overflow: hidden; animation: modalIn 0.24s var(--ease); }
+.modalCard { width: 100%; max-height: calc(100vh - 48px); display: flex; flex-direction: column; background: var(--white); border-radius: 20px; border: 1px solid var(--blue-100); box-shadow: 0 40px 90px -24px rgba(15, 37, 87, 0.45); overflow: hidden; animation: modalIn 0.36s cubic-bezier(0.34, 1.3, 0.64, 1); }
 .modalHeader { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; background: linear-gradient(120deg, var(--blue-700) 0%, var(--blue-600) 100%); color: var(--white); }
 .modalHeaderLeft { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .modalIcon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: var(--white); color: var(--blue-700); display: flex; align-items: center; justify-content: center; }
@@ -239,9 +240,9 @@
 /* KEYFRAMES                                                                  */
 /* ========================================================================== */
 
-@keyframes popIn { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .floatPanel, .modalBackdrop, .modalCard { animation: none; }
 }

@@ -15,11 +15,13 @@ import styles from "./PilotLayout.module.css";
 export default function PilotLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isHome = pathname === "/pilot/home";
+  // Le board a son propre fond, plus léger : on n'empile pas deux fonds animés plein écran.
+  const ownBackground = pathname === "/pilot/board";
 
   return (
     <AuthGuard>
       <div className={styles.shell}>
-        <InteractiveBackground />
+        {!ownBackground && <InteractiveBackground />}
         {!isHome && <PilotNavbar />}
 
         <div className={isHome ? styles.homeWrapper : styles.contentWrapper}>

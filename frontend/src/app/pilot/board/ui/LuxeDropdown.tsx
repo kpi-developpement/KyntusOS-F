@@ -199,6 +199,7 @@ export default function LuxeDropdown({
                   <div
                     key={opt.value}
                     data-idx={i}
+                    style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
                     role="option"
                     aria-selected={isSelected}
                     className={`${styles.optionItem} ${isSelected ? styles.optionSelected : ""} ${i === activeIdx ? styles.optionActive : ""}`}

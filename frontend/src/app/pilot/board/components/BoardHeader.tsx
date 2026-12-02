@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FolderKanban, CircleDot, Clock, CheckCircle2, ShieldCheck, Layers } from "lucide-react";
 import LuxeDropdown, { LuxeOption } from "../ui/LuxeDropdown";
 import styles from "../PilotBoard.module.css";
@@ -25,6 +25,32 @@ interface BoardHeaderProps {
 }
 
 const EMPTY_STATS: BoardStats = { total: 0, todo: 0, progress: 0, done: 0, validated: 0 };
+
+/** Compteur qui défile jusqu'à la nouvelle valeur (≈ 600 ms, une seule boucle rAF). */
+function CountUp({ value }: { value: number }) {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    const start = from.current;
+    if (start === value) return;
+    const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 600;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      setShown(Math.round(start + (value - start) * eased));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else from.current = value;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      from.current = value;
+    };
+  }, [value]);
+  return <>{shown}</>;
+}
 
 export default function BoardHeader({
   user,
@@ -71,8 +97,15 @@ export default function BoardHeader({
 
       {/* KPI */}
       <div className={styles.heroKpis}>
-        <div className={styles.heroRing} title={`${finished} / ${stats.total} traités`}>
+        <div className={styles.heroRing} title={`${finished} / ${stats.total} traités`} style={{ "--ring-c": C } as React.CSSProperties}>
           <svg viewBox="0 0 64 64" width="64" height="64">
+            <defs>
+              <linearGradient id="kxRingGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#60a5fa" />
+                <stop offset="55%" stopColor="#2563eb" />
+                <stop offset="100%" stopColor="#1e40af" />
+              </linearGradient>
+            </defs>
             <circle cx="32" cy="32" r={R} className={styles.ringTrack} />
             <circle
               cx="32"
@@ -84,7 +117,7 @@ export default function BoardHeader({
             />
           </svg>
           <div className={styles.ringLabel}>
-            <b>{pct}%</b>
+            <b><CountUp value={pct} />%</b>
             <small>traité</small>
           </div>
         </div>
@@ -99,9 +132,12 @@ export default function BoardHeader({
               onClick={() => onStatusClick(active ? "ALL" : t.id)}
               title={active ? "Retirer ce filtre" : `Afficher : ${t.label}`}
             >
+              <span className={styles.kpiShare} aria-hidden>
+                <i style={{ transform: `scaleX(${stats.total ? t.value / stats.total : 0})` }} />
+              </span>
               <span className={styles.kpiIcon}>{t.icon}</span>
               <span className={styles.kpiText}>
-                <b>{t.value}</b>
+                <b><CountUp value={t.value} /></b>
                 <small>{t.label}</small>
               </span>
             </button>

@@ -10,6 +10,18 @@ import java.util.Optional;
 
 public interface TaskRepository extends JpaRepository<Task, Long> {
 
+    /** Statuts qui veulent dire "validé / verrouillé par l'admin" (mêmes que le front). */
+    List<String> ADMIN_LOCKED_STATUSES = List.of("VALIDATED", "VALIDE_FINAL", "VALIDÉ_FINAL", "VALIDE", "ARCHIVED", "CLOSED");
+
+    /**
+     * Missions (templates) où TOUTES les tâches du pilote sont validées par l'admin :
+     * le pilote a fini et l'admin a tout validé -> plus rien à faire dedans.
+     */
+    @Query("SELECT t.template.id FROM Task t WHERE t.assignee.id = :uid AND t.template IS NOT NULL " +
+            "GROUP BY t.template.id " +
+            "HAVING SUM(CASE WHEN UPPER(TRIM(t.status)) IN :locked THEN 1 ELSE 0 END) = COUNT(t)")
+    List<Long> findFullyValidatedTemplateIds(@Param("uid") Long uid, @Param("locked") java.util.Collection<String> locked);
+
     // --- STANDARD QUERIES ---
     List<Task> findByTemplateId(Long templateId);
     List<Task> findByAssigneeId(Long assigneeId);

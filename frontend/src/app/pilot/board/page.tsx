@@ -120,7 +120,8 @@ export default function PilotBoard() {
       const currentUser = JSON.parse(stored);
       setUser(currentUser);
       if (currentUser?.id) {
-        fetch(`${API_URL}/templates?userId=${currentUser.id}`)
+        // hideCompleted : les missions dont toutes les lignes sont validées par l'admin disparaissent
+        fetch(`${API_URL}/templates?userId=${currentUser.id}&hideCompleted=true`)
           .then((res) => res.json())
           .then((data) => {
             const list = Array.isArray(data) ? data : [];
@@ -463,25 +464,47 @@ export default function PilotBoard() {
     return { values, pendingCount };
   }, [openMenu, tasks, pendingOnly, statusFilter, taskPassesFilters, getTaskCellValue, colFilters]);
 
-  // Toolbar cascading values
+  // Toolbar cascading values.
+  // Les valeurs suivent le statut : sans statut choisi (et « à traiter seulement » actif), seules
+  // les lignes encore À FAIRE / EN COURS comptent -> une valeur dont tous les EPS sont terminés
+  // disparaît de la liste ; elle revient quand on choisit le statut « Terminé ».
+  const taskMatchesStatus = useCallback(
+    (t: { status?: string }) => {
+      if (statusFilter === "ALL") return !pendingOnly || isTaskPending(t);
+      if (statusFilter === "VALIDATED") return isTaskLockedByAdmin(t);
+      return !isTaskLockedByAdmin(t) && (t.status || "A_FAIRE") === statusFilter;
+    },
+    [statusFilter, pendingOnly]
+  );
+
   const columnDistinctOptions = useMemo<LuxeOption[]>(() => {
     if (filterColumn === "ALL") return [];
     const counts = new Map<string, number>();
     let empty = 0;
+    let total = 0;
     tasks.forEach((t) => {
+      if (!taskMatchesStatus(t)) return;
+      total++;
       const v = getTaskCellValue(t, filterColumn);
       if (!v) empty++;
       else counts.set(v, (counts.get(v) || 0) + 1);
     });
+    // la valeur déjà choisie reste visible (à 0) pour ne pas « perdre » le filtre en cours
+    if (columnExactValue !== "ALL" && columnExactValue !== "__EMPTY__" && !counts.has(columnExactValue)) {
+      counts.set(columnExactValue, 0);
+    }
+    const scope = statusFilter === "ALL" ? (pendingOnly ? " à traiter" : "") : "";
     const opts: LuxeOption[] = [
-      { value: "ALL", label: `Toutes les valeurs (${tasks.length})`, badge: tasks.length, icon: <Layers size={14} /> },
+      { value: "ALL", label: `Toutes les valeurs${scope}`, badge: total, icon: <Layers size={14} /> },
     ];
-    if (empty > 0) opts.push({ value: "__EMPTY__", label: "[Vide / Non renseigné]", badge: empty, icon: <CircleDot size={14} /> });
+    if (empty > 0 || columnExactValue === "__EMPTY__") {
+      opts.push({ value: "__EMPTY__", label: "[Vide / Non renseigné]", badge: empty, icon: <CircleDot size={14} /> });
+    }
     Array.from(counts.entries())
       .sort((a, b) => cmpText(a[0], b[0]))
       .forEach(([v, c]) => opts.push({ value: v, label: v, badge: c }));
     return opts;
-  }, [tasks, filterColumn, getTaskCellValue]);
+  }, [tasks, filterColumn, columnExactValue, statusFilter, pendingOnly, getTaskCellValue, taskMatchesStatus]);
 
   const filteredTasks = useMemo(() => {
     const matching = tasks.filter((t) => taskPassesFilters(t));
@@ -874,7 +897,7 @@ export default function PilotBoard() {
             <div className={styles.countBadge}>
               <ListChecks size={15} />
               <span>
-                <b>{filteredTasks.length}</b> / {tasks.length} lignes
+                <b key={filteredTasks.length}>{filteredTasks.length}</b> / {tasks.length} lignes
               </span>
             </div>
           </div>

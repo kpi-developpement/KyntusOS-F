@@ -1,7 +1,7 @@
 /* ========================================================================== */
-/* SAPPHIRE & ALABASTER BACKGROUND — 70% WHITE / 30% BLUE                     */
-/* Perf: one fixed layer, static grid, only transform/opacity animate,        */
-/* everything paused when the tab is hidden.                                   */
+/* BOARD BACKGROUND — remplace le fond global sur cette page                  */
+/* Perf : une couche fixe, contain: strict, uniquement transform / opacity,   */
+/* tout en pause quand l'onglet est caché.                                     */
 /* ========================================================================== */
 
 .container {
@@ -11,34 +11,15 @@
   overflow: hidden;
   pointer-events: none;
   contain: strict;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #e8f1fe 100%);
+  /* orbes peints dans la base : aucun calque animé en plus */
+  background:
+    radial-gradient(760px 760px at 92% -6%, rgba(37, 99, 235, 0.12), rgba(29, 78, 216, 0.04) 45%, transparent 70%),
+    radial-gradient(660px 660px at 4% 108%, rgba(56, 189, 248, 0.13), rgba(2, 132, 199, 0.04) 50%, transparent 70%),
+    radial-gradient(900px 500px at 50% 40%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #e8f1fe 100%);
 }
 
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.sapphireOrbPrimary {
-  top: -18%;
-  right: -8%;
-  width: 760px;
-  height: 760px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.13) 0%, rgba(29, 78, 216, 0.05) 45%, transparent 70%);
-  animation: floatSlow 18s ease-in-out infinite alternate;
-}
-
-.sapphireOrbSecondary {
-  bottom: -24%;
-  left: -12%;
-  width: 660px;
-  height: 660px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.13) 0%, rgba(2, 132, 199, 0.04) 50%, transparent 70%);
-  animation: floatSlow 22s ease-in-out infinite alternate-reverse;
-}
-
-/* mouse-following glow (moved with transform by JS, 1 update per frame max) */
+/* halo qui suit la souris (déplacé en transform par le JS) */
 .interactiveAura {
   position: absolute;
   top: 0;
@@ -46,13 +27,39 @@
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, rgba(96, 165, 250, 0.06) 35%, transparent 65%);
   transform: translate3d(-1000px, -1000px, 0);
   will-change: transform;
-  transition: opacity 0.4s;
 }
 
-/* perspective floor grid — STATIC (an animated 3D masked layer costs a lot of FPS) */
+/* flux de données : une goutte de lumière descend le long de fines lignes */
+.streams { position: absolute; inset: 0; }
+.streams span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  overflow: hidden;
+  background: linear-gradient(180deg, transparent, rgba(37, 99, 235, 0.07) 20%, rgba(37, 99, 235, 0.07) 80%, transparent);
+  animation: none;
+}
+.streams span::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 3px;
+  height: 120px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, transparent, rgba(59, 130, 246, 0.55), transparent);
+  transform: translate3d(0, -140px, 0);
+  animation: drop 8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: inherit;
+  animation-duration: inherit;
+  will-change: transform;
+}
+
+/* sol en perspective — STATIQUE (une couche 3D masquée animée coûte cher) */
 .grid3d {
   position: absolute;
   left: -50%;
@@ -60,8 +67,8 @@
   width: 200%;
   height: 90%;
   background-image:
-    linear-gradient(rgba(37, 99, 235, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   transform: perspective(900px) rotateX(70deg);
   transform-origin: center top;
@@ -75,21 +82,33 @@
   left: 12.5%;
   width: 75%;
   height: 3px;
+  overflow: hidden;
   background: linear-gradient(90deg, transparent, #2563eb, #60a5fa, #2563eb, transparent);
   opacity: 0.8;
 }
+.topBeam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 25%;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  animation: scan 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
 
-.paused .sapphireOrbPrimary,
-.paused .sapphireOrbSecondary {
+.paused .streams span::after,
+.paused .topBeam::after {
   animation-play-state: paused;
 }
 
-@keyframes floatSlow {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(28px, -22px, 0) scale(1.05); }
+@keyframes drop {
+  0% { transform: translate3d(0, -140px, 0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate3d(0, 105vh, 0); opacity: 0; }
 }
+@keyframes scan { 0% { transform: translateX(-100%); } 70%, 100% { transform: translateX(400%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .sapphireOrbPrimary, .sapphireOrbSecondary { animation: none; }
+  .streams span::after, .topBeam::after { animation: none; }
   .interactiveAura { display: none; }
 }

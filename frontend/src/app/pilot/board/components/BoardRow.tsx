@@ -185,7 +185,8 @@ function BoardRowImpl({
         </div>
       </td>
       <td className={`${styles.tdCell} ${styles.stickyColStatus}`}>
-        <StatusPill status={status} onClick={() => onStatus(task)} />
+        {/* key = statut : la pastille « rebondit » à chaque changement */}
+        <StatusPill key={status} status={status} onClick={() => onStatus(task)} />
       </td>
 
       {cols.map((col) => {
