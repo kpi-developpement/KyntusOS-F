@@ -151,6 +151,7 @@ export default function BoardHeader({
           variant="hero"
           align="right"
           minWidth={300}
+          menuWidth={390}
           icon={<FolderKanban size={16} />}
           prefixLabel="MISSION"
           placeholder="SÉLECTIONNER UNE MISSION..."

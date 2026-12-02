@@ -1,5 +1,6 @@
 package com.kyntus.Workflow.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -40,4 +41,11 @@ public class User {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private Map<String, Boolean> permissions;
+
+    // --- PRÉFÉRENCES DU PILOTE (ex : ordre des colonnes du board) ---
+    // Lues / écrites uniquement via /api/users/{id}/preferences : jamais dans les autres réponses.
+    @JsonIgnore
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private Map<String, Object> preferences;
 }

@@ -22,6 +22,17 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
             "HAVING SUM(CASE WHEN UPPER(TRIM(t.status)) IN :locked THEN 1 ELSE 0 END) = COUNT(t)")
     List<Long> findFullyValidatedTemplateIds(@Param("uid") Long uid, @Param("locked") java.util.Collection<String> locked);
 
+    /**
+     * Par mission où le pilote a des tâches : [templateId, total, validées admin, terminées, en cours].
+     * (à faire = total - validées - terminées - en cours)
+     */
+    @Query("SELECT t.template.id, COUNT(t), " +
+            "SUM(CASE WHEN UPPER(TRIM(t.status)) IN :locked THEN 1 ELSE 0 END), " +
+            "SUM(CASE WHEN UPPER(TRIM(t.status)) = 'DONE' THEN 1 ELSE 0 END), " +
+            "SUM(CASE WHEN UPPER(TRIM(t.status)) = 'EN_COURS' THEN 1 ELSE 0 END) " +
+            "FROM Task t WHERE t.assignee.id = :uid AND t.template IS NOT NULL GROUP BY t.template.id")
+    List<Object[]> findMissionStatsForPilot(@Param("uid") Long uid, @Param("locked") java.util.Collection<String> locked);
+
     // --- STANDARD QUERIES ---
     List<Task> findByTemplateId(Long templateId);
     List<Task> findByAssigneeId(Long assigneeId);

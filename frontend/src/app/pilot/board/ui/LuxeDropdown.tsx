@@ -16,6 +16,11 @@ export interface LuxeOption {
   label: string;
   badge?: string | number;
   icon?: React.ReactNode;
+  /** petite ligne sous le libellé (ex : "60 EPS · 43 % traité") */
+  meta?: string;
+  /** 0..1 → fine barre de progression sous l'option */
+  progress?: number;
+  badgeTone?: "active" | "ok" | "muted";
 }
 
 interface LuxeDropdownProps {
@@ -202,20 +207,32 @@ export default function LuxeDropdown({
                     style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
                     role="option"
                     aria-selected={isSelected}
-                    className={`${styles.optionItem} ${isSelected ? styles.optionSelected : ""} ${i === activeIdx ? styles.optionActive : ""}`}
+                    className={`${styles.optionItem} ${opt.meta ? styles.optionRich : ""} ${isSelected ? styles.optionSelected : ""} ${i === activeIdx ? styles.optionActive : ""}`}
                     onMouseEnter={() => setActiveIdx(i)}
                     onClick={() => pick(opt.value)}
                   >
                     <div className={styles.optionLeft}>
-                      {opt.icon && <span className={styles.optionIcon}>{opt.icon}</span>}
-                      <span className={styles.optionLabel} title={opt.label}>
-                        {opt.label}
+                      {opt.icon && <span className={styles.optionIcon} data-tone={opt.badgeTone}>{opt.icon}</span>}
+                      <span className={styles.optionText}>
+                        <span className={styles.optionLabel} title={opt.label}>
+                          {opt.label}
+                        </span>
+                        {opt.meta && <span className={styles.optionMeta}>{opt.meta}</span>}
                       </span>
                     </div>
                     <div className={styles.optionRight}>
-                      {opt.badge !== undefined && <span className={styles.optionBadge}>{opt.badge}</span>}
+                      {opt.badge !== undefined && (
+                        <span className={styles.optionBadge} data-tone={opt.badgeTone}>
+                          {opt.badge}
+                        </span>
+                      )}
                       {isSelected && <Check size={14} />}
                     </div>
+                    {typeof opt.progress === "number" && (
+                      <span className={styles.optionProgress} aria-hidden>
+                        <i style={{ transform: `scaleX(${Math.max(0, Math.min(1, opt.progress))})` }} />
+                      </span>
+                    )}
                   </div>
                 );
               })

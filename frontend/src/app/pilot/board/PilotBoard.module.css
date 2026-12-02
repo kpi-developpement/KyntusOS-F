@@ -254,6 +254,72 @@
 .colIconBtn:disabled { opacity: 0.3; cursor: not-allowed; }
 .colIconBtnMuted { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
 
+/* « Mon ordre » : l'ordre des colonnes vient du profil */
+.layoutChip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 99px;
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.2px; color: #fff;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-700)); box-shadow: 0 4px 10px -6px rgba(29, 78, 216, 0.9);
+  animation: numPop 0.45s var(--spring);
+}
+
+/* PROFILE CARD (dans le studio des colonnes) */
+.profileCard {
+  position: relative; margin: 10px 10px 2px; padding: 11px 12px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--blue-100); background: linear-gradient(160deg, #ffffff, var(--blue-50));
+  animation: rise 0.35s var(--ease) backwards;
+}
+.profileCard::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+.profileCardOn { border-color: var(--blue-300); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08); }
+.profileCardOn::before { animation: heroSheen 3.5s var(--ease) 0.4s 1; }
+.profileCardHead { display: flex; align-items: center; gap: 10px; }
+.profileIcon {
+  flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #fff;
+  background: linear-gradient(140deg, var(--blue-500), var(--blue-800)); box-shadow: 0 8px 16px -8px rgba(29, 78, 216, 0.8);
+  transition: transform 0.45s var(--spring);
+}
+.profileCard:hover .profileIcon { transform: rotate(-8deg) scale(1.06); }
+.profileText { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.profileText b { font-size: 0.8rem; font-weight: 800; color: var(--ink); }
+.profileText small { font-size: 0.68rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
+.profileState {
+  flex-shrink: 0; padding: 3px 8px; border-radius: 99px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.4px; text-transform: uppercase;
+  color: var(--muted); background: #fff; border: 1px solid var(--line);
+}
+.profileState[data-state="on"] { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-line); }
+.profileState[data-state="diff"] { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
+.profileActions { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.profileSaveBtn, .profileGhostBtn, .profileDangerBtn {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px;
+  padding: 0 12px; border-radius: 10px; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  transition: transform 0.3s var(--spring), background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.25s;
+}
+.profileSaveBtn {
+  flex: 1; color: #fff; border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+  box-shadow: 0 10px 20px -12px rgba(29, 78, 216, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.profileSaveBtn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+  transform: translateX(-110%); transition: transform 0.7s var(--ease);
+}
+.profileSaveBtn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 24px -12px rgba(29, 78, 216, 0.95); }
+.profileSaveBtn:hover:not(:disabled)::after { transform: translateX(110%); }
+.profileSaveBtn:disabled { opacity: 0.6; cursor: progress; }
+.profileSaveBtn svg { transition: transform 0.4s var(--spring); }
+.profileSaveBtn:hover:not(:disabled) svg { transform: translateY(-1px) scale(1.12); }
+.profileGhostBtn { color: var(--blue-700); background: #fff; border: 1px solid var(--blue-200); }
+.profileGhostBtn:hover { background: var(--blue-50); border-color: var(--blue-400); transform: translateY(-1px); }
+.profileGhostBtn svg { transition: transform 0.5s var(--ease); }
+.profileGhostBtn:hover svg { transform: rotate(-30deg); }
+.profileDangerBtn { width: 32px; padding: 0; color: var(--warn); background: #fff; border: 1px solid var(--warn-line); }
+.profileDangerBtn:hover { color: #fff; background: var(--warn); border-color: var(--warn); transform: translateY(-1px); }
+.profileSaveBtn:active, .profileGhostBtn:active, .profileDangerBtn:active { transform: scale(0.95); }
+
 /* ========================================================================== */
 /* 3. TOOLBAR, MASS ACTIONS, ACTIVE RULES                                     */
 /* ========================================================================== */
@@ -670,5 +736,5 @@
   .massActionBanner, .emptyIconCircle, .spinSlow, .ruleChipSort, .ruleChipFilter, .ruleChipPending,
   .heroHeader::after, .heroRing::after, .ringValue, .kpiTile, .commandBar, .actionsWrapper, .trRow, .statusBtn,
   .statusProgress .statusIcon svg, .footerProgress i::after, .emptyIconCircle::after, .noMatchBox > *, .colStudioItem,
-  .trRow[data-status="EN_COURS"] .epsBadge::after, .countBadge b { animation: none; }
+  .trRow[data-status="EN_COURS"] .epsBadge::after, .countBadge b, .layoutChip, .profileCard, .profileCardOn::before { animation: none; }
 }

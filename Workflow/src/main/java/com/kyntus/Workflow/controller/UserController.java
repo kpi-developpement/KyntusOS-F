@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -70,6 +71,48 @@ public class UserController {
             user.setPassword(passwordEncoder.encode(newPassword));
             userRepository.save(user);
             return ResponseEntity.ok(Map.of("message", "Mot de passe réinitialisé avec succès"));
+        }).orElse(ResponseEntity.notFound().build());
+    }
+
+    // ========================================================================
+    // PRÉFÉRENCES DU PILOTE (suivent le profil, pas le navigateur)
+    // ========================================================================
+    /** Toutes les préférences du compte (objet vide si rien d'enregistré). */
+    @GetMapping("/{id}/preferences")
+    public ResponseEntity<Map<String, Object>> getPreferences(@PathVariable Long id) {
+        return userRepository.findById(id)
+                .map(u -> ResponseEntity.ok(u.getPreferences() == null ? Map.<String, Object>of() : u.getPreferences()))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    /** Remplace UNE préférence (ex : "boardColumns"). Corps JSON libre, 64 Ko max. */
+    @PutMapping("/{id}/preferences/{key}")
+    public ResponseEntity<?> putPreference(@PathVariable Long id, @PathVariable String key, @RequestBody Object value) {
+        if (!key.matches("[A-Za-z0-9_-]{1,64}")) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Clé de préférence invalide"));
+        }
+        if (String.valueOf(value).length() > 65_536) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Préférence trop volumineuse"));
+        }
+        return userRepository.findById(id).map(user -> {
+            Map<String, Object> prefs = user.getPreferences() == null ? new HashMap<>() : new HashMap<>(user.getPreferences());
+            prefs.put(key, value);
+            user.setPreferences(prefs);
+            userRepository.save(user);
+            return ResponseEntity.ok(Map.of(key, value));
+        }).orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}/preferences/{key}")
+    public ResponseEntity<?> deletePreference(@PathVariable Long id, @PathVariable String key) {
+        return userRepository.findById(id).map(user -> {
+            if (user.getPreferences() != null && user.getPreferences().containsKey(key)) {
+                Map<String, Object> prefs = new HashMap<>(user.getPreferences());
+                prefs.remove(key);
+                user.setPreferences(prefs);
+                userRepository.save(user);
+            }
+            return ResponseEntity.ok(Map.of("deleted", key));
         }).orElse(ResponseEntity.notFound().build());
     }
 

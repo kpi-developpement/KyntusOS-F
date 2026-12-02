@@ -6,6 +6,7 @@ import {
   Activity, ListChecks, Lock, Edit3, CheckCircle2, CircleDot, FileSpreadsheet, Info, GripVertical, ChevronLeft,
   ChevronRight, SlidersHorizontal, RotateCcw, Eye, EyeOff, ArrowUpToLine, X, ArrowUpAZ, ArrowDownZA, ArrowUpDown,
   AlignLeft, Filter, FilterX, BookmarkCheck, Scale, Layers, ChevronDown, Hourglass, Rows3, Rows4, Loader2,
+  TramFront, FolderKanban, UserRoundCheck, Save, Trash2, Undo2,
 } from "lucide-react";
 import { toast } from "@/components/ui/Toaster";
 
@@ -21,6 +22,7 @@ import { LuxeOption } from "./ui/LuxeDropdown";
 import {
   universalCopyToClipboard, extractTaskEPS, isTaskLockedByAdmin, isTaskPending, STATUS_LABELS, EMPTY_TOKEN,
   DEFAULT_DECISIONS, DecisionChoice, makeId, readStorage, writeStorage,
+  ProfileLayout, parseProfileLayout, applyProfileLayout,
 } from "./lib/boardUtils";
 import styles from "./PilotBoard.module.css";
 
@@ -72,6 +74,10 @@ export default function PilotBoard() {
   const dropTargetRef = useRef<{ col: string; side: DropSide } | null>(null);
   const [armedDragCol, setArmedDragCol] = useState<string | null>(null);
   const [isColStudioOpen, setIsColStudioOpen] = useState(false);
+  // Ordre des colonnes enregistré dans le PROFIL du pilote (serveur) → suit le pilote partout
+  const [profileLayout, setProfileLayout] = useState<ProfileLayout | null>(null);
+  const [layoutSource, setLayoutSource] = useState<"profile" | "mission" | "default">("default");
+  const [savingProfile, setSavingProfile] = useState(false);
   const colStudioBtnRef = useRef<HTMLButtonElement>(null);
 
   // In-column sort & filters (multi columns, multi values)
@@ -120,18 +126,31 @@ export default function PilotBoard() {
       const currentUser = JSON.parse(stored);
       setUser(currentUser);
       if (currentUser?.id) {
-        // hideCompleted : les missions dont toutes les lignes sont validées par l'admin disparaissent
-        fetch(`${API_URL}/templates?userId=${currentUser.id}&hideCompleted=true`)
+        const uid = currentUser.id;
+        // Missions du pilote uniquement (celles où il a des lignes), sans celles déjà validées par l'admin,
+        // avec les compteurs. Repli sur l'ancien endpoint si le backend n'est pas encore à jour.
+        fetch(`${API_URL}/templates/pilot/${uid}`)
+          .then((res) => (res.ok ? res : fetch(`${API_URL}/templates?userId=${uid}&hideCompleted=true`)))
           .then((res) => res.json())
           .then((data) => {
-            const list = Array.isArray(data) ? data : [];
+            const list: { id: number | string; todo?: number; inProgress?: number }[] = Array.isArray(data) ? data : [];
+            const pending = (t: { todo?: number; inProgress?: number }) => Number(t.todo || 0) + Number(t.inProgress || 0);
+            // missions avec du travail en premier, puis les plus récentes
+            list.sort((a, b) => Number(pending(b) > 0) - Number(pending(a) > 0) || Number(b.id) - Number(a.id));
             setTemplates(list);
-            if (list.length > 0) setSelectedTemplate((prev) => prev || String(list[0].id));
+            const last = readStorage<string | null>(`kyntus_board_last_mission_${uid}`, null);
+            if (list.length > 0) {
+              setSelectedTemplate((prev) => prev || (last && list.some((t) => String(t.id) === last) ? last : String(list[0].id)));
+            }
           })
           .catch((err) => {
             console.error("Connection Error:", err);
             toast({ message: "ERREUR SYNCHRONISATION SERVEUR", type: "error" });
           });
+        fetch(`${API_URL}/users/${uid}/preferences`)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((prefs) => setProfileLayout(parseProfileLayout(prefs?.boardColumns)))
+          .catch(() => { /* préférences indisponibles : ordre local */ });
       }
     } catch (e) {
       console.error("Invalid user in localStorage", e);
@@ -177,6 +196,10 @@ export default function PilotBoard() {
   };
 
   useEffect(() => {
+    if (user?.id && selectedTemplate) writeStorage(`kyntus_board_last_mission_${user.id}`, selectedTemplate);
+  }, [user, selectedTemplate]);
+
+  useEffect(() => {
     refreshTasks();
     setColFilters({});
     setSortConfig(null);
@@ -202,49 +225,86 @@ export default function PilotBoard() {
     return Array.from(cols);
   }, [tasks, allowedFields]);
 
+  // Ordre affiché = le plus récent entre (a) l'ordre de mon profil et (b) un réglage fait dans cette mission.
   useEffect(() => {
     if (!selectedTemplate || defaultOrderedCols.length === 0) {
       setColumnOrder(defaultOrderedCols);
       return;
     }
-    const hidden = readStorage<string[] | null>(`kyntus_col_hidden_${selectedTemplate}`, null);
-    const wrap = readStorage<string[] | null>(`kyntus_col_wrap_${selectedTemplate}`, null);
-    const order = readStorage<string[] | null>(`kyntus_col_order_${selectedTemplate}`, null);
-    setHiddenColumns(Array.isArray(hidden) ? hidden : []);
-    setWrappedColumns(Array.isArray(wrap) ? wrap : allowedFields);
+    const tpl = selectedTemplate;
+    const hidden = readStorage<string[] | null>(`kyntus_col_hidden_${tpl}`, null);
+    const wrap = readStorage<string[] | null>(`kyntus_col_wrap_${tpl}`, null);
+    const order = readStorage<string[] | null>(`kyntus_col_order_${tpl}`, null);
+    const localAt = readStorage<number>(`kyntus_col_layout_at_${tpl}`, 0);
+    const prof = profileLayout ? applyProfileLayout(defaultOrderedCols, profileLayout, allowedFields) : null;
+    const hasLocal = (Array.isArray(order) && order.length > 0) || Array.isArray(hidden) || Array.isArray(wrap);
+    const localWins = hasLocal && (!profileLayout || localAt > profileLayout.savedAt);
+
+    if (!localWins && prof) {
+      setColumnOrder(prof.order);
+      setHiddenColumns(prof.hidden);
+      setWrappedColumns(prof.wrap);
+      setLayoutSource("profile");
+      return;
+    }
+    const base = prof?.order ?? defaultOrderedCols;
+    setHiddenColumns(Array.isArray(hidden) ? hidden : prof?.hidden ?? []);
+    setWrappedColumns(Array.isArray(wrap) ? wrap : prof?.wrap ?? allowedFields);
     if (Array.isArray(order) && order.length > 0) {
       const existing = new Set(defaultOrderedCols);
       const valid = order.filter((c) => existing.has(c));
       const validSet = new Set(valid);
-      setColumnOrder([...valid, ...defaultOrderedCols.filter((c) => !validSet.has(c))]);
+      setColumnOrder([...valid, ...base.filter((c) => !validSet.has(c))]);
     } else {
-      setColumnOrder(defaultOrderedCols);
+      setColumnOrder(base);
     }
-  }, [selectedTemplate, defaultOrderedCols, allowedFields]);
+    setLayoutSource(hasLocal ? "mission" : "default");
+  }, [selectedTemplate, defaultOrderedCols, allowedFields, profileLayout]);
+
+  /** Un réglage fait dans cette mission devient prioritaire (jusqu'au prochain enregistrement du profil). */
+  const touchMissionLayout = () => {
+    if (!selectedTemplate) return;
+    writeStorage(`kyntus_col_layout_at_${selectedTemplate}`, Date.now());
+    setLayoutSource("mission");
+  };
+
+  const clearMissionLayout = () => {
+    if (!selectedTemplate) return;
+    ["order", "hidden", "wrap", "layout_at"].forEach((k) => {
+      try { localStorage.removeItem(`kyntus_col_${k}_${selectedTemplate}`); } catch { /* stockage indisponible */ }
+    });
+  };
 
   const saveColumnOrder = (next: string[]) => {
     setColumnOrder(next);
     if (selectedTemplate) writeStorage(`kyntus_col_order_${selectedTemplate}`, next);
+    touchMissionLayout();
   };
 
-  const toggleInList = (setter: React.Dispatch<React.SetStateAction<string[]>>, key: string, col: string) =>
+  const toggleInList = (setter: React.Dispatch<React.SetStateAction<string[]>>, key: string, col: string) => {
     setter((prev) => {
       const next = prev.includes(col) ? prev.filter((c) => c !== col) : [...prev, col];
       if (selectedTemplate) writeStorage(`${key}_${selectedTemplate}`, next);
       return next;
     });
+    touchMissionLayout();
+  };
   const toggleColumnVisibility = (col: string) => toggleInList(setHiddenColumns, "kyntus_col_hidden", col);
   const toggleColumnWrap = (col: string) => toggleInList(setWrappedColumns, "kyntus_col_wrap", col);
 
+  /** Ordre d'origine du fichier, pour cette mission seulement (le profil reste intact). */
   const handleResetColumnLayout = () => {
     setColumnOrder(defaultOrderedCols);
     setHiddenColumns([]);
     setWrappedColumns(allowedFields);
     setGlobalWrap(false);
     if (selectedTemplate) {
-      ["order", "hidden", "wrap"].forEach((k) => localStorage.removeItem(`kyntus_col_${k}_${selectedTemplate}`));
+      writeStorage(`kyntus_col_order_${selectedTemplate}`, defaultOrderedCols);
+      writeStorage(`kyntus_col_hidden_${selectedTemplate}`, []);
+      writeStorage(`kyntus_col_wrap_${selectedTemplate}`, allowedFields);
+      touchMissionLayout();
     }
-    toast({ message: "ORDRE ET AFFICHAGE DES COLONNES RÉINITIALISÉS", type: "success" });
+    toast({ message: "ORDRE D'ORIGINE DU FICHIER RÉTABLI POUR CETTE MISSION", type: "success" });
   };
 
   const moveColumnStep = (col: string, direction: "left" | "right") => {
@@ -696,12 +756,90 @@ export default function PilotBoard() {
 
   const unlockedSelectedCount = useMemo(() => unlockedIdsOf(selectedTasks).length, [selectedTasks, tasks]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const missionOptions: LuxeOption[] = templates.map((tpl: any) => ({
-    value: tpl.id?.toString() || "",
-    label: (tpl.name || "SANS NOM").toUpperCase(),
-    badge: tpl.fields?.length ? `${tpl.fields.length} col.` : undefined,
-  }));
+  const missionOptions: LuxeOption[] = templates.map((tpl: any) => {
+    const id = tpl.id?.toString() || "";
+    // mission ouverte : compteurs en direct (le pilote change des statuts sans recharger)
+    const live = id === selectedTemplate && tasks.length > 0 ? stats : null;
+    const hasStats = live !== null || tpl.total !== undefined;
+    const total = live ? live.total : Number(tpl.total || 0);
+    const pending = live ? live.todo + live.progress : Number(tpl.todo || 0) + Number(tpl.inProgress || 0);
+    const finished = live ? live.done + live.validated : Number(tpl.done || 0) + Number(tpl.validated || 0);
+    const name = String(tpl.name || "SANS NOM");
+    if (!hasStats) {
+      return { value: id, label: name.toUpperCase(), badge: tpl.fields?.length ? `${tpl.fields.length} col.` : undefined };
+    }
+    const opt: LuxeOption = {
+      value: id,
+      label: name.toUpperCase(),
+      icon: total > 0 && pending === 0 ? <CheckCircle2 size={15} /> : /tisseo/i.test(name) ? <TramFront size={15} /> : <FolderKanban size={15} />,
+      badge: total === 0 ? "vide" : pending > 0 ? `${pending} à traiter` : "terminé",
+      badgeTone: total === 0 ? "muted" : pending > 0 ? "active" : "ok",
+      meta: total > 0 ? `${total} EPS · ${Math.round((finished / total) * 100)} % traité` : "Aucune ligne assignée",
+      progress: total > 0 ? finished / total : undefined,
+    };
+    return opt;
+  });
   const missionName = templates.find((t) => t.id?.toString() === selectedTemplate)?.name || null;
+
+  // ------------------------------------------------------------------------
+  // ORDRE DES COLONNES DU PROFIL (serveur)
+  // ------------------------------------------------------------------------
+  const saveProfileLayout = async () => {
+    if (!user?.id || columnOrder.length === 0) return;
+    const payload: ProfileLayout = {
+      order: columnOrder,
+      hidden: hiddenColumns,
+      wrap: wrappedColumns,
+      savedAt: Date.now(),
+      from: missionName || undefined,
+    };
+    setSavingProfile(true);
+    try {
+      const res = await fetch(`${API_URL}/users/${user.id}/preferences/boardColumns`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      clearMissionLayout();
+      setProfileLayout(payload);
+      toast({ message: `ORDRE ENREGISTRÉ DANS VOTRE PROFIL · ${columnOrder.length} COLONNES`, type: "success" });
+    } catch (e) {
+      console.error(e);
+      toast({ message: "Impossible d'enregistrer l'ordre dans le profil", type: "error" });
+    } finally {
+      setSavingProfile(false);
+    }
+  };
+
+  const applyProfileNow = () => {
+    if (!profileLayout) return;
+    clearMissionLayout();
+    const r = applyProfileLayout(defaultOrderedCols, profileLayout, allowedFields);
+    setColumnOrder(r.order);
+    setHiddenColumns(r.hidden);
+    setWrappedColumns(r.wrap);
+    setLayoutSource("profile");
+    toast({ message: `ORDRE DU PROFIL APPLIQUÉ · ${r.matched}/${defaultOrderedCols.length} COLONNES RECONNUES`, type: "success" });
+  };
+
+  const forgetProfileLayout = async () => {
+    if (!user?.id || !profileLayout) return;
+    if (!window.confirm("Supprimer l'ordre des colonnes enregistré dans votre profil ?")) return;
+    try {
+      const res = await fetch(`${API_URL}/users/${user.id}/preferences/boardColumns`, { method: "DELETE" });
+      if (!res.ok) throw new Error(String(res.status));
+      setProfileLayout(null);
+      toast({ message: "ORDRE DU PROFIL SUPPRIMÉ", type: "success" });
+    } catch {
+      toast({ message: "Suppression impossible", type: "error" });
+    }
+  };
+
+  const profileMatched = useMemo(
+    () => (profileLayout ? applyProfileLayout(defaultOrderedCols, profileLayout, allowedFields).matched : 0),
+    [profileLayout, defaultOrderedCols, allowedFields]
+  );
   const activeColFilterKeys = Object.keys(colFilters);
 
   const describeRule = (r: ColumnFilterRule) =>
@@ -891,6 +1029,11 @@ export default function PilotBoard() {
               >
                 <SlidersHorizontal size={14} />
                 <span>Colonnes {visibleOrderedCols.length}/{columnOrder.length}</span>
+                {layoutSource === "profile" && (
+                  <span className={styles.layoutChip} title="L'ordre des colonnes vient de votre profil">
+                    <UserRoundCheck size={11} /> Mon ordre
+                  </span>
+                )}
                 <ChevronDown size={13} />
               </button>
             </div>
@@ -911,13 +1054,50 @@ export default function PilotBoard() {
                   <span>ORGANISER LES COLONNES</span>
                 </div>
                 <div className={styles.colStudioHeaderActions}>
-                  <button type="button" onClick={handleResetColumnLayout} className={styles.colResetMiniBtn}>
+                  <button type="button" onClick={handleResetColumnLayout} className={styles.colResetMiniBtn} title="Ordre d'origine du fichier, pour cette mission">
                     <RotateCcw size={12} />
-                    <span>DÉFAUT</span>
+                    <span>FICHIER</span>
                   </button>
                   <button type="button" onClick={() => setIsColStudioOpen(false)} className={styles.colCloseMiniBtn}>
                     <X size={14} />
                   </button>
+                </div>
+              </div>
+              <div className={`${styles.profileCard} ${layoutSource === "profile" ? styles.profileCardOn : ""}`}>
+                <div className={styles.profileCardHead}>
+                  <span className={styles.profileIcon}><UserRoundCheck size={16} /></span>
+                  <div className={styles.profileText}>
+                    <b>Ordre de mon profil</b>
+                    {profileLayout ? (
+                      <small>
+                        {profileLayout.order.length} colonnes · enregistré le{" "}
+                        {new Date(profileLayout.savedAt).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })}
+                        {" · "}{profileMatched}/{columnOrder.length} reconnues ici
+                      </small>
+                    ) : (
+                      <small>Rangez les colonnes puis enregistrez : chaque nouveau fichier suivra cet ordre.</small>
+                    )}
+                  </div>
+                  <span className={styles.profileState} data-state={layoutSource === "profile" ? "on" : layoutSource === "mission" && profileLayout ? "diff" : "off"}>
+                    {layoutSource === "profile" ? "Appliqué" : layoutSource === "mission" && profileLayout ? "Modifié ici" : profileLayout ? "Disponible" : "Aucun"}
+                  </span>
+                </div>
+                <div className={styles.profileActions}>
+                  <button type="button" className={styles.profileSaveBtn} onClick={saveProfileLayout} disabled={savingProfile || columnOrder.length === 0}>
+                    {savingProfile ? <Loader2 size={13} className={styles.spinSlow} /> : <Save size={13} />}
+                    <span>{profileLayout ? "Mettre à jour mon ordre" : "Enregistrer mon ordre"}</span>
+                  </button>
+                  {profileLayout && layoutSource !== "profile" && (
+                    <button type="button" className={styles.profileGhostBtn} onClick={applyProfileNow} title="Remplacer l'ordre de cette mission par celui du profil">
+                      <Undo2 size={13} />
+                      <span>Appliquer</span>
+                    </button>
+                  )}
+                  {profileLayout && (
+                    <button type="button" className={styles.profileDangerBtn} onClick={forgetProfileLayout} title="Supprimer l'ordre du profil" aria-label="Supprimer l'ordre du profil">
+                      <Trash2 size={13} />
+                    </button>
+                  )}
                 </div>
               </div>
               <div className={styles.colStudioHint}>Glissez-déposez pour réordonner · œil pour masquer · texte complet.</div>

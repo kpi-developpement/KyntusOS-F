@@ -209,3 +209,49 @@ export function normalizeForCompare(
   if (opts.ignoreCase) v = v.toLowerCase();
   return v;
 }
+// ----------------------------------------------------------------------------
+// PROFILE COLUMN LAYOUT — l'ordre des colonnes suit le PROFIL du pilote
+// (enregistré côté serveur), et s'applique à n'importe quelle mission / fichier
+// qui contient les mêmes colonnes, même écrites un peu différemment.
+// ----------------------------------------------------------------------------
+export interface ProfileLayout {
+  order: string[];
+  hidden: string[];
+  wrap: string[];
+  savedAt: number;
+  from?: string;
+}
+
+/** "Commentaire Bytel", "commentaire_bytel", "COMMENTAIRE-BYTEL" → même clé. */
+export const normCol = (s: string) =>
+  String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+export function parseProfileLayout(v: unknown): ProfileLayout | null {
+  if (!v || typeof v !== "object") return null;
+  const o = v as Record<string, unknown>;
+  const arr = (x: unknown) => (Array.isArray(x) ? x.filter((s): s is string => typeof s === "string") : []);
+  const order = arr(o.order);
+  if (order.length === 0) return null;
+  return { order, hidden: arr(o.hidden), wrap: arr(o.wrap), savedAt: Number(o.savedAt) || 0, from: typeof o.from === "string" ? o.from : undefined };
+}
+
+/**
+ * Applique le profil aux colonnes d'une mission :
+ * colonnes reconnues dans l'ordre du profil, puis les nouvelles dans l'ordre du fichier.
+ */
+export function applyProfileLayout(cols: string[], profile: ProfileLayout, editable: string[]) {
+  const rank = new Map<string, number>();
+  profile.order.forEach((c, i) => !rank.has(normCol(c)) && rank.set(normCol(c), i));
+  const known = cols.filter((c) => rank.has(normCol(c))).sort((a, b) => rank.get(normCol(a))! - rank.get(normCol(b))!);
+  const unknown = cols.filter((c) => !rank.has(normCol(c)));
+  const hiddenSet = new Set(profile.hidden.map(normCol));
+  const wrapSet = new Set(profile.wrap.map(normCol));
+  const editableSet = new Set(editable.map(normCol));
+  return {
+    order: [...known, ...unknown],
+    hidden: cols.filter((c) => hiddenSet.has(normCol(c))),
+    // colonnes connues : choix du profil ; nouvelles colonnes d'analyse : texte complet par défaut
+    wrap: cols.filter((c) => wrapSet.has(normCol(c)) || (!rank.has(normCol(c)) && editableSet.has(normCol(c)))),
+    matched: known.length,
+  };
+}
