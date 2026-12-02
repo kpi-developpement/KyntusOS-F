@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Scale,
@@ -14,9 +15,29 @@ import {
   Search,
   Loader2,
   RotateCcw,
+  Database,
+  Coins,
+  ScanSearch,
+  BadgeCheck,
+  type LucideIcon,
 } from "lucide-react";
 import styles from "./Contestation.module.css";
 import { KxHeader } from "@/components/kx";
+import type { SlotKind } from "./SlotScene";
+
+// three.js n'est chargé que sur cette page, après le premier affichage (icône CSS en attendant)
+const SlotScene = dynamic(() => import("./SlotScene"), { ssr: false });
+
+/** Si WebGL est indisponible, on garde simplement l'icône CSS. */
+class ThreeBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 // Proxy /api de Next.js (rewrites -> backend)
 const BACKEND_URL = "/api/contestation/generate";
@@ -33,6 +54,9 @@ const SLOTS: {
   desc: string;
   required: boolean;
   tone: "orange" | "navy" | "salmon" | "green";
+  kind: SlotKind;
+  color: string;
+  icon: LucideIcon;
   columns: string[];
 }[] = [
   {
@@ -43,6 +67,9 @@ const SLOTS: {
     desc: "Une ligne par passage. Vr = nombre de passages en attente validation partenaire.",
     required: true,
     tone: "orange",
+    kind: "global",
+    color: "#f59e0b",
+    icon: Database,
     columns: [
       "idIntervention", "etat", "typeIntervention", "Commentaire Bytel", "A3_FIN_CMD", "KX",
       "C1_NOK_POSE", "C1_PHOTO", "sousCategorieControlePhoto", "période",
@@ -57,6 +84,9 @@ const SLOTS: {
     desc: "Nos montants. Le bloc 3 prend le max entre Bytel et la facture, colonne par colonne.",
     required: true,
     tone: "navy",
+    kind: "facture",
+    color: "#3157c9",
+    icon: Coins,
     columns: ["idIntervention", "INST", "MES", "MATERIEL", "SUPPORT", "LOGISTIQUE", "GOULOTTE", "TOTAL", "Diff"],
   },
   {
@@ -67,6 +97,9 @@ const SLOTS: {
     desc: "Les dossiers en double sont fusionnés : on garde les valeurs renseignées.",
     required: false,
     tone: "salmon",
+    kind: "ca",
+    color: "#ea7a4a",
+    icon: ScanSearch,
     columns: [
       "Type d'installation validé par la CA",
       "Typologie PBO-PTO validée par la CA",
@@ -82,6 +115,9 @@ const SLOTS: {
     desc: "Complète la colonne TVC restée vide après les règles Total = 0 et typologie CA.",
     required: false,
     tone: "green",
+    kind: "etatvf",
+    color: "#16a34a",
+    icon: BadgeCheck,
     columns: ["EPS", "ETAT VF (OK ou NOK)"],
   },
 ];
@@ -120,6 +156,8 @@ export default function ContestationPage() {
   const [files, setFiles] = useState<Record<SlotKey, File | null>>(EMPTY_FILES);
   const [contestType, setContestType] = useState<ContestType>("KYNTUS");
   const [dragOver, setDragOver] = useState<SlotKey | null>(null);
+  const [hoverSlot, setHoverSlot] = useState<SlotKey | null>(null);
+  const [ready3d, setReady3d] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [blob, setBlob] = useState<Blob | null>(null);
@@ -273,6 +311,7 @@ export default function ContestationPage() {
 
       {/* TYPE DE FACTURE */}
       <section className={styles.typeSwitch} role="radiogroup" aria-label="Type de facture">
+        <span className={styles.typeThumb} data-pos={contestType === "TISSEO" ? "2" : "1"} aria-hidden />
         {([
           { id: "KYNTUS", name: "Kyntus", hint: "Identifiants EPS-…" },
           { id: "TISSEO", name: "Tisseo", hint: "Identifiants LOR-…" },
@@ -296,6 +335,7 @@ export default function ContestationPage() {
       <section className={styles.slots} aria-label="Fichiers sources">
         {SLOTS.map((s) => {
           const f = files[s.key];
+          const Icon = s.icon;
           return (
             <div
               key={s.key}
@@ -303,16 +343,33 @@ export default function ContestationPage() {
               onDragOver={(e) => { e.preventDefault(); setDragOver(s.key); }}
               onDragLeave={() => setDragOver(null)}
               onDrop={(e) => onDrop(s.key, e)}
+              onPointerEnter={() => setHoverSlot(s.key)}
+              onPointerLeave={() => setHoverSlot((h) => (h === s.key ? null : h))}
             >
-              <div className={styles.slotTop}>
+              <div className={styles.stage} data-3d={ready3d ? "on" : "off"}>
+                <span className={styles.stageFallback} aria-hidden><Icon size={34} strokeWidth={1.6} /></span>
+                <ThreeBoundary>
+                  <SlotScene
+                    kind={s.kind}
+                    color={s.color}
+                    hovered={hoverSlot === s.key}
+                    dragging={dragOver === s.key}
+                    filled={!!f}
+                    busy={isProcessing}
+                    onReady={() => setReady3d(true)}
+                  />
+                </ThreeBoundary>
                 <span className={styles.slotIndex}>{s.index}</span>
-                <div className={styles.slotTitle}>
-                  <h2>{s.title}</h2>
-                  <span className={s.required ? styles.reqBadge : styles.optBadge}>
-                    {s.required ? "Obligatoire" : "Optionnel"}
+                <span className={s.required ? styles.reqBadge : styles.optBadge}>
+                  {s.required ? "Obligatoire" : "Optionnel"}
+                </span>
+                {f && (
+                  <span className={styles.stageDone}>
+                    <CheckCircle2 size={13} /> Chargé
                   </span>
-                </div>
+                )}
               </div>
+              <h2 className={styles.slotName}>{s.title}</h2>
               <p className={styles.slotDesc}>{s.desc}</p>
 
               <div className={styles.chips}>
@@ -367,17 +424,19 @@ export default function ContestationPage() {
       </section>
 
       {/* ACTION BAR */}
-      <section className={styles.actionBar}>
+      <section className={`${styles.actionBar} ${isProcessing ? styles.actionBarBusy : ""}`}>
         <div className={styles.progress}>
           <span className={styles.progressLabel}>{loaded}/{SLOTS.length} fichiers chargés</span>
-          <div className={styles.progressTrack}>
-            <div className={styles.progressFill} style={{ width: `${(loaded / SLOTS.length) * 100}%` }} />
+          <div className={styles.segments} aria-hidden>
+            {SLOTS.map((s) => (
+              <i key={s.key} data-on={files[s.key] ? "1" : "0"} style={{ "--seg": s.color } as React.CSSProperties} title={s.title} />
+            ))}
           </div>
           {!files.ca && ready && (
             <span className={styles.hint}>Sans le fichier CA, les 4 dernières colonnes resteront vides.</span>
           )}
         </div>
-        <button type="button" className={styles.primaryBtn} onClick={generate} disabled={!ready || isProcessing}>
+        <button type="button" className={`${styles.primaryBtn} ${ready && !isProcessing ? styles.primaryReady : ""}`} onClick={generate} disabled={!ready || isProcessing}>
           {isProcessing ? <Loader2 size={18} className={styles.spin} /> : <Zap size={18} />}
           {isProcessing ? "Génération en cours…" : "Générer la contestation"}
         </button>
