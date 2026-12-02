@@ -1,5 +1,5 @@
 # Project: KyntusOS-F
-_llm_extractor v3.0 · 2026-12-01 11:30 · 29 files · ~13,091 tokens_
+_llm_extractor v3.0 · 2026-12-02 09:41 · 29 files · ~13,144 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
@@ -659,11 +659,14 @@ public class VentilationController {
 public class WorkflowTemplateController {
 
     private final WorkflowTemplateService templateService;
+    private final TaskRepository taskRepository;
 
-    public WorkflowTemplateController(WorkflowTemplateService templateService) { … }
+    public WorkflowTemplateController(WorkflowTemplateService templateService, TaskRepository taskRepository) { … }
 
     @GetMapping
-    public ResponseEntity<List<WorkflowTemplate>> getTemplates(@RequestParam(required = false) Long userId) { … }
+    public ResponseEntity<List<WorkflowTemplate>> getTemplates(
+            @RequestParam(required = false) Long userId,
+            @RequestParam(required = false, defaultValue = "false") boolean hideCompleted) { … }
 
     @PostMapping
     public ResponseEntity<WorkflowTemplate> create(@RequestBody WorkflowTemplateDto dto) { … }
