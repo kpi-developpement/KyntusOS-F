@@ -1,5 +1,5 @@
 import {
-  LayoutList, KanbanSquare, History, Database, Cpu, BarChart2, Receipt, Cloud, Layers, Scale, type LucideIcon,
+  LayoutList, KanbanSquare, History, Database, Cpu, BarChart2, Receipt, Cloud, Layers, Scale, FileStack, type LucideIcon,
 } from "lucide-react";
 
 /**
@@ -27,6 +27,7 @@ export const PILOT_MODULES: PilotModule[] = [
   { key: "terrain", path: "/pilot/recorde", label: "Terrain", title: "Base de données", hint: "Gestion centrale des données et versions.", tag: "Terrain", icon: Database, color: "#2563eb" },
   { key: "tissue", path: "/pilot/tissue-records", label: "Tissue", title: "Tissue Records", hint: "Gestion dédiée des dossiers Tissue et versions.", tag: "Tissue", icon: Layers, color: "#0891b2" },
   { key: "ventilation", path: "/pilot/ventilation", label: "Ventilation", title: "Ventilation", hint: "Suivi et répartition des flux financiers.", tag: "Finance", icon: BarChart2, color: "#3b82f6" },
+  { key: "partenaires", path: "/pilot/partenaires", label: "Partenaires", title: "Détail partenaires", hint: "Une feuille par partenaire du TCD, fichier complet renvoyé.", tag: "Split", icon: FileStack, color: "#0ea5e9" },
   { key: "parametrage", path: "/pilot/parametrage", label: "Paramétrage", title: "Paramétrage", hint: "Configuration des règles de facturation.", tag: "Rules", icon: Cpu, color: "#6366f1" },
   { key: null, path: "/pilot/history", label: "Archive", title: "Archive", hint: "Historique, logs et KPIs des missions.", tag: "Logs", icon: History, color: "#64748b" },
 ];
