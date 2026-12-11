@@ -1,11 +1,11 @@
 # Project: KyntusOS-F
-_llm_extractor v3.0 · 2026-12-02 17:10 · 27 files · ~12,934 tokens_
+_llm_extractor v3.0 · 2026-12-11 15:49 · 27 files · ~12,912 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, TypeScript, Framer Motion
-**Files:** java 110, tsx 88, css 44, ts 9, md 2, yaml 2, dockerfile 2, json 2, xml 1, properties 1, js 1, text 1
+**Files:** java 113, tsx 89, css 45, ts 9, md 2, yaml 2, dockerfile 2, json 2, xml 1, properties 1, js 1, text 1
 **Manifests:**
 - `frontend/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @react-spring/three@10.0.3, @react-three/drei@10.7.7, @react-three/fiber@9.5.0, @stomp/stompjs@7.3.0, framer-motion@12.38.0, lenis@1.3.11, lucide-react@0.563.0, next@16.1.6, react@19.2.3, react-dom@19.2.3, sockjs-client@1.6.1, three@0.182.0, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, @types/three, babel-plugin-react-compiler, eslint, eslint-config-next, typescript
 
@@ -22,6 +22,7 @@ _llm_extractor v3.0 · 2026-12-02 17:10 · 27 files · ~12,934 tokens_
 - **HealthController**: GET /api/health (liveness) · GET /api/health/db (database)
 - **ImportController**: POST /api/import/{templateId} (uploadExcel)
 - **ParametrageController**: POST /api/parametrage/process (processParametrage)
+- **PartnerSplitController**: POST /api/partenaires/split (split)
 - **PilotEquipeController**: POST /api/equipe-export/track (exportEquipeTrack)
 - **PilotRecordController**: POST /api/pilot-records/import/{pilotId} (importPilotData) · GET /api/pilot-records/{pilotId} (getPilotRecords) · DELETE /api/pilot-records/clear (clearDatabase) · DELETE /api/pilot-records/delete-file (deleteSpecificFile) · GET /api/pilot-records/export/{pilotId} (exportPilotRecords) · GET /api/pilot-records/versions (getAvailableVersions) · GET /api/pilot-records/etats (getAvailableEtats) · GET /api/pilot-records/history/{eps} (getEpsHistory) · POST /api/pilot-records/export-track-global (exportGlobalTrackHistory) · POST /api/pilot-records/export-global-search (exportGlobalSearch) · GET /api/pilot-records/imported-files (getImportedFiles) · GET /api/pilot-records/alerts (getValidationAlerts) · GET /api/pilot-records/alerts-comments (getDuplicateCommentAlerts) · GET /api/pilot-records/export-alerts (exportAlertsToExcel) · GET /api/pilot-records/export-alerts-comments (exportCommentAlertsToExcel) · DELETE /api/pilot-records/deduplicate (removeDuplicates) · DELETE /api/pilot-records/fix-69-files (fixRetroactiveDuplicates)
 - **PilotSecureUploadController**: POST /api/secure-upload/import/{pilotId} (importSecureData) · GET /api/secure-upload/logs (getImportLogs) · PUT /api/secure-upload/reorder (reorderFiles)
@@ -37,7 +38,7 @@ _llm_extractor v3.0 · 2026-12-02 17:10 · 27 files · ~12,934 tokens_
 - **WorkflowTemplateController**: ANY /api/templates (js) · GET /pilot/{userId} (getPilotMissions) · GET / (getTemplates) · POST / (create)
 
 ### Front routes
-- pages: `/` · `/admin/audit` · `/admin/check` · `/admin/data` · `/admin/eps-tracer` · `/admin/export` · `/admin/kanban` · `/admin/live-board` · `/admin/stats` · `/admin/strategic` · `/admin/tasks` · `/admin/templates` · `/admin/users` · `/import` · `/login` · `/pilot/api` · `/pilot/board` · `/pilot/contestation` · `/pilot/facture` · `/pilot/history` · `/pilot/home` · `/pilot/kanban` · `/pilot/parametrage` · `/pilot/recorde` · `/pilot/tissue-records` · `/pilot/ventilation` · `/portal`
+- pages: `/` · `/admin/audit` · `/admin/check` · `/admin/data` · `/admin/eps-tracer` · `/admin/export` · `/admin/kanban` · `/admin/live-board` · `/admin/stats` · `/admin/strategic` · `/admin/tasks` · `/admin/templates` · `/admin/users` · `/import` · `/login` · `/pilot/api` · `/pilot/board` · `/pilot/contestation` · `/pilot/facture` · `/pilot/history` · `/pilot/home` · `/pilot/kanban` · `/pilot/parametrage` · `/pilot/partenaires` · `/pilot/recorde` · `/pilot/tissue-records` · `/pilot/ventilation` · `/portal`
 
 ### Data models
 BytelIntervention, BytelSyncEtat, Batch, FieldDefinition, PilotRecord, PointLog, RecordImportLog, Task, TissueRecord, User, VentilationData, WorkflowTemplate
@@ -51,12 +52,7 @@ KyntusOS-F/
       main/
         java/com/kyntus/Workflow/
           bytel/ (17 files omitted)
-          config/
-            ApiExceptionHandler.java [sig]
-            CorsConfig.java [omitted]
-            DatabaseInitializer.java [omitted]
-            SecurityConfig.java [omitted]
-            WebSocketConfig.java [omitted]
+          config/ (5 files omitted)
           controller/
             facture/ (1 files omitted)
             AdminController.java [sig]
@@ -68,6 +64,7 @@ KyntusOS-F/
             HealthController.java [sig]
             ImportController.java [sig]
             ParametrageController.java [sig]
+            PartnerSplitController.java [sig]
             PilotEquipeController.java [sig]
             PilotSecureUploadController.java [sig]
             RescueController.java [sig]
@@ -84,11 +81,11 @@ KyntusOS-F/
           dto/ (8 files omitted)
           model/ (12 files omitted)
           repository/ (8 files omitted)
-          service/ (32 files omitted)
+          service/ (33 files omitted)
           WorkflowApplication.java
           DataSeeder.java [omitted]
         resources/ (1 files omitted)
-      test/java/com/kyntus/Workflow/ (3 files omitted)
+      test/java/com/kyntus/Workflow/ (4 files omitted)
     Dockerfile [omitted]
     pom.xml [omitted]
   frontend/
@@ -113,6 +110,7 @@ KyntusOS-F/
           home/ (3 files omitted)
           kanban/ (4 files omitted)
           parametrage/ (2 files omitted)
+          partenaires/ (2 files omitted)
           recorde/ (5 files omitted)
           tissue-records/ (5 files omitted)
           ventilation/ (2 files omitted)
@@ -157,24 +155,6 @@ public class WorkflowApplication {
 		SpringApplication.run(WorkflowApplication.class, args);
 	}
 
-}
-```
-
-### Workflow/src/main/java/com/kyntus/Workflow/config/ApiExceptionHandler.java · signatures only
-```java
-@RestControllerAdvice
-public class ApiExceptionHandler {
-
-    private static ResponseEntity<Map<String, Object>> body(HttpStatus status, String message, Throwable t) { … }
-
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public ResponseEntity<Map<String, Object>> onTooBig(MaxUploadSizeExceededException e) { … }
-
-    @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<Map<String, Object>> onIllegalState(IllegalStateException e) { … }
-
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, Object>> onAny(Exception e) { … }
 }
 ```
 
@@ -343,6 +323,26 @@ public class ParametrageController {
     public ResponseEntity<byte[]> processParametrage(
             @RequestParam("file") MultipartFile file,
             @RequestParam(value = "typeFacture", required = false, defaultValue = "KYNTUS") String typeFacture) { … }
+
+    private static ResponseEntity<byte[]> error(HttpStatus status, String msg) { … }
+}
+```
+
+### Workflow/src/main/java/com/kyntus/Workflow/controller/PartnerSplitController.java · signatures only
+```java
+@RestController
+@RequestMapping("/api/partenaires")
+public class PartnerSplitController {
+
+    private final PartnerSplitService service;
+    private final Semaphore slot = new Semaphore(2, true);
+
+    public PartnerSplitController(PartnerSplitService service) { … }
+
+    @PostMapping("/split")
+    public ResponseEntity<byte[]> split(@RequestParam("file") MultipartFile file) { … }
+
+    private static String jsonEsc(String s) { … }
 
     private static ResponseEntity<byte[]> error(HttpStatus status, String msg) { … }
 }
@@ -1023,4 +1023,4 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
 export function SmoothScroll() { … }
 ```
 ## Not included
-- omitted (budget): 236 files — see `[omitted]` in Structure
+- omitted (budget): 241 files — see `[omitted]` in Structure
