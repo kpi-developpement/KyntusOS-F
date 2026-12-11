@@ -16,31 +16,23 @@ type SortMode = "tcd" | "montant" | "lignes";
 
 const eur = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
 
-function decodeB64Json<T>(h: string | null, fallback: T): T {
-  if (!h) return fallback;
+/** Réponse de POST /api/partenaires/split */
+type SplitResponse = {
+  id: string; fichier: string; tcd: string; source: string; champ: string; valeur: string;
+  lignes: number; ignorees: number; ecarts: number; filtres: boolean; ms: number;
+  feuilles: { partenaire: string; feuille: string; lignes: number; total: number; tcd: number | null }[];
+};
+
+/** Message lisible depuis une réponse d'erreur (JSON du backend ou texte du proxy). */
+async function errorText(res: Response) {
+  const txt = await res.text().catch(() => "");
   try {
-    const bin = atob(h);
-    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-    return JSON.parse(new TextDecoder().decode(bytes)) as T;
-  } catch {
-    return fallback;
-  }
-}
-
-function parseStats(h: string | null) {
-  const out: Record<string, number> = {};
-  (h || "").split(";").forEach((p) => {
-    const [k, v] = p.split("=");
-    if (k && v !== undefined) out[k.trim()] = Number(v);
-  });
-  return out;
-}
-
-function fileNameFrom(disp: string | null, fallback: string) {
-  if (!disp) return fallback;
-  const star = disp.match(/filename\*=UTF-8''([^;]+)/i);
-  if (star) { try { return decodeURIComponent(star[1]); } catch { /* nom brut */ } }
-  return disp.match(/filename="?([^";]+)"?/)?.[1] || fallback;
+    const j = JSON.parse(txt);
+    if (j?.error) return String(j.error);
+  } catch { /* texte brut */ }
+  return res.status >= 500
+    ? "Le serveur n'a pas répondu correctement (redémarrage en cours ?). Réessayez dans un instant."
+    : "Le serveur n'a pas pu traiter ce classeur.";
 }
 
 export default function PartenairesPage() {
@@ -84,22 +76,22 @@ export default function PartenairesPage() {
     const fd = new FormData();
     fd.append("file", file);
     try {
+      // 1) traitement → synthèse (JSON)
       const res = await fetch("/api/partenaires/split", { method: "POST", body: fd });
-      if (!res.ok) {
-        const txt = await res.text().catch(() => "");
-        let detail = "";
-        try { detail = JSON.parse(txt)?.error || ""; } catch { /* texte brut */ }
-        throw new Error(detail || "Le serveur n'a pas pu traiter ce classeur.");
-      }
-      const b = await res.blob();
-      const name = fileNameFrom(res.headers.get("Content-Disposition"), file.name.replace(/\.xls[xm]$/i, "") + " - par partenaire.xlsx");
-      setSheets(decodeB64Json<SheetRow[]>(res.headers.get("X-Split-Sheets"), []));
-      setMeta(decodeB64Json<Meta>(res.headers.get("X-Split-Meta"), {}));
-      setStats(parseStats(res.headers.get("X-Split-Stats")));
+      if (!res.ok) throw new Error(await errorText(res));
+      const data = (await res.json()) as SplitResponse;
+      // 2) téléchargement du classeur complet
+      const fileRes = await fetch(`/api/partenaires/split/${encodeURIComponent(data.id)}`);
+      if (!fileRes.ok) throw new Error(await errorText(fileRes));
+      const b = await fileRes.blob();
+
+      setSheets(data.feuilles.map((f) => [f.partenaire, f.feuille, f.lignes, f.total, f.tcd] as SheetRow));
+      setMeta({ tcd: data.tcd, source: data.source, champ: data.champ, valeur: data.valeur });
+      setStats({ lignes: data.lignes, ignorees: data.ignorees, ecarts: data.ecarts, filtres: data.filtres ? 1 : 0, ms: data.ms });
       setElapsed((performance.now() - t0) / 1000);
-      setOutName(name);
+      setOutName(data.fichier);
       setBlob(b);
-      download(b, name);
+      download(b, data.fichier);
     } catch (e: unknown) {
       const msg = (e as Error)?.message || "Échec du traitement.";
       setError(/failed to fetch/i.test(msg) ? "Serveur injoignable. Réessayez dans un instant." : msg);
