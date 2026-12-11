@@ -1,5 +1,5 @@
 # Project: KyntusOS-F
-_llm_extractor v3.0 · 2026-12-11 15:49 · 27 files · ~12,912 tokens_
+_llm_extractor v3.0 · 2026-12-11 16:00 · 26 files · ~12,719 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
@@ -22,7 +22,7 @@ _llm_extractor v3.0 · 2026-12-11 15:49 · 27 files · ~12,912 tokens_
 - **HealthController**: GET /api/health (liveness) · GET /api/health/db (database)
 - **ImportController**: POST /api/import/{templateId} (uploadExcel)
 - **ParametrageController**: POST /api/parametrage/process (processParametrage)
-- **PartnerSplitController**: POST /api/partenaires/split (split)
+- **PartnerSplitController**: POST /api/partenaires/split (split) · GET /api/partenaires/split/{id} (download)
 - **PilotEquipeController**: POST /api/equipe-export/track (exportEquipeTrack)
 - **PilotRecordController**: POST /api/pilot-records/import/{pilotId} (importPilotData) · GET /api/pilot-records/{pilotId} (getPilotRecords) · DELETE /api/pilot-records/clear (clearDatabase) · DELETE /api/pilot-records/delete-file (deleteSpecificFile) · GET /api/pilot-records/export/{pilotId} (exportPilotRecords) · GET /api/pilot-records/versions (getAvailableVersions) · GET /api/pilot-records/etats (getAvailableEtats) · GET /api/pilot-records/history/{eps} (getEpsHistory) · POST /api/pilot-records/export-track-global (exportGlobalTrackHistory) · POST /api/pilot-records/export-global-search (exportGlobalSearch) · GET /api/pilot-records/imported-files (getImportedFiles) · GET /api/pilot-records/alerts (getValidationAlerts) · GET /api/pilot-records/alerts-comments (getDuplicateCommentAlerts) · GET /api/pilot-records/export-alerts (exportAlertsToExcel) · GET /api/pilot-records/export-alerts-comments (exportCommentAlertsToExcel) · DELETE /api/pilot-records/deduplicate (removeDuplicates) · DELETE /api/pilot-records/fix-69-files (fixRetroactiveDuplicates)
 - **PilotSecureUploadController**: POST /api/secure-upload/import/{pilotId} (importSecureData) · GET /api/secure-upload/logs (getImportLogs) · PUT /api/secure-upload/reorder (reorderFiles)
@@ -55,7 +55,6 @@ KyntusOS-F/
           config/ (5 files omitted)
           controller/
             facture/ (1 files omitted)
-            AdminController.java [sig]
             AuthController.java [sig]
             ChatController.java [sig]
             ContestationController.java [sig]
@@ -75,6 +74,7 @@ KyntusOS-F/
             UserController.java [sig]
             VentilationController.java [sig]
             WorkflowTemplateController.java [sig]
+            AdminController.java [omitted]
             PilotRecordController.java [omitted]
             StatsController.java [omitted]
             TissueRecordController.java [omitted]
@@ -155,35 +155,6 @@ public class WorkflowApplication {
 		SpringApplication.run(WorkflowApplication.class, args);
 	}
 
-}
-```
-
-### Workflow/src/main/java/com/kyntus/Workflow/controller/AdminController.java · signatures only
-```java
-@RestController
-@RequestMapping("/api/admin")
-public class AdminController {
-
-    private final TaskRepository taskRepository;
-    private final UserRepository userRepository;
-    private final PointLogRepository pointLogRepository;
-
-    public AdminController(TaskRepository taskRepository, UserRepository userRepository, PointLogRepository pointLogRepository) { … }
-
-    @GetMapping("/search")
-    public ResponseEntity<?> searchByEps(@RequestParam String eps) { … }
-
-    @PostMapping("/eps-tracer")
-    public ResponseEntity<?> traceEps(@RequestBody Map<String, Object> payload) { … }
-
-    @PostMapping("/flag-error/{taskId}")
-    public ResponseEntity<?> flagError(@PathVariable Long taskId) { … }
-
-    @PostMapping("/points")
-    public ResponseEntity<?> manualPointsAdjustment(@RequestBody Map<String, Object> payload) { … }
-
-    @GetMapping("/points/history/{pilotId}")
-    public List<PointLog> getPointsHistory(@PathVariable Long pilotId) { … }
 }
 ```
 
@@ -334,17 +305,26 @@ public class ParametrageController {
 @RequestMapping("/api/partenaires")
 public class PartnerSplitController {
 
+    private static final long TTL_MS = 30 * 60 * 1000L;
+    private static final int MAX_KEPT = 30;
+
+    private record Stored(Path path, String fileName, long createdAt) { }
+
     private final PartnerSplitService service;
     private final Semaphore slot = new Semaphore(2, true);
+    private final Map<String, Stored> results = new ConcurrentHashMap<>();
 
     public PartnerSplitController(PartnerSplitService service) { … }
 
     @PostMapping("/split")
-    public ResponseEntity<byte[]> split(@RequestParam("file") MultipartFile file) { … }
+    public ResponseEntity<?> split(@RequestParam("file") MultipartFile file) { … }
 
-    private static String jsonEsc(String s) { … }
+    @GetMapping("/split/{id}")
+    public ResponseEntity<?> download(@PathVariable String id) { … }
 
-    private static ResponseEntity<byte[]> error(HttpStatus status, String msg) { … }
+    private void purge() { … }
+
+    private static ResponseEntity<Map<String, Object>> error(HttpStatus status, String msg) { … }
 }
 ```
 
@@ -1023,4 +1003,4 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
 export function SmoothScroll() { … }
 ```
 ## Not included
-- omitted (budget): 241 files — see `[omitted]` in Structure
+- omitted (budget): 242 files — see `[omitted]` in Structure
