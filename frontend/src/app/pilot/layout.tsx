@@ -15,8 +15,8 @@ import styles from "./PilotLayout.module.css";
 export default function PilotLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isHome = pathname === "/pilot/home";
-  // Le board a son propre fond, plus léger : on n'empile pas deux fonds animés plein écran.
-  const ownBackground = pathname === "/pilot/board";
+  // Le board et tissue-records ont leur propre fond animé : on n'empile pas deux fonds plein écran.
+  const ownBackground = pathname === "/pilot/board" || pathname === "/pilot/tissue-records";
 
   return (
     <AuthGuard>

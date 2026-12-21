@@ -28,11 +28,15 @@ export function KxCursor() {
     if (!fine || reduce) return;
     let x = -100, y = -100, rx = -100, ry = -100, vx = 0, vy = 0, raf = 0;
     let mode = "";
+    let tone = "";
+    let morph = "";
 
     const move = (e: PointerEvent) => {
       x = e.clientX; y = e.clientY;
       const t = e.target as HTMLElement | null;
       const labelled = t?.closest?.("[data-cursor]") as HTMLElement | null;
+      const toned = t?.closest?.("[data-cursor-tone]") as HTMLElement | null;
+      const morphed = t?.closest?.("[data-cursor-morph]") as HTMLElement | null;
       const interactive = t?.closest?.("a, button, [role='button'], [role='tab'], [role='option'], [role='switch'], label, summary, select");
       const typing = t?.closest?.("input, textarea, [contenteditable='true']");
       const next = labelled ? "label" : typing ? "text" : interactive ? "hover" : "";
@@ -40,6 +44,26 @@ export function KxCursor() {
         mode = next;
         ring.current?.setAttribute("data-mode", mode);
         setLabel(labelled?.dataset.cursor || "");
+      }
+      const nextTone = toned?.dataset.cursorTone || "";
+      if (nextTone !== tone) {
+        tone = nextTone;
+        if (tone) {
+          ring.current?.setAttribute("data-tone", tone);
+          dot.current?.setAttribute("data-tone", tone);
+        } else {
+          ring.current?.removeAttribute("data-tone");
+          dot.current?.removeAttribute("data-tone");
+        }
+      }
+      const nextMorph = morphed?.dataset.cursorMorph || "";
+      if (nextMorph !== morph) {
+        morph = nextMorph;
+        if (morph) {
+          ring.current?.setAttribute("data-morph", morph);
+        } else {
+          ring.current?.removeAttribute("data-morph");
+        }
       }
       if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       wake();

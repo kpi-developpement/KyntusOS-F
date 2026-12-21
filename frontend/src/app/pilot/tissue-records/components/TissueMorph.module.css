@@ -1,0 +1,545 @@
+@property --tm-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes tmOrbit {
+  to {
+    --tm-angle: 360deg;
+  }
+}
+
+/* ==========================================================================
+   MORPH BUTTON — Cursor-origin liquid fill + complete hover skin inversion
+   ========================================================================== */
+.morphBtn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.56rem 1.08rem;
+  border-radius: 12px;
+  font-family: var(--k-font-display);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  border: 1.5px solid rgba(16, 185, 129, 0.34);
+  background: #ffffff;
+  color: #065f46;
+  box-shadow:
+    0 2px 6px rgba(15, 30, 61, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    color 0.22s ease,
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+  will-change: transform;
+}
+
+.morphBtnContent {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.22s ease;
+}
+
+.morphBtnContent svg {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex-shrink: 0;
+}
+
+.morphBtn:hover:not(:disabled) .morphBtnContent svg {
+  transform: scale(1.16) rotate(-7deg);
+}
+
+.morphBtnInk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 140px;
+  height: 140px;
+  margin-left: -70px;
+  margin-top: -70px;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.morphBtnOrbit {
+  position: absolute;
+  inset: -1.5px;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: tmOrbit 3.2s linear infinite;
+}
+
+.morphBtn:hover:not(:disabled) {
+  border-radius: 17px;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.morphBtn:hover:not(:disabled) .morphBtnOrbit {
+  opacity: 1;
+}
+
+.morphBtn:active:not(:disabled) .morphBtnContent {
+  transform: scale(0.95);
+}
+
+.morphBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none;
+}
+
+/* Variant: Emerald */
+.btn_emerald {
+  background: #ffffff;
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.34);
+}
+.btn_emerald .morphBtnInk {
+  background: radial-gradient(circle at 30% 30%, #34d399 0%, #10b981 45%, #047857 100%);
+}
+.btn_emerald .morphBtnOrbit {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #a7f3d0 65deg, #10b981 130deg, transparent 190deg);
+}
+.btn_emerald:hover:not(:disabled) {
+  box-shadow: 0 12px 28px -8px rgba(5, 150, 105, 0.55), 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+/* Variant: Teal */
+.btn_teal {
+  background: #ffffff;
+  color: #0f766e;
+  border-color: rgba(20, 184, 166, 0.38);
+}
+.btn_teal .morphBtnInk {
+  background: radial-gradient(circle at 30% 30%, #2dd4bf 0%, #0d9488 50%, #0369a1 100%);
+}
+.btn_teal .morphBtnOrbit {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #99f6e4 65deg, #0ea5e9 130deg, transparent 190deg);
+}
+.btn_teal:hover:not(:disabled) {
+  box-shadow: 0 12px 28px -8px rgba(13, 148, 136, 0.58), 0 0 0 3px rgba(14, 165, 233, 0.16);
+}
+
+/* Variant: Danger */
+.btn_danger {
+  background: #fff1f2;
+  color: #be123c;
+  border-color: rgba(244, 63, 94, 0.38);
+}
+.btn_danger .morphBtnInk {
+  background: radial-gradient(circle at 30% 30%, #fb7185 0%, #e11d48 52%, #9f1239 100%);
+}
+.btn_danger .morphBtnOrbit {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #fecdd3 65deg, #f43f5e 130deg, transparent 190deg);
+}
+.btn_danger:hover:not(:disabled) {
+  box-shadow: 0 12px 28px -8px rgba(225, 29, 72, 0.55), 0 0 0 3px rgba(244, 63, 94, 0.18);
+}
+
+/* Variant: Amber */
+.btn_amber {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.42);
+}
+.btn_amber .morphBtnInk {
+  background: radial-gradient(circle at 30% 30%, #fcd34d 0%, #f59e0b 48%, #b45309 100%);
+}
+.btn_amber .morphBtnOrbit {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #fef08a 65deg, #f59e0b 130deg, transparent 190deg);
+}
+.btn_amber:hover:not(:disabled) {
+  box-shadow: 0 12px 28px -8px rgba(217, 119, 6, 0.55), 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+/* Variant: Primary (starts vivid emerald-teal with crisp white text, morphs to electric cyan-jade) */
+.btn_primary {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #ffffff;
+  border-color: rgba(5, 150, 105, 0.8);
+  box-shadow:
+    0 6px 18px -4px rgba(5, 150, 105, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn_primary .morphBtnInk {
+  background: radial-gradient(circle at 30% 30%, #34d399 0%, #0ea5e9 58%, #047857 100%);
+}
+.btn_primary .morphBtnOrbit {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #ffffff 60deg, #5eead4 130deg, transparent 200deg);
+}
+.btn_primary:hover:not(:disabled) {
+  color: #ffffff;
+  box-shadow: 0 16px 34px -8px rgba(13, 148, 136, 0.62), 0 0 0 3.5px rgba(45, 212, 191, 0.25);
+}
+
+/* Variant: Ghost */
+.btn_ghost {
+  background: #f8fafc;
+  color: #334155;
+  border-color: rgba(148, 163, 184, 0.38);
+}
+.btn_ghost .morphBtnInk {
+  background: radial-gradient(circle at 30% 30%, #334155 0%, #0f1e3d 100%);
+}
+.btn_ghost .morphBtnOrbit {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #94a3b8 65deg, #0f1e3d 130deg, transparent 190deg);
+}
+.btn_ghost:hover:not(:disabled) {
+  box-shadow: 0 10px 24px -8px rgba(15, 30, 61, 0.42);
+}
+
+/* ==========================================================================
+   MORPH CARD — Spotlight aura + orbiting conic border + corner HUD ticks
+   ========================================================================== */
+.morphCard {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 3px rgba(15, 30, 61, 0.06),
+    0 14px 36px -14px rgba(16, 185, 129, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    border-color 0.32s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.morphCardSpotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  z-index: 0;
+}
+
+.morphCard:hover .morphCardSpotlight {
+  opacity: 1;
+}
+
+.morphCardBorder {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: tmOrbit 4.5s linear infinite;
+}
+
+.morphCard:hover .morphCardBorder {
+  opacity: 1;
+}
+
+.morphCardInner {
+  position: relative;
+  z-index: 1;
+}
+
+.card_emerald .morphCardSpotlight {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.12), transparent 62%);
+}
+.card_emerald .morphCardBorder {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #6ee7b7 55deg, #059669 125deg, transparent 190deg);
+}
+.card_emerald:hover {
+  border-color: rgba(16, 185, 129, 0.48);
+  box-shadow: 0 20px 48px -18px rgba(5, 150, 105, 0.24), 0 4px 14px rgba(15, 30, 61, 0.06);
+}
+
+.card_teal .morphCardSpotlight {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(14, 165, 233, 0.11), transparent 62%);
+}
+.card_teal .morphCardBorder {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #5eead4 55deg, #0284c7 125deg, transparent 190deg);
+}
+.card_teal:hover {
+  border-color: rgba(20, 184, 166, 0.48);
+  box-shadow: 0 20px 48px -18px rgba(13, 148, 136, 0.24), 0 4px 14px rgba(15, 30, 61, 0.06);
+}
+
+.card_danger .morphCardSpotlight {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 63, 94, 0.11), transparent 62%);
+}
+.card_danger .morphCardBorder {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #fda4af 55deg, #e11d48 125deg, transparent 190deg);
+}
+.card_danger:hover {
+  border-color: rgba(244, 63, 94, 0.48);
+  box-shadow: 0 20px 48px -18px rgba(225, 29, 72, 0.22);
+}
+
+.card_amber .morphCardSpotlight {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.13), transparent 62%);
+}
+.card_amber .morphCardBorder {
+  background: conic-gradient(from var(--tm-angle), transparent 0deg, #fde68a 55deg, #d97706 125deg, transparent 190deg);
+}
+.card_amber:hover {
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 20px 48px -18px rgba(217, 119, 6, 0.22);
+}
+
+/* ==========================================================================
+   MORPH KPI CARD — Full skin inversion on cursor hover
+   ========================================================================== */
+.kpiCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 1.05rem 1.2rem;
+  background: #ffffff;
+  border: 1.5px solid rgba(16, 185, 129, 0.2);
+  box-shadow:
+    0 2px 6px rgba(15, 30, 61, 0.05),
+    0 12px 30px -14px rgba(16, 185, 129, 0.14);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  isolation: isolate;
+}
+
+.kpiCardClickable {
+  cursor: pointer;
+}
+
+.kpiFill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.34s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kpiSpotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.3), transparent 62%);
+  transition: opacity 0.28s ease;
+}
+
+.kpiWatermark {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  z-index: 1;
+  opacity: 0.05;
+  pointer-events: none;
+  transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.34s ease, color 0.28s ease;
+}
+
+.kpiBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kpiLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+  transition: color 0.25s ease;
+}
+
+.kpiIconBox {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color 0.28s ease,
+    color 0.25s ease,
+    transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.28s ease;
+}
+
+.kpiValue {
+  position: relative;
+  z-index: 2;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #0f1e3d;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kpiSub {
+  position: relative;
+  z-index: 2;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748b;
+  transition: color 0.25s ease;
+}
+
+.kpiCard:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-radius: 22px;
+  border-color: transparent;
+}
+.kpiCard:hover .kpiFill {
+  opacity: 1;
+  transform: scale(1);
+}
+.kpiCard:hover .kpiSpotlight {
+  opacity: 1;
+}
+.kpiCard:hover .kpiWatermark {
+  opacity: 0.22;
+  color: #ffffff;
+  transform: scale(1.22) rotate(-12deg);
+}
+.kpiCard:hover .kpiLabel {
+  color: rgba(255, 255, 255, 0.88);
+}
+.kpiCard:hover .kpiValue {
+  color: #ffffff;
+  transform: translateX(2px);
+}
+.kpiCard:hover .kpiSub {
+  color: rgba(255, 255, 255, 0.9);
+}
+.kpiCard:hover .kpiIconBox {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  transform: scale(1.12) rotate(8deg);
+}
+
+/* KPI Tones */
+.kpi_emerald .kpiFill {
+  background: linear-gradient(135deg, #059669 0%, #10b981 52%, #0d9488 100%);
+}
+.kpi_emerald .kpiIconBox {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+.kpi_emerald .kpiWatermark {
+  color: #059669;
+}
+.kpi_emerald:hover {
+  box-shadow: 0 22px 44px -14px rgba(5, 150, 105, 0.52);
+}
+
+.kpi_teal {
+  border-color: rgba(20, 184, 166, 0.22);
+}
+.kpi_teal .kpiFill {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #0284c7 100%);
+}
+.kpi_teal .kpiIconBox {
+  background: #f0fdfa;
+  color: #0d9488;
+  border: 1px solid rgba(20, 184, 166, 0.28);
+}
+.kpi_teal .kpiWatermark {
+  color: #0d9488;
+}
+.kpi_teal:hover {
+  box-shadow: 0 22px 44px -14px rgba(13, 148, 136, 0.52);
+}
+
+.kpi_danger {
+  border-color: rgba(244, 63, 94, 0.32);
+}
+.kpi_danger .kpiFill {
+  background: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #f43f5e 100%);
+}
+.kpi_danger .kpiIconBox {
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+.kpi_danger .kpiWatermark {
+  color: #e11d48;
+}
+.kpi_danger:hover {
+  box-shadow: 0 22px 44px -14px rgba(225, 29, 72, 0.52);
+}
+
+.kpi_amber {
+  border-color: rgba(245, 158, 11, 0.34);
+}
+.kpi_amber .kpiFill {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 52%, #f59e0b 100%);
+}
+.kpi_amber .kpiIconBox {
+  background: #fffbeb;
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+.kpi_amber .kpiWatermark {
+  color: #d97706;
+}
+.kpi_amber:hover {
+  box-shadow: 0 22px 44px -14px rgba(217, 119, 6, 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morphBtn,
+  .morphCard,
+  .kpiCard,
+  .morphBtnOrbit,
+  .morphCardBorder {
+    animation: none !important;
+    transition: none !important;
+  }
+}

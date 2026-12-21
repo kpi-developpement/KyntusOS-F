@@ -36,7 +36,63 @@
   border-radius: 50%;
   background: var(--k-blue-600);
   pointer-events: none;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.08s linear;
 }
+
+/* ---------- Cursor Tone Morphing ---------- */
+.ring[data-tone="emerald"] { border-color: rgba(16, 185, 129, 0.72); background: rgba(16, 185, 129, 0.07); }
+.ring[data-tone="emerald"][data-mode="hover"] { border-color: rgba(5, 150, 105, 0.55); background: rgba(16, 185, 129, 0.14); box-shadow: 0 0 22px rgba(16, 185, 129, 0.28); }
+.ring[data-tone="emerald"][data-mode="text"] { border-color: transparent; background: rgba(5, 150, 105, 0.65); }
+.ring[data-tone="emerald"][data-mode="label"] { background: linear-gradient(145deg, #10b981, #059669); border-color: transparent; box-shadow: 0 14px 30px -10px rgba(5, 150, 105, 0.75); }
+.dot[data-tone="emerald"] { background: #059669; box-shadow: 0 0 10px rgba(16, 185, 129, 0.65); }
+
+.ring[data-tone="teal"] { border-color: rgba(20, 184, 166, 0.72); background: rgba(20, 184, 166, 0.07); }
+.ring[data-tone="teal"][data-mode="hover"] { border-color: rgba(13, 148, 136, 0.55); background: rgba(20, 184, 166, 0.14); box-shadow: 0 0 22px rgba(20, 184, 166, 0.28); }
+.ring[data-tone="teal"][data-mode="text"] { border-color: transparent; background: rgba(13, 148, 136, 0.65); }
+.ring[data-tone="teal"][data-mode="label"] { background: linear-gradient(145deg, #14b8a6, #0284c7); border-color: transparent; box-shadow: 0 14px 30px -10px rgba(13, 148, 136, 0.75); }
+.dot[data-tone="teal"] { background: #0d9488; box-shadow: 0 0 10px rgba(20, 184, 166, 0.65); }
+
+.ring[data-tone="danger"] { border-color: rgba(244, 63, 94, 0.75); background: rgba(244, 63, 94, 0.07); }
+.ring[data-tone="danger"][data-mode="hover"] { border-color: rgba(225, 29, 72, 0.55); background: rgba(244, 63, 94, 0.14); box-shadow: 0 0 22px rgba(244, 63, 94, 0.3); }
+.ring[data-tone="danger"][data-mode="text"] { border-color: transparent; background: rgba(225, 29, 72, 0.65); }
+.ring[data-tone="danger"][data-mode="label"] { background: linear-gradient(145deg, #f43f5e, #e11d48); border-color: transparent; box-shadow: 0 14px 30px -10px rgba(225, 29, 72, 0.75); }
+.dot[data-tone="danger"] { background: #e11d48; box-shadow: 0 0 10px rgba(244, 63, 94, 0.65); }
+
+.ring[data-tone="amber"] { border-color: rgba(245, 158, 11, 0.78); background: rgba(245, 158, 11, 0.08); }
+.ring[data-tone="amber"][data-mode="hover"] { border-color: rgba(217, 119, 6, 0.58); background: rgba(245, 158, 11, 0.16); box-shadow: 0 0 22px rgba(245, 158, 11, 0.3); }
+.ring[data-tone="amber"][data-mode="text"] { border-color: transparent; background: rgba(217, 119, 6, 0.65); }
+.ring[data-tone="amber"][data-mode="label"] { background: linear-gradient(145deg, #f59e0b, #d97706); border-color: transparent; box-shadow: 0 14px 30px -10px rgba(217, 119, 6, 0.75); }
+.dot[data-tone="amber"] { background: #d97706; box-shadow: 0 0 10px rgba(245, 158, 11, 0.65); }
+
+.ring[data-tone="violet"] { border-color: rgba(168, 85, 247, 0.75); background: rgba(168, 85, 247, 0.07); }
+.ring[data-tone="violet"][data-mode="hover"] { border-color: rgba(124, 58, 237, 0.55); background: rgba(168, 85, 247, 0.14); box-shadow: 0 0 22px rgba(168, 85, 247, 0.3); }
+.ring[data-tone="violet"][data-mode="text"] { border-color: transparent; background: rgba(124, 58, 237, 0.65); }
+.ring[data-tone="violet"][data-mode="label"] { background: linear-gradient(145deg, #a855f7, #7c3aed); border-color: transparent; box-shadow: 0 14px 30px -10px rgba(124, 58, 237, 0.75); }
+.dot[data-tone="violet"] { background: #7c3aed; box-shadow: 0 0 10px rgba(168, 85, 247, 0.65); }
+
+/* ---------- Cursor Shape Morphing ---------- */
+.ring[data-morph="reticle"] {
+  border-radius: 14px;
+}
+.ring[data-morph="reticle"][data-mode="hover"] {
+  border-radius: 14px;
+  rotate: 45deg;
+}
+.ring[data-morph="pill"][data-mode="label"] {
+  width: auto;
+  min-width: 78px;
+  height: 34px;
+  padding: 0 14px;
+  margin: -17px 0 0 -39px;
+  border-radius: 999px;
+}
+.ring[data-morph="pill"][data-mode="label"][data-down] {
+  width: auto;
+  min-width: 72px;
+  height: 30px;
+  margin: -15px 0 0 -36px;
+}
+
 @media (pointer: coarse) { .ring, .dot { display: none; } }
 
 /* ---------- Magnétique ---------- */
