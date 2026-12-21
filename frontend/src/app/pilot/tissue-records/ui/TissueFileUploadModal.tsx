@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   X,
   UploadCloud,
@@ -17,8 +16,9 @@ import {
   RefreshCw,
   Clock,
   History,
+  Sparkles,
 } from "lucide-react";
-import { MorphButton } from "../components/TissueMorphPrimitives";
+import { LuxuryModalPortal, MorphButton } from "../components/TissueMorphPrimitives";
 
 const API_BASE = "";
 
@@ -356,13 +356,13 @@ export default function TissueFileUploadModal({
             display: "inline-flex",
             alignItems: "center",
             gap: "4px",
-            padding: "2px 8px",
+            padding: "2px 9px",
             borderRadius: "999px",
-            fontSize: "0.7rem",
-            fontWeight: 800,
-            backgroundColor: "#d1fae5",
+            fontSize: "0.69rem",
+            fontWeight: 750,
+            backgroundColor: "#ecfdf5",
             color: "#065f46",
-            border: "1px solid rgba(16, 185, 129, 0.42)",
+            border: "1px solid rgba(16, 185, 129, 0.35)",
             whiteSpace: "nowrap",
           }}
         >
@@ -377,13 +377,13 @@ export default function TissueFileUploadModal({
             display: "inline-flex",
             alignItems: "center",
             gap: "4px",
-            padding: "2px 8px",
+            padding: "2px 9px",
             borderRadius: "999px",
-            fontSize: "0.7rem",
-            fontWeight: 800,
-            backgroundColor: "#fef3c7",
+            fontSize: "0.69rem",
+            fontWeight: 750,
+            backgroundColor: "#fffbeb",
             color: "#92400e",
-            border: "1px solid rgba(245, 158, 11, 0.45)",
+            border: "1px solid rgba(245, 158, 11, 0.4)",
             whiteSpace: "nowrap",
           }}
         >
@@ -398,13 +398,13 @@ export default function TissueFileUploadModal({
             display: "inline-flex",
             alignItems: "center",
             gap: "4px",
-            padding: "2px 8px",
+            padding: "2px 9px",
             borderRadius: "999px",
-            fontSize: "0.7rem",
-            fontWeight: 800,
-            backgroundColor: "#ffe4e6",
+            fontSize: "0.69rem",
+            fontWeight: 750,
+            backgroundColor: "#fff1f2",
             color: "#be123c",
-            border: "1px solid rgba(244, 63, 94, 0.42)",
+            border: "1px solid rgba(244, 63, 94, 0.38)",
             whiteSpace: "nowrap",
           }}
         >
@@ -419,13 +419,13 @@ export default function TissueFileUploadModal({
             display: "inline-flex",
             alignItems: "center",
             gap: "4px",
-            padding: "2px 8px",
+            padding: "2px 9px",
             borderRadius: "999px",
-            fontSize: "0.7rem",
-            fontWeight: 800,
-            backgroundColor: "#ccfbf1",
+            fontSize: "0.69rem",
+            fontWeight: 750,
+            backgroundColor: "#f0fdfa",
             color: "#0f766e",
-            border: "1px solid rgba(20, 184, 166, 0.45)",
+            border: "1px solid rgba(20, 184, 166, 0.4)",
             whiteSpace: "nowrap",
           }}
         >
@@ -439,9 +439,9 @@ export default function TissueFileUploadModal({
           display: "inline-flex",
           alignItems: "center",
           gap: "4px",
-          padding: "2px 8px",
+          padding: "2px 9px",
           borderRadius: "999px",
-          fontSize: "0.7rem",
+          fontSize: "0.69rem",
           fontWeight: 700,
           backgroundColor: "#f1f5f9",
           color: "#475569",
@@ -455,152 +455,227 @@ export default function TissueFileUploadModal({
   };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          key="tissue-upload-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          onClick={() => {
-            if (!isUploading) onClose();
-          }}
-          style={{
-            position: "fixed",
-            inset: 0,
-            backgroundColor: "rgba(15, 30, 61, 0.45)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 1050,
-            padding: "1rem",
-          }}
-        >
-          <motion.div
-            key="tissue-upload-panel"
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ type: "spring", stiffness: 360, damping: 30 }}
-            onClick={(e) => e.stopPropagation()}
+    <LuxuryModalPortal
+      isOpen={isOpen}
+      onClose={onClose}
+      locked={isUploading}
+      width="740px"
+      accent="emerald"
+    >
+      {/* Editorial Luxury Header */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "1.35rem 1.75rem 1.1rem",
+          borderBottom: "1px solid rgba(15, 30, 61, 0.08)",
+          background: "linear-gradient(180deg, #fafdfb 0%, #ffffff 100%)",
+          flexShrink: 0,
+          gap: "12px",
+          flexWrap: "wrap",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "13px" }}>
+          <div
             style={{
-              background: "#ffffff",
-              border: "1.5px solid rgba(16, 185, 129, 0.34)",
-              borderRadius: "24px",
-              width: "740px",
-              maxWidth: "100%",
-              padding: "1.75rem 2rem",
-              boxShadow:
-                "0 34px 70px -16px rgba(15, 30, 61, 0.32), 0 0 36px -10px rgba(16, 185, 129, 0.22)",
-              position: "relative",
-              overflow: "hidden",
-              maxHeight: "92vh",
+              width: "44px",
+              height: "44px",
+              borderRadius: "13px",
+              background: "linear-gradient(145deg, #059669 0%, #0d9488 100%)",
               display: "flex",
-              flexDirection: "column",
-              fontFamily: "var(--k-font-display)",
+              alignItems: "center",
+              justifyContent: "center",
+              boxShadow:
+                "0 10px 22px -6px rgba(5, 150, 105, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
+              flexShrink: 0,
             }}
           >
-            {/* Top Emerald-Teal Aurora Bar */}
+            <Layers color="#ffffff" size={20} strokeWidth={2.2} />
+          </div>
+          <div>
+            <h2
+              style={{
+                color: "#0f1e3d",
+                margin: 0,
+                fontSize: "1.22rem",
+                fontWeight: 700,
+                letterSpacing: "-0.025em",
+                lineHeight: 1.15,
+              }}
+            >
+              Tissue{" "}
+              <em className="kx-serif" style={{ color: "#059669", fontWeight: 400 }}>
+                Payload Uplink
+              </em>
+            </h2>
             <div
               style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "100%",
-                height: "4px",
-                background: "linear-gradient(90deg, #059669, #0d9488, #0ea5e9)",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                marginTop: "5px",
+                flexWrap: "wrap",
               }}
-            />
+            >
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "5px",
+                  padding: "2px 9px",
+                  borderRadius: "999px",
+                  background: "#ecfdf5",
+                  border: "1px solid rgba(16, 185, 129, 0.3)",
+                  color: "#065f46",
+                  fontSize: "0.71rem",
+                  fontWeight: 750,
+                  letterSpacing: "0.04em",
+                }}
+              >
+                SECTEUR · {category}
+              </span>
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "5px",
+                  padding: "2px 9px",
+                  borderRadius: "999px",
+                  background: "#f0fdfa",
+                  border: "1px solid rgba(20, 184, 166, 0.3)",
+                  color: "#0f766e",
+                  fontSize: "0.71rem",
+                  fontWeight: 750,
+                  letterSpacing: "0.04em",
+                }}
+              >
+                CYCLE · {String(month).padStart(2, "0")}/{year}
+              </span>
+            </div>
+          </div>
+        </div>
 
-            {/* Header */}
+        <MorphButton
+          variant="danger"
+          onClick={onClose}
+          disabled={isUploading}
+          style={{ padding: "0.45rem 0.6rem" }}
+          title="Fermer (Échap)"
+        >
+          <X size={18} />
+        </MorphButton>
+      </div>
+
+      {/* Scrollable Body */}
+      <div
+        style={{
+          flex: 1,
+          overflowY: "auto",
+          padding: "1.35rem 1.75rem 1.6rem",
+          background: "#fbfdfc",
+        }}
+        className="tissue-scroll"
+      >
+        {/* LIVE BATCH RESULTS */}
+        {batchResults.length > 0 && (
+          <div
+            style={{
+              marginBottom: "1.1rem",
+              padding: "1rem 1.1rem",
+              background: "#ffffff",
+              borderRadius: "16px",
+              border: "1px solid rgba(15, 30, 61, 0.08)",
+              borderLeft: "4px solid #059669",
+              boxShadow: "0 8px 24px -14px rgba(15, 30, 61, 0.12)",
+            }}
+          >
             <div
               style={{
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                marginBottom: "1rem",
-                borderBottom: "1px solid rgba(16, 185, 129, 0.16)",
-                paddingBottom: "12px",
-                flexShrink: 0,
+                marginBottom: "8px",
               }}
             >
-              <h2
-                style={{
-                  color: "#0f1e3d",
-                  margin: 0,
-                  fontSize: "1.2rem",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "11px",
-                  fontWeight: 800,
-                }}
-              >
-                <div
-                  style={{
-                    background: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
-                    padding: "8px",
-                    borderRadius: "12px",
-                    display: "flex",
-                    boxShadow: "0 6px 14px -4px rgba(5, 150, 105, 0.42)",
-                  }}
-                >
-                  <Layers color="#ffffff" size={20} />
-                </div>
-                Tissue Batch Payload Uplink
-              </h2>
-              <MorphButton
-                variant="danger"
-                onClick={onClose}
-                disabled={isUploading}
-                style={{ padding: "0.42rem 0.55rem" }}
-                title="Fermer"
-              >
-                <X size={18} />
-              </MorphButton>
-            </div>
-
-            <div
-              style={{ flex: 1, overflowY: "auto", paddingRight: "4px" }}
-              className="tissue-scroll"
-            >
-              {/* Active Target & Cycle Pill Bar */}
-              <div
-                style={{
-                  display: "flex",
-                  gap: "16px",
-                  backgroundColor: "#ecfdf5",
-                  padding: "0.7rem 1.2rem",
-                  borderRadius: "12px",
-                  border: "1px solid rgba(16, 185, 129, 0.28)",
-                  marginBottom: "1rem",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                }}
-              >
-                <span style={{ color: "#0f1e3d", fontSize: "0.85rem", fontWeight: 700 }}>
-                  TISSUE SECTOR: <strong style={{ color: "#059669" }}>[{category}]</strong>
-                </span>
-                <span style={{ color: "rgba(5, 150, 105, 0.35)" }}>•</span>
-                <span style={{ color: "#0f1e3d", fontSize: "0.85rem", fontWeight: 700 }}>
-                  CYCLE:{" "}
-                  <strong style={{ color: "#0d9488" }}>
-                    {String(month).padStart(2, "0")}/{year}
-                  </strong>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <Activity size={16} color="#059669" />
+                <span style={{ color: "#0f1e3d", fontSize: "0.84rem", fontWeight: 800 }}>
+                  RÉSULTAT D&apos;INJECTION ({uploadStats.current} / {uploadStats.total})
                 </span>
               </div>
+              {!isUploading && (
+                <MorphButton
+                  variant="ghost"
+                  onClick={() => {
+                    setBatchResults([]);
+                    setUploadStats({ current: 0, total: 0, percentage: 0 });
+                  }}
+                  style={{ padding: "0.3rem 0.7rem", fontSize: "0.72rem" }}
+                >
+                  Effacer ce résumé
+                </MorphButton>
+              )}
+            </div>
 
-              {/* LIVE BATCH RESULTS */}
-              {batchResults.length > 0 && (
+            {isUploading && (
+              <div
+                style={{
+                  width: "100%",
+                  height: "7px",
+                  backgroundColor: "#e2e8f0",
+                  borderRadius: "999px",
+                  overflow: "hidden",
+                  marginBottom: "10px",
+                }}
+              >
                 <div
                   style={{
-                    marginBottom: "1rem",
-                    padding: "1rem",
-                    background: "#f8fcfa",
-                    borderRadius: "14px",
-                    border: "1px solid rgba(16, 185, 129, 0.3)",
-                    borderLeft: "4px solid #059669",
+                    width: `${uploadStats.percentage}%`,
+                    height: "100%",
+                    background: "linear-gradient(90deg, #059669, #10b981, #14b8a6)",
+                    transition: "width 0.35s ease",
+                  }}
+                />
+              </div>
+            )}
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+                maxHeight: "180px",
+                overflowY: "auto",
+              }}
+              className="tissue-scroll"
+            >
+              {batchResults.map((res, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    padding: "8px 10px",
+                    borderRadius: "10px",
+                    backgroundColor:
+                      res.status === "ERROR"
+                        ? "#fff1f2"
+                        : res.status === "SUCCESS"
+                        ? "#f4fbf8"
+                        : res.status === "DUPLICATE_ONLY"
+                        ? "#fffbeb"
+                        : "#ffffff",
+                    border: `1px solid ${
+                      res.status === "ERROR"
+                        ? "rgba(244, 63, 94, 0.34)"
+                        : res.status === "SUCCESS"
+                        ? "rgba(16, 185, 129, 0.28)"
+                        : res.status === "DUPLICATE_ONLY"
+                        ? "rgba(245, 158, 11, 0.32)"
+                        : "rgba(15, 30, 61, 0.08)"
+                    }`,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
                   }}
                 >
                   <div
@@ -608,670 +683,633 @@ export default function TissueFileUploadModal({
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      marginBottom: "8px",
+                      gap: "8px",
                     }}
                   >
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                      <Activity size={16} color="#059669" />
-                      <span style={{ color: "#0f1e3d", fontSize: "0.84rem", fontWeight: 800 }}>
-                        RÉSULTAT D&apos;INJECTION ({uploadStats.current} / {uploadStats.total})
-                      </span>
-                    </div>
-                    {!isUploading && (
-                      <MorphButton
-                        variant="ghost"
-                        onClick={() => {
-                          setBatchResults([]);
-                          setUploadStats({ current: 0, total: 0, percentage: 0 });
-                        }}
-                        style={{ padding: "0.3rem 0.7rem", fontSize: "0.72rem" }}
-                      >
-                        Effacer ce résumé
-                      </MorphButton>
-                    )}
-                  </div>
-
-                  {isUploading && (
-                    <div
+                    <span
                       style={{
-                        width: "100%",
-                        height: "8px",
-                        backgroundColor: "#e2e8f0",
-                        borderRadius: "999px",
+                        color: "#0f1e3d",
+                        fontFamily: "var(--k-font-mono)",
+                        fontSize: "0.8rem",
+                        fontWeight: 700,
                         overflow: "hidden",
-                        marginBottom: "10px",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
                       }}
                     >
-                      <div
-                        style={{
-                          width: `${uploadStats.percentage}%`,
-                          height: "100%",
-                          background: "linear-gradient(90deg, #0d9488, #10b981, #34d399)",
-                          transition: "width 0.35s ease",
-                        }}
-                      />
-                    </div>
-                  )}
-
+                      {res.filename}
+                    </span>
+                    {renderStatusBadge(res.status)}
+                  </div>
                   <div
                     style={{
                       display: "flex",
-                      flexDirection: "column",
-                      gap: "6px",
-                      maxHeight: "180px",
-                      overflowY: "auto",
+                      flexWrap: "wrap",
+                      gap: "8px",
+                      alignItems: "center",
+                      fontSize: "0.74rem",
+                      color: res.status === "ERROR" ? "#be123c" : "#475569",
                     }}
-                    className="tissue-scroll"
                   >
-                    {batchResults.map((res, idx) => (
-                      <div
-                        key={idx}
-                        style={{
-                          padding: "8px 10px",
-                          borderRadius: "10px",
-                          backgroundColor:
-                            res.status === "ERROR"
-                              ? "#fff1f2"
-                              : res.status === "SUCCESS"
-                              ? "#ecfdf5"
-                              : res.status === "DUPLICATE_ONLY"
-                              ? "#fffbeb"
-                              : "#ffffff",
-                          border: `1px solid ${
-                            res.status === "ERROR"
-                              ? "rgba(244, 63, 94, 0.38)"
-                              : res.status === "SUCCESS"
-                              ? "rgba(16, 185, 129, 0.34)"
-                              : res.status === "DUPLICATE_ONLY"
-                              ? "rgba(245, 158, 11, 0.34)"
-                              : "rgba(16, 185, 129, 0.18)"
-                          }`,
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: "4px",
-                        }}
-                      >
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
-                        >
+                    {res.status === "ERROR" ? (
+                      <span>{res.message}</span>
+                    ) : res.totalRows !== undefined ? (
+                      <>
+                        <span>
+                          Lues: <strong style={{ color: "#0f1e3d" }}>{res.totalRows}</strong>
+                        </span>
+                        <span style={{ color: "#059669" }}>
+                          Nouvelles: <strong>+{res.insertedRows || 0}</strong>
+                        </span>
+                        <span style={{ color: "#0f1e3d" }}>
+                          Doublons: <strong>{res.duplicateRows || 0}</strong>
+                        </span>
+                        {res.routedMonths && (
                           <span
                             style={{
-                              color: "#0f1e3d",
-                              fontFamily: "var(--k-font-mono)",
-                              fontSize: "0.8rem",
+                              backgroundColor: "#ccfbf1",
+                              color: "#0f766e",
+                              padding: "1px 6px",
+                              borderRadius: "10px",
                               fontWeight: 700,
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                              whiteSpace: "nowrap",
                             }}
                           >
-                            {res.filename}
+                            → {res.routedMonths}
                           </span>
-                          {renderStatusBadge(res.status)}
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: "8px",
-                            alignItems: "center",
-                            fontSize: "0.74rem",
-                            color: res.status === "ERROR" ? "#be123c" : "#475569",
-                          }}
-                        >
-                          {res.status === "ERROR" ? (
-                            <span>{res.message}</span>
-                          ) : res.totalRows !== undefined ? (
-                            <>
-                              <span>
-                                Lues: <strong style={{ color: "#0f1e3d" }}>{res.totalRows}</strong>
-                              </span>
-                              <span style={{ color: "#059669" }}>
-                                Nouvelles: <strong>+{res.insertedRows || 0}</strong>
-                              </span>
-                              <span style={{ color: "#0f1e3d" }}>
-                                Doublons: <strong>{res.duplicateRows || 0}</strong>
-                              </span>
-                              {res.routedMonths && (
-                                <span
-                                  style={{
-                                    backgroundColor: "#ccfbf1",
-                                    color: "#0f766e",
-                                    padding: "1px 6px",
-                                    borderRadius: "10px",
-                                    fontWeight: 700,
-                                  }}
-                                >
-                                  → {res.routedMonths}
-                                </span>
-                              )}
-                            </>
-                          ) : (
-                            <span>{res.message || "En file d'attente..."}</span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
+                        )}
+                      </>
+                    ) : (
+                      <span>{res.message || "En file d'attente..."}</span>
+                    )}
                   </div>
                 </div>
-              )}
+              ))}
+            </div>
+          </div>
+        )}
 
-              {/* Drag & Drop Zone */}
-              {!isUploading && (
+        {/* Drag & Drop Zone */}
+        {!isUploading && (
+          <div
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            onMouseEnter={() => setIsDropHovered(true)}
+            onMouseLeave={() => setIsDropHovered(false)}
+            onClick={() => files.length === 0 && fileInputRef.current?.click()}
+            data-cursor={files.length === 0 ? "Parcourir" : undefined}
+            data-cursor-tone="emerald"
+            data-cursor-morph={files.length === 0 ? "pill" : undefined}
+            style={{
+              border:
+                isDraggingOver || isDropHovered
+                  ? "1.5px dashed #059669"
+                  : files.length > 0
+                  ? "1.5px solid rgba(16, 185, 129, 0.5)"
+                  : "1.5px dashed rgba(15, 30, 61, 0.16)",
+              borderRadius: isDraggingOver ? "22px" : "18px",
+              padding: "1.55rem 1.35rem",
+              textAlign: "center",
+              cursor: files.length === 0 ? "pointer" : "default",
+              background: isDraggingOver
+                ? "linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%)"
+                : isDropHovered && files.length === 0
+                ? "linear-gradient(180deg, #ffffff 0%, #f2fbf7 100%)"
+                : "#ffffff",
+              transform: isDraggingOver
+                ? "scale(1.01)"
+                : isDropHovered && files.length === 0
+                ? "translateY(-2px)"
+                : "scale(1)",
+              boxShadow:
+                isDraggingOver || (isDropHovered && files.length === 0)
+                  ? "0 18px 36px -16px rgba(5, 150, 105, 0.25)"
+                  : "0 2px 8px rgba(15, 30, 61, 0.03)",
+              transition: "all 0.26s cubic-bezier(0.22, 1, 0.36, 1)",
+              position: "relative",
+              marginBottom: "0.9rem",
+            }}
+          >
+            <input
+              type="file"
+              ref={fileInputRef}
+              accept=".xlsx, .xls, .csv"
+              multiple
+              style={{ display: "none" }}
+              onChange={handleFileSelect}
+            />
+
+            {files.length > 0 ? (
+              <div>
                 <div
-                  onDragOver={handleDragOver}
-                  onDragLeave={handleDragLeave}
-                  onDrop={handleDrop}
-                  onMouseEnter={() => setIsDropHovered(true)}
-                  onMouseLeave={() => setIsDropHovered(false)}
-                  onClick={() => files.length === 0 && fileInputRef.current?.click()}
-                  data-cursor={files.length === 0 ? "Parcourir" : undefined}
-                  data-cursor-tone="emerald"
-                  data-cursor-morph={files.length === 0 ? "pill" : undefined}
                   style={{
-                    border:
-                      isDraggingOver || isDropHovered
-                        ? "2px dashed #059669"
-                        : files.length > 0
-                        ? "2px solid #10b981"
-                        : "2px dashed rgba(16, 185, 129, 0.36)",
-                    borderRadius: isDraggingOver ? "22px" : "18px",
-                    padding: "1.5rem 1.25rem",
-                    textAlign: "center",
-                    cursor: files.length === 0 ? "pointer" : "default",
-                    background: isDraggingOver
-                      ? "linear-gradient(135deg, #d1fae5 0%, #ccfbf1 100%)"
-                      : isDropHovered && files.length === 0
-                      ? "linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%)"
-                      : files.length > 0
-                      ? "#f8fcfa"
-                      : "#ffffff",
-                    transform: isDraggingOver
-                      ? "scale(1.015)"
-                      : isDropHovered && files.length === 0
-                      ? "translateY(-2px)"
-                      : "scale(1)",
-                    boxShadow:
-                      isDraggingOver || (isDropHovered && files.length === 0)
-                        ? "0 14px 32px -12px rgba(5, 150, 105, 0.28)"
-                        : "none",
-                    transition: "all 0.24s cubic-bezier(0.22, 1, 0.36, 1)",
                     position: "relative",
-                    marginBottom: "0.95rem",
+                    width: "44px",
+                    height: "44px",
+                    margin: "0 auto 10px",
+                    borderRadius: "13px",
+                    background: "#ecfdf5",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    cursor: "pointer",
+                  }}
+                  onClick={() => fileInputRef.current?.click()}
+                  title="Ajouter d'autres fichiers"
+                >
+                  <Layers size={24} color="#059669" />
+                  <div
+                    style={{
+                      position: "absolute",
+                      bottom: "-5px",
+                      right: "-8px",
+                      background: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
+                      borderRadius: "999px",
+                      padding: "1px 7px",
+                      color: "#ffffff",
+                      fontSize: "0.7rem",
+                      fontWeight: 800,
+                      boxShadow: "0 4px 10px rgba(5, 150, 105, 0.35)",
+                    }}
+                  >
+                    {files.length}
+                  </div>
+                </div>
+                <div
+                  className="tissue-scroll"
+                  style={{
+                    maxHeight: "110px",
+                    overflowY: "auto",
+                    textAlign: "left",
+                    background: "#f8fafc",
+                    padding: "8px 10px",
+                    borderRadius: "11px",
+                    border: "1px solid rgba(15, 30, 61, 0.08)",
                   }}
                 >
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    accept=".xlsx, .xls, .csv"
-                    multiple
-                    style={{ display: "none" }}
-                    onChange={handleFileSelect}
-                  />
-
-                  {files.length > 0 ? (
-                    <div>
-                      <div
-                        style={{
-                          position: "relative",
-                          width: "42px",
-                          height: "42px",
-                          margin: "0 auto 8px",
-                        }}
-                        onClick={() => fileInputRef.current?.click()}
-                      >
-                        <Layers size={38} color="#059669" style={{ cursor: "pointer" }} />
-                        <div
-                          style={{
-                            position: "absolute",
-                            bottom: "-4px",
-                            right: "-10px",
-                            background: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
-                            borderRadius: "999px",
-                            padding: "2px 7px",
-                            color: "#ffffff",
-                            fontSize: "0.72rem",
-                            fontWeight: 800,
-                            boxShadow: "0 4px 10px rgba(5, 150, 105, 0.4)",
-                          }}
-                        >
-                          {files.length}
-                        </div>
-                      </div>
-                      <div
-                        className="tissue-scroll"
-                        style={{
-                          maxHeight: "110px",
-                          overflowY: "auto",
-                          textAlign: "left",
-                          background: "#ffffff",
-                          padding: "8px 10px",
-                          borderRadius: "10px",
-                          border: "1px solid rgba(16, 185, 129, 0.24)",
-                        }}
-                      >
-                        {files.map((f, i) => (
-                          <div
-                            key={i}
-                            style={{
-                              display: "flex",
-                              justifyContent: "space-between",
-                              alignItems: "center",
-                              borderBottom:
-                                i === files.length - 1
-                                  ? "none"
-                                  : "1px solid rgba(16, 185, 129, 0.12)",
-                              padding: "5px 4px",
-                            }}
-                          >
-                            <span
-                              style={{
-                                color: "#0f1e3d",
-                                fontFamily: "var(--k-font-mono)",
-                                fontSize: "0.8rem",
-                                fontWeight: 600,
-                                whiteSpace: "nowrap",
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                maxWidth: "85%",
-                              }}
-                            >
-                              {f.name}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={(e) => removeFile(e, i)}
-                              style={{
-                                background: "none",
-                                border: "none",
-                                cursor: "pointer",
-                                display: "flex",
-                                padding: "2px",
-                              }}
-                              aria-label={`Retirer ${f.name}`}
-                            >
-                              <X size={15} color="#e11d48" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <div>
-                      <UploadCloud
-                        size={42}
-                        color="#059669"
-                        style={{
-                          margin: "0 auto 8px",
-                          transition: "transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1)",
-                          transform:
-                            isDraggingOver || isDropHovered
-                              ? "translateY(-5px) scale(1.08)"
-                              : "translateY(0)",
-                        }}
-                      />
-                      <p
+                  {files.map((f, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        borderBottom:
+                          i === files.length - 1
+                            ? "none"
+                            : "1px solid rgba(15, 30, 61, 0.06)",
+                        padding: "5px 4px",
+                      }}
+                    >
+                      <span
                         style={{
                           color: "#0f1e3d",
-                          margin: "0 0 4px 0",
-                          fontSize: "0.94rem",
-                          fontWeight: 700,
+                          fontFamily: "var(--k-font-mono)",
+                          fontSize: "0.8rem",
+                          fontWeight: 600,
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          maxWidth: "85%",
                         }}
                       >
-                        {isDraggingOver
-                          ? "Relâchez les fichiers Tissue pour lancer le lot…"
-                          : "Glissez-déposez vos fichiers Tissue (.xlsx, .xls, .csv)"}
-                      </p>
-                      <p style={{ color: "#475569", margin: 0, fontSize: "0.76rem" }}>
-                        Auto-détection du séparateur (&apos;;&apos; / &apos;,&apos;) &amp; encodage
-                        UTF-8 / Windows-1252
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Action Submit Button */}
-              {!isUploading && (
-                <MorphButton
-                  variant="primary"
-                  onClick={executeBatchUpload}
-                  disabled={files.length === 0}
-                  cursorLabel={files.length > 0 ? "Injecter" : undefined}
-                  style={{
-                    width: "100%",
-                    padding: "0.9rem",
-                    fontSize: "0.92rem",
-                    fontWeight: 750,
-                    marginBottom: "1.15rem",
-                  }}
-                >
-                  <UploadCloud size={17} />
-                  {files.length > 0
-                    ? `Execute Tissue Secure Injection (${files.length} ${
-                        files.length === 1 ? "File" : "Files"
-                      })`
-                    : "Select Files to Enable Tissue Uplink"}
-                </MorphButton>
-              )}
-
-              {/* PERSISTENT INJECTION HISTORY */}
-              <div
-                style={{
-                  marginBottom: "1rem",
-                  padding: "1rem",
-                  background: "#f8fcfa",
-                  borderRadius: "14px",
-                  border: "1px solid rgba(16, 185, 129, 0.2)",
-                  borderLeft: "4px solid #0d9488",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginBottom: "8px",
-                  }}
-                >
-                  <h3
-                    style={{
-                      color: "#0f1e3d",
-                      fontSize: "0.82rem",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      margin: 0,
-                      fontWeight: 800,
-                      letterSpacing: "0.02em",
-                    }}
-                  >
-                    <History size={15} color="#0d9488" /> HISTORIQUE DES INJECTIONS TISSUE (
-                    {importLogs.length})
-                  </h3>
-                </div>
-
-                {loadingFiles ? (
-                  <p style={{ color: "#0d9488", fontSize: "0.8rem", margin: 0, fontWeight: 600 }}>
-                    Chargement de l&apos;historique…
-                  </p>
-                ) : importLogs.length > 0 ? (
-                  <ul
-                    style={{
-                      margin: 0,
-                      padding: 0,
-                      listStyle: "none",
-                      maxHeight: "170px",
-                      overflowY: "auto",
-                    }}
-                    className="tissue-scroll"
-                  >
-                    {importLogs.map((log) => (
-                      <li
-                        key={log.id}
+                        {f.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => removeFile(e, i)}
                         style={{
-                          padding: "8px 10px",
-                          marginBottom: "5px",
-                          borderRadius: "10px",
-                          backgroundColor: "#ffffff",
-                          border: `1px solid ${
-                            log.status === "ERROR"
-                              ? "rgba(244, 63, 94, 0.35)"
-                              : log.status === "DUPLICATE_ONLY"
-                              ? "rgba(245, 158, 11, 0.32)"
-                              : "rgba(16, 185, 129, 0.18)"
-                          }`,
+                          background: "none",
+                          border: "none",
+                          cursor: "pointer",
                           display: "flex",
-                          flexDirection: "column",
-                          gap: "4px",
+                          padding: "2px",
                         }}
+                        aria-label={`Retirer ${f.name}`}
                       >
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
-                        >
-                          <span
-                            style={{
-                              color: "#0f1e3d",
-                              fontFamily: "var(--k-font-mono)",
-                              fontSize: "0.78rem",
-                              fontWeight: 700,
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                              whiteSpace: "nowrap",
-                            }}
-                          >
-                            {log.filename}
-                          </span>
-                          {renderStatusBadge(log.status)}
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            flexWrap: "wrap",
-                            gap: "6px",
-                            fontSize: "0.72rem",
-                            color: "#475569",
-                          }}
-                        >
-                          <div
-                            style={{
-                              display: "flex",
-                              gap: "8px",
-                              flexWrap: "wrap",
-                              alignItems: "center",
-                            }}
-                          >
-                            {log.status === "ERROR" ? (
-                              <span style={{ color: "#be123c", fontWeight: 600 }}>
-                                {log.errorMessage}
-                              </span>
-                            ) : (
-                              <>
-                                <span>
-                                  Lues: <strong style={{ color: "#0f1e3d" }}>{log.totalRows ?? 0}</strong>
-                                </span>
-                                <span style={{ color: "#059669" }}>
-                                  +<strong>{log.insertedRows ?? 0}</strong> new
-                                </span>
-                                <span style={{ color: "#0f1e3d" }}>
-                                  <strong>{log.duplicateRows ?? 0}</strong> dup
-                                </span>
-                                {log.routedMonths && (
-                                  <span
-                                    style={{
-                                      backgroundColor: "#ccfbf1",
-                                      color: "#0f766e",
-                                      padding: "1px 6px",
-                                      borderRadius: "8px",
-                                      fontWeight: 700,
-                                    }}
-                                  >
-                                    → {log.routedMonths}
-                                  </span>
-                                )}
-                              </>
-                            )}
-                          </div>
-                          <span style={{ fontFamily: "var(--k-font-mono)", fontSize: "0.7rem" }}>
-                            {log.importedAt ? new Date(log.importedAt).toLocaleString() : ""}
-                          </span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p style={{ fontSize: "0.8rem", margin: 0, color: "#475569" }}>
-                    Aucune tentative d&apos;injection enregistrée pour ce cycle.
-                  </p>
-                )}
+                        <X size={15} color="#e11d48" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
-
-              {/* Integrated Payloads List */}
-              <div
-                style={{
-                  padding: "1rem",
-                  background: "#f8fcfa",
-                  borderRadius: "14px",
-                  border: "1px solid rgba(16, 185, 129, 0.2)",
-                  borderLeft: "4px solid #059669",
-                }}
-              >
+            ) : (
+              <div>
                 <div
                   style={{
+                    width: "52px",
+                    height: "52px",
+                    margin: "0 auto 10px",
+                    borderRadius: "16px",
+                    background:
+                      isDraggingOver || isDropHovered
+                        ? "linear-gradient(135deg, #059669 0%, #0d9488 100%)"
+                        : "#ecfdf5",
+                    border: "1px solid rgba(16, 185, 129, 0.24)",
                     display: "flex",
-                    justifyContent: "space-between",
                     alignItems: "center",
-                    marginBottom: "8px",
-                    gap: "10px",
-                    flexWrap: "wrap",
+                    justifyContent: "center",
+                    transition: "all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)",
+                    transform:
+                      isDraggingOver || isDropHovered
+                        ? "translateY(-4px) scale(1.06)"
+                        : "translateY(0)",
+                    boxShadow:
+                      isDraggingOver || isDropHovered
+                        ? "0 10px 22px -6px rgba(5, 150, 105, 0.45)"
+                        : "none",
                   }}
                 >
-                  <h3
+                  <UploadCloud
+                    size={24}
+                    color={isDraggingOver || isDropHovered ? "#ffffff" : "#059669"}
+                  />
+                </div>
+                <p
+                  style={{
+                    color: "#0f1e3d",
+                    margin: "0 0 4px 0",
+                    fontSize: "0.93rem",
+                    fontWeight: 700,
+                    letterSpacing: "-0.01em",
+                  }}
+                >
+                  {isDraggingOver
+                    ? "Relâchez les fichiers Tissue pour préparer le lot…"
+                    : "Glissez-déposez vos fichiers Tissue (.xlsx, .xls, .csv)"}
+                </p>
+                <p style={{ color: "#64748b", margin: 0, fontSize: "0.76rem" }}>
+                  ou cliquez pour parcourir · Auto-détection du séparateur (&apos;;&apos; /
+                  &apos;,&apos;) &amp; UTF-8 / Windows-1252
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Action Submit CTA — crisp pearl bar when idle, vivid emerald jewel button when armed */}
+        {!isUploading &&
+          (files.length > 0 ? (
+            <MorphButton
+              variant="primary"
+              onClick={executeBatchUpload}
+              cursorLabel="Injecter"
+              style={{
+                width: "100%",
+                padding: "0.9rem",
+                fontSize: "0.9rem",
+                fontWeight: 750,
+                marginBottom: "1.15rem",
+              }}
+            >
+              <Sparkles size={16} />
+              {`Lancer l'injection sécurisée (${files.length} ${
+                files.length === 1 ? "fichier" : "fichiers"
+              })`}
+            </MorphButton>
+          ) : (
+            <div
+              onClick={() => fileInputRef.current?.click()}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              }}
+              style={{
+                width: "100%",
+                padding: "0.82rem 1rem",
+                borderRadius: "13px",
+                background: "#f1f5f9",
+                border: "1px solid rgba(15, 30, 61, 0.08)",
+                color: "#64748b",
+                fontSize: "0.83rem",
+                fontWeight: 650,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+                marginBottom: "1.15rem",
+                cursor: "pointer",
+                transition: "background-color 0.2s ease, color 0.2s ease",
+              }}
+            >
+              <UploadCloud size={16} />
+              Sélectionnez un ou plusieurs fichiers pour activer l&apos;injection
+            </div>
+          ))}
+
+        {/* PERSISTENT INJECTION HISTORY */}
+        <div
+          style={{
+            marginBottom: "1rem",
+            padding: "1.05rem 1.15rem",
+            background: "#ffffff",
+            borderRadius: "16px",
+            border: "1px solid rgba(15, 30, 61, 0.08)",
+            boxShadow: "0 4px 16px -10px rgba(15, 30, 61, 0.08)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "10px",
+            }}
+          >
+            <h3
+              style={{
+                color: "#0f1e3d",
+                fontSize: "0.8rem",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                margin: 0,
+                fontWeight: 800,
+                letterSpacing: "0.03em",
+              }}
+            >
+              <History size={15} color="#0d9488" /> HISTORIQUE DES INJECTIONS ({importLogs.length})
+            </h3>
+          </div>
+
+          {loadingFiles ? (
+            <p style={{ color: "#0d9488", fontSize: "0.8rem", margin: 0, fontWeight: 600 }}>
+              Chargement de l&apos;historique…
+            </p>
+          ) : importLogs.length > 0 ? (
+            <ul
+              style={{
+                margin: 0,
+                padding: 0,
+                listStyle: "none",
+                maxHeight: "175px",
+                overflowY: "auto",
+              }}
+              className="tissue-scroll"
+            >
+              {importLogs.map((log) => (
+                <li
+                  key={log.id}
+                  style={{
+                    padding: "9px 11px",
+                    marginBottom: "6px",
+                    borderRadius: "11px",
+                    backgroundColor: "#fafcfb",
+                    border: `1px solid ${
+                      log.status === "ERROR"
+                        ? "rgba(244, 63, 94, 0.3)"
+                        : log.status === "DUPLICATE_ONLY"
+                        ? "rgba(245, 158, 11, 0.28)"
+                        : "rgba(15, 30, 61, 0.07)"
+                    }`,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                  }}
+                >
+                  <div
                     style={{
-                      color: "#0f1e3d",
-                      fontSize: "0.82rem",
                       display: "flex",
+                      justifyContent: "space-between",
                       alignItems: "center",
                       gap: "8px",
-                      margin: 0,
-                      fontWeight: 800,
-                      letterSpacing: "0.02em",
                     }}
                   >
-                    <Terminal size={15} color="#059669" /> INTEGRATED TISSUE PAYLOADS IN DB (
-                    {importedFiles.length})
-                  </h3>
-
-                  {isOrderModified && (
-                    <MorphButton
-                      variant="primary"
-                      onClick={saveNewOrder}
-                      disabled={isSavingOrder}
-                      style={{ padding: "0.38rem 0.85rem", fontSize: "0.74rem" }}
-                    >
-                      <Save size={13} /> {isSavingOrder ? "Saving…" : "Save New Order"}
-                    </MorphButton>
-                  )}
-                </div>
-
-                {loadingFiles ? (
-                  <p style={{ color: "#059669", fontSize: "0.8rem", margin: 0, fontWeight: 600 }}>
-                    Scanning integrated Tissue files…
-                  </p>
-                ) : importedFiles.length > 0 ? (
-                  <div>
-                    <p
+                    <span
                       style={{
-                        color: "#475569",
-                        fontSize: "0.74rem",
-                        marginBottom: "8px",
-                        marginTop: 0,
+                        color: "#0f1e3d",
+                        fontFamily: "var(--k-font-mono)",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
                       }}
                     >
-                      Glissez les fichiers ci-dessous pour réordonner la séquence de versions :
-                    </p>
-                    <ul
+                      {log.filename}
+                    </span>
+                    {renderStatusBadge(log.status)}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      flexWrap: "wrap",
+                      gap: "6px",
+                      fontSize: "0.72rem",
+                      color: "#64748b",
+                    }}
+                  >
+                    <div
                       style={{
-                        margin: 0,
-                        padding: 0,
-                        listStyle: "none",
-                        maxHeight: "145px",
-                        overflowY: "auto",
+                        display: "flex",
+                        gap: "8px",
+                        flexWrap: "wrap",
+                        alignItems: "center",
                       }}
-                      className="tissue-scroll"
                     >
-                      {importedFiles.map((f, idx) => (
-                        <li
-                          key={f}
-                          draggable
-                          onDragStart={() => handleDragStartImported(idx)}
-                          onDragOver={(e) => handleDragOverImported(e, idx)}
-                          onDragEnd={handleDragEndImported}
-                          style={{
-                            color: "#0f1e3d",
-                            fontSize: "0.8rem",
-                            padding: "7px 10px",
-                            marginBottom: "5px",
-                            border:
-                              draggedImportedIndex === idx
-                                ? "1.5px solid #059669"
-                                : "1px solid rgba(16, 185, 129, 0.18)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            fontFamily: "var(--k-font-mono)",
-                            cursor: "grab",
-                            backgroundColor:
-                              draggedImportedIndex === idx ? "#d1fae5" : "#ffffff",
-                            borderRadius: "10px",
-                            transition: "all 0.15s ease",
-                          }}
-                        >
-                          <div
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: "8px",
-                              overflow: "hidden",
-                            }}
-                          >
-                            <GripVertical size={14} color="#64748b" />
-                            <span style={{ color: "#059669", fontWeight: 800 }}>#{idx + 1}</span>
-                            <CheckCircle size={14} color="#0d9488" style={{ flexShrink: 0 }} />
+                      {log.status === "ERROR" ? (
+                        <span style={{ color: "#be123c", fontWeight: 600 }}>
+                          {log.errorMessage}
+                        </span>
+                      ) : (
+                        <>
+                          <span>
+                            Lues: <strong style={{ color: "#0f1e3d" }}>{log.totalRows ?? 0}</strong>
+                          </span>
+                          <span style={{ color: "#059669" }}>
+                            +<strong>{log.insertedRows ?? 0}</strong> new
+                          </span>
+                          <span style={{ color: "#334155" }}>
+                            <strong>{log.duplicateRows ?? 0}</strong> dup
+                          </span>
+                          {log.routedMonths && (
                             <span
                               style={{
-                                whiteSpace: "nowrap",
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                fontWeight: 600,
+                                backgroundColor: "#ecfdf5",
+                                color: "#065f46",
+                                border: "1px solid rgba(16, 185, 129, 0.25)",
+                                padding: "1px 6px",
+                                borderRadius: "8px",
+                                fontWeight: 700,
                               }}
                             >
-                              {f}
+                              → {log.routedMonths}
                             </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteImportedFile(f)}
-                            style={{
-                              background: "none",
-                              border: "none",
-                              cursor: "pointer",
-                              display: "flex",
-                              padding: "2px",
-                            }}
-                            aria-label={`Supprimer ${f}`}
-                          >
-                            <Trash2 size={15} color="#e11d48" />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                          )}
+                        </>
+                      )}
+                    </div>
+                    <span style={{ fontFamily: "var(--k-font-mono)", fontSize: "0.7rem" }}>
+                      {log.importedAt ? new Date(log.importedAt).toLocaleString() : ""}
+                    </span>
                   </div>
-                ) : (
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#475569" }}>
-                    <ShieldAlert size={15} color="#059669" />
-                    <p style={{ fontSize: "0.8rem", margin: 0 }}>
-                      Aucun fichier Tissue stocké pour ce cycle.
-                    </p>
-                  </div>
-                )}
-              </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p style={{ fontSize: "0.8rem", margin: 0, color: "#64748b" }}>
+              Aucune tentative d&apos;injection enregistrée pour ce cycle.
+            </p>
+          )}
+        </div>
+
+        {/* Integrated Payloads List */}
+        <div
+          style={{
+            padding: "1.05rem 1.15rem",
+            background: "#ffffff",
+            borderRadius: "16px",
+            border: "1px solid rgba(15, 30, 61, 0.08)",
+            boxShadow: "0 4px 16px -10px rgba(15, 30, 61, 0.08)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "8px",
+              gap: "10px",
+              flexWrap: "wrap",
+            }}
+          >
+            <h3
+              style={{
+                color: "#0f1e3d",
+                fontSize: "0.8rem",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                margin: 0,
+                fontWeight: 800,
+                letterSpacing: "0.03em",
+              }}
+            >
+              <Terminal size={15} color="#059669" /> FICHIERS ACTIFS EN BASE (
+              {importedFiles.length})
+            </h3>
+
+            {isOrderModified && (
+              <MorphButton
+                variant="primary"
+                onClick={saveNewOrder}
+                disabled={isSavingOrder}
+                style={{ padding: "0.38rem 0.85rem", fontSize: "0.74rem" }}
+              >
+                <Save size={13} /> {isSavingOrder ? "Enregistrement…" : "Enregistrer l'ordre"}
+              </MorphButton>
+            )}
+          </div>
+
+          {loadingFiles ? (
+            <p style={{ color: "#059669", fontSize: "0.8rem", margin: 0, fontWeight: 600 }}>
+              Lecture des fichiers intégrés…
+            </p>
+          ) : importedFiles.length > 0 ? (
+            <div>
+              <p
+                style={{
+                  color: "#64748b",
+                  fontSize: "0.74rem",
+                  marginBottom: "8px",
+                  marginTop: 0,
+                }}
+              >
+                Glissez les fichiers ci-dessous pour réordonner la séquence de versions :
+              </p>
+              <ul
+                style={{
+                  margin: 0,
+                  padding: 0,
+                  listStyle: "none",
+                  maxHeight: "145px",
+                  overflowY: "auto",
+                }}
+                className="tissue-scroll"
+              >
+                {importedFiles.map((f, idx) => (
+                  <li
+                    key={f}
+                    draggable
+                    onDragStart={() => handleDragStartImported(idx)}
+                    onDragOver={(e) => handleDragOverImported(e, idx)}
+                    onDragEnd={handleDragEndImported}
+                    style={{
+                      color: "#0f1e3d",
+                      fontSize: "0.8rem",
+                      padding: "7px 10px",
+                      marginBottom: "5px",
+                      border:
+                        draggedImportedIndex === idx
+                          ? "1.5px solid #059669"
+                          : "1px solid rgba(15, 30, 61, 0.08)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      fontFamily: "var(--k-font-mono)",
+                      cursor: "grab",
+                      backgroundColor:
+                        draggedImportedIndex === idx ? "#ecfdf5" : "#fafcfb",
+                      borderRadius: "10px",
+                      transition: "all 0.15s ease",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <GripVertical size={14} color="#94a3b8" />
+                      <span style={{ color: "#059669", fontWeight: 800 }}>#{idx + 1}</span>
+                      <CheckCircle size={14} color="#0d9488" style={{ flexShrink: 0 }} />
+                      <span
+                        style={{
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          fontWeight: 600,
+                        }}
+                      >
+                        {f}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteImportedFile(f)}
+                      style={{
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                        display: "flex",
+                        padding: "2px",
+                      }}
+                      aria-label={`Supprimer ${f}`}
+                    >
+                      <Trash2 size={15} color="#e11d48" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          ) : (
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#64748b" }}>
+              <ShieldAlert size={15} color="#059669" />
+              <p style={{ fontSize: "0.8rem", margin: 0 }}>
+                Aucun fichier Tissue stocké pour ce cycle.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </LuxuryModalPortal>
   );
 }

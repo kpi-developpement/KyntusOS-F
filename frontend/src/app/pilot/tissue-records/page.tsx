@@ -8,6 +8,7 @@ import TissueSmartTable from "./components/TissueSmartTable";
 import TissueFileUploadModal from "./ui/TissueFileUploadModal";
 import TissueSelect from "./TissueSelect";
 import {
+  LuxuryModalPortal,
   MorphButton,
   MorphCard,
   MorphKpiCard,
@@ -1695,765 +1696,597 @@ export default function TissueRecordsPage() {
       />
 
       {/* MODAL 1: SINGLE EPS VERSION TIMELINE */}
-      <AnimatePresence>
-        {isHistoryModalOpen && (
-          <motion.div
-            key="history-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => {
-              if (!loadingHistory) {
-                setIsHistoryModalOpen(false);
-                setEpsHistoryData([]);
-                setHistoryEpsInput("");
-              }
-            }}
+      <LuxuryModalPortal
+        isOpen={isHistoryModalOpen}
+        locked={loadingHistory}
+        width="700px"
+        accent="emerald"
+        onClose={() => {
+          setIsHistoryModalOpen(false);
+          setEpsHistoryData([]);
+          setHistoryEpsInput("");
+        }}
+      >
+        <div
+          style={{
+            padding: "1.25rem 1.65rem",
+            borderBottom: "1px solid rgba(15, 30, 61, 0.08)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            background: "linear-gradient(180deg, #fafdfb 0%, #ffffff 100%)",
+          }}
+        >
+          <h2
             style={{
-              position: "fixed",
-              inset: 0,
-              backgroundColor: "rgba(15, 30, 61, 0.45)",
+              color: "#0f1e3d",
+              margin: 0,
+              fontSize: "1.12rem",
               display: "flex",
-              justifyContent: "center",
               alignItems: "center",
-              zIndex: 99999,
-              padding: "1rem",
+              gap: "10px",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
             }}
           >
-            <motion.div
-              key="history-panel"
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ type: "spring", stiffness: 360, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
+            <Crosshair color="#059669" size={21} /> Tissue{" "}
+            <em className="kx-serif" style={{ color: "#059669", fontWeight: 400 }}>
+              EPS Version Timeline
+            </em>
+          </h2>
+          <MorphButton
+            variant="danger"
+            onClick={() => {
+              setIsHistoryModalOpen(false);
+              setEpsHistoryData([]);
+              setHistoryEpsInput("");
+            }}
+            style={{ padding: "0.42rem 0.55rem" }}
+            title="Fermer"
+          >
+            <X size={18} />
+          </MorphButton>
+        </div>
+
+        <div
+          style={{
+            padding: "1rem 1.65rem",
+            display: "flex",
+            gap: "10px",
+            backgroundColor: "#f8fafc",
+            borderBottom: "1px solid rgba(15, 30, 61, 0.07)",
+          }}
+        >
+          <input
+            type="text"
+            placeholder="Enter Tissue EPS Reference ID…"
+            value={historyEpsInput}
+            onChange={(e) => setHistoryEpsInput(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && fetchEpsHistory()}
+            className="tissue-modal-input"
+            style={{ flex: 1 }}
+            autoFocus
+          />
+          <MorphButton variant="primary" onClick={() => fetchEpsHistory()}>
+            Scan History
+          </MorphButton>
+        </div>
+
+        <div
+          className="tissue-scroll"
+          style={{ padding: "1.65rem", overflowY: "auto", flex: 1, background: "#fbfdfc" }}
+        >
+          {loadingHistory && (
+            <div style={{ textAlign: "center", padding: "3rem 0" }}>
+              <Activity
+                size={36}
+                color="#059669"
+                style={{ margin: "0 auto 1rem", animation: "pulse-subtle 1s infinite" }}
+              />
+              <p style={{ color: "#047857", fontSize: "0.9rem", fontWeight: 650 }}>
+                Retrieving Tissue version history…
+              </p>
+            </div>
+          )}
+
+          {!loadingHistory && epsHistoryData.length === 0 && historyEpsInput && (
+            <div
               style={{
-                background: "#ffffff",
-                border: "1.5px solid rgba(16, 185, 129, 0.34)",
-                borderRadius: "22px",
-                width: "700px",
-                maxWidth: "100%",
-                maxHeight: "86vh",
-                display: "flex",
-                flexDirection: "column",
-                boxShadow:
-                  "0 34px 70px -16px rgba(15, 30, 61, 0.34), 0 0 32px -10px rgba(16, 185, 129, 0.22)",
-                overflow: "hidden",
-                position: "relative",
+                textAlign: "center",
+                padding: "3rem",
+                border: "1.5px dashed rgba(15, 30, 61, 0.14)",
+                backgroundColor: "#ffffff",
+                borderRadius: "16px",
               }}
             >
+              <ShieldAlert
+                size={40}
+                color="#64748b"
+                style={{ margin: "0 auto 0.75rem" }}
+              />
+              <p
+                style={{
+                  color: "#0f1e3d",
+                  fontSize: "1rem",
+                  fontWeight: 750,
+                  margin: 0,
+                }}
+              >
+                No Tissue Version History Found
+              </p>
+              <p style={{ color: "#64748b", fontSize: "0.82rem", marginTop: "4px" }}>
+                Vérifiez la référence EPS ou la période sélectionnée.
+              </p>
+            </div>
+          )}
+
+          {!loadingHistory && epsHistoryData.length > 0 && (
+            <div style={{ position: "relative", paddingLeft: "32px", marginLeft: "10px" }}>
               <div
                 style={{
                   position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: "4px",
-                  background: "linear-gradient(90deg, #059669, #0d9488, #0ea5e9)",
+                  left: "7px",
+                  top: "10px",
+                  bottom: "10px",
+                  width: "2px",
+                  background: "linear-gradient(to bottom, #059669, #0d9488)",
                 }}
               />
-              <div
-                style={{
-                  padding: "1.25rem 1.5rem",
-                  borderBottom: "1px solid rgba(16, 185, 129, 0.16)",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  background: "linear-gradient(90deg, #ecfdf5 0%, #ffffff 100%)",
-                }}
-              >
-                <h2
-                  style={{
-                    color: "#0f1e3d",
-                    margin: 0,
-                    fontSize: "1.1rem",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    fontWeight: 800,
-                  }}
-                >
-                  <Crosshair color="#059669" size={22} /> TISSUE EPS VERSION TIMELINE
-                </h2>
-                <MorphButton
-                  variant="danger"
-                  onClick={() => {
-                    setIsHistoryModalOpen(false);
-                    setEpsHistoryData([]);
-                    setHistoryEpsInput("");
-                  }}
-                  style={{ padding: "0.42rem 0.55rem" }}
-                  title="Fermer"
-                >
-                  <X size={18} />
-                </MorphButton>
-              </div>
-
-              <div
-                style={{
-                  padding: "1rem 1.5rem",
-                  display: "flex",
-                  gap: "10px",
-                  backgroundColor: "#f8fcfa",
-                  borderBottom: "1px solid rgba(16, 185, 129, 0.14)",
-                }}
-              >
-                <input
-                  type="text"
-                  placeholder="Enter Tissue EPS Reference ID…"
-                  value={historyEpsInput}
-                  onChange={(e) => setHistoryEpsInput(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && fetchEpsHistory()}
-                  className="tissue-modal-input"
-                  style={{ flex: 1 }}
-                  autoFocus
-                />
-                <MorphButton variant="primary" onClick={() => fetchEpsHistory()}>
-                  Scan History
-                </MorphButton>
-              </div>
-
-              <div
-                className="tissue-scroll"
-                style={{ padding: "1.75rem", overflowY: "auto", flex: 1 }}
-              >
-                {loadingHistory && (
-                  <div style={{ textAlign: "center", padding: "3rem 0" }}>
-                    <Activity
-                      size={36}
-                      color="#059669"
-                      style={{ margin: "0 auto 1rem", animation: "pulse-subtle 1s infinite" }}
-                    />
-                    <p style={{ color: "#047857", fontSize: "0.9rem", fontWeight: 650 }}>
-                      Retrieving Tissue version history…
-                    </p>
-                  </div>
-                )}
-
-                {!loadingHistory && epsHistoryData.length === 0 && historyEpsInput && (
+              {epsHistoryData.map((item, index) => {
+                const isLatest = index === epsHistoryData.length - 1;
+                return (
                   <div
+                    key={index}
+                    className="tissue-timeline-card"
                     style={{
-                      textAlign: "center",
-                      padding: "3rem",
-                      border: "1.5px dashed rgba(16, 185, 129, 0.32)",
-                      backgroundColor: "#f8fcfa",
-                      borderRadius: "14px",
+                      backgroundColor: isLatest ? "#f2fbf7" : "#ffffff",
+                      border: `1px solid ${
+                        isLatest
+                          ? "rgba(16, 185, 129, 0.42)"
+                          : "rgba(15, 30, 61, 0.09)"
+                      }`,
                     }}
                   >
-                    <ShieldAlert
-                      size={42}
-                      color="#64748b"
-                      style={{ margin: "0 auto 0.75rem" }}
-                    />
-                    <p
-                      style={{
-                        color: "#0f1e3d",
-                        fontSize: "1rem",
-                        fontWeight: 750,
-                        margin: 0,
-                      }}
-                    >
-                      No Tissue Version History Found
-                    </p>
-                    <p style={{ color: "#475569", fontSize: "0.82rem", marginTop: "4px" }}>
-                      Vérifiez la référence EPS ou la période sélectionnée.
-                    </p>
-                  </div>
-                )}
-
-                {!loadingHistory && epsHistoryData.length > 0 && (
-                  <div style={{ position: "relative", paddingLeft: "32px", marginLeft: "10px" }}>
                     <div
                       style={{
                         position: "absolute",
-                        left: "7px",
-                        top: "10px",
-                        bottom: "10px",
-                        width: "2px",
-                        background: "linear-gradient(to bottom, #059669, #0d9488)",
+                        left: "-31px",
+                        top: "20px",
+                        width: "14px",
+                        height: "14px",
+                        borderRadius: "50%",
+                        backgroundColor: isLatest ? "#059669" : "#0d9488",
+                        border: "3px solid #d1fae5",
+                        boxShadow: "0 0 0 2px rgba(16, 185, 129, 0.25)",
                       }}
                     />
-                    {epsHistoryData.map((item, index) => {
-                      const isLatest = index === epsHistoryData.length - 1;
-                      return (
-                        <div
-                          key={index}
-                          className="tissue-timeline-card"
-                          style={{
-                            backgroundColor: isLatest ? "#ecfdf5" : "#f8fcfa",
-                            border: `1.5px solid ${
-                              isLatest
-                                ? "rgba(16, 185, 129, 0.45)"
-                                : "rgba(16, 185, 129, 0.18)"
-                            }`,
-                          }}
-                        >
-                          <div
-                            style={{
-                              position: "absolute",
-                              left: "-31px",
-                              top: "20px",
-                              width: "14px",
-                              height: "14px",
-                              borderRadius: "50%",
-                              backgroundColor: isLatest ? "#059669" : "#0d9488",
-                              border: "3px solid #d1fae5",
-                              boxShadow: "0 0 0 2px rgba(16, 185, 129, 0.28)",
-                            }}
-                          />
-                          <div
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "space-between",
-                              gap: "12px",
-                              marginBottom: "10px",
-                              flexWrap: "wrap",
-                            }}
-                          >
-                            <span
-                              style={{
-                                background: isLatest
-                                  ? "linear-gradient(135deg, #059669 0%, #0d9488 100%)"
-                                  : "#d1fae5",
-                                color: isLatest ? "#ffffff" : "#065f46",
-                                padding: "4px 12px",
-                                borderRadius: "999px",
-                                fontSize: "0.76rem",
-                                fontWeight: 800,
-                              }}
-                            >
-                              {item.version} {isLatest ? "• LATEST" : ""}
-                            </span>
-                            <span
-                              style={{
-                                color: "#475569",
-                                fontSize: "0.78rem",
-                                fontFamily: "var(--k-font-mono)",
-                                fontWeight: 600,
-                              }}
-                            >
-                              {new Date(item.importedAt).toLocaleString()}
-                            </span>
-                          </div>
-                          <div
-                            style={{
-                              backgroundColor: "#ffffff",
-                              padding: "12px",
-                              borderRadius: "10px",
-                              color: "#0f1e3d",
-                              fontSize: "0.86rem",
-                              border: "1px solid rgba(16, 185, 129, 0.18)",
-                              borderLeft: `3px solid ${isLatest ? "#059669" : "#64748b"}`,
-                            }}
-                          >
-                            {item.commentaire || (
-                              <span style={{ color: "#64748b", fontStyle: "italic" }}>
-                                No comment recorded for this version.
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "12px",
+                        marginBottom: "10px",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <span
+                        style={{
+                          background: isLatest
+                            ? "linear-gradient(135deg, #059669 0%, #0d9488 100%)"
+                            : "#ecfdf5",
+                          color: isLatest ? "#ffffff" : "#065f46",
+                          padding: "4px 12px",
+                          borderRadius: "999px",
+                          fontSize: "0.75rem",
+                          fontWeight: 800,
+                        }}
+                      >
+                        {item.version} {isLatest ? "• LATEST" : ""}
+                      </span>
+                      <span
+                        style={{
+                          color: "#64748b",
+                          fontSize: "0.77rem",
+                          fontFamily: "var(--k-font-mono)",
+                          fontWeight: 600,
+                        }}
+                      >
+                        {new Date(item.importedAt).toLocaleString()}
+                      </span>
+                    </div>
+                    <div
+                      style={{
+                        backgroundColor: "#ffffff",
+                        padding: "12px",
+                        borderRadius: "10px",
+                        color: "#0f1e3d",
+                        fontSize: "0.86rem",
+                        border: "1px solid rgba(15, 30, 61, 0.08)",
+                        borderLeft: `3px solid ${isLatest ? "#059669" : "#94a3b8"}`,
+                      }}
+                    >
+                      {item.commentaire || (
+                        <span style={{ color: "#64748b", fontStyle: "italic" }}>
+                          No comment recorded for this version.
+                        </span>
+                      )}
+                    </div>
                   </div>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </LuxuryModalPortal>
 
       {/* MODAL 2: GLOBAL TRACK */}
-      <AnimatePresence>
-        {isTrackModalOpen && (
-          <motion.div
-            key="track-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => {
-              if (!isTrackingGlobal) setIsTrackModalOpen(false);
-            }}
+      <LuxuryModalPortal
+        isOpen={isTrackModalOpen}
+        onClose={() => setIsTrackModalOpen(false)}
+        locked={isTrackingGlobal}
+        width="720px"
+        accent="emerald"
+        panelStyle={{ padding: "1.85rem 2rem" }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1.25rem",
+            borderBottom: "1px solid rgba(15, 30, 61, 0.08)",
+            paddingBottom: "14px",
+          }}
+        >
+          <h2
             style={{
-              position: "fixed",
-              inset: 0,
-              backgroundColor: "rgba(15, 30, 61, 0.45)",
+              color: "#0f1e3d",
+              margin: 0,
+              fontSize: "1.2rem",
               display: "flex",
-              justifyContent: "center",
               alignItems: "center",
-              zIndex: 1050,
-              padding: "1rem",
+              gap: "10px",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
             }}
           >
-            <motion.div
-              key="track-panel"
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ type: "spring", stiffness: 360, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                background: "#ffffff",
-                border: "1.5px solid rgba(16, 185, 129, 0.34)",
-                borderRadius: "22px",
-                width: "720px",
-                maxWidth: "100%",
-                padding: "2rem",
-                boxShadow: "0 34px 70px -16px rgba(15, 30, 61, 0.34)",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: "4px",
-                  background: "linear-gradient(90deg, #059669, #0d9488, #0ea5e9)",
-                }}
-              />
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: "1.25rem",
-                  borderBottom: "1px solid rgba(16, 185, 129, 0.16)",
-                  paddingBottom: "14px",
-                }}
-              >
-                <h2
-                  style={{
-                    color: "#0f1e3d",
-                    margin: 0,
-                    fontSize: "1.2rem",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    fontWeight: 800,
-                  }}
-                >
-                  <Layers color="#059669" size={24} /> Tissue Suivi global
-                </h2>
-                <MorphButton
-                  variant="danger"
-                  onClick={() => setIsTrackModalOpen(false)}
-                  disabled={isTrackingGlobal}
-                  style={{ padding: "0.42rem 0.55rem" }}
-                >
-                  <X size={18} />
-                </MorphButton>
-              </div>
+            <Layers color="#059669" size={23} /> Tissue{" "}
+            <em className="kx-serif" style={{ color: "#059669", fontWeight: 400 }}>
+              Suivi global
+            </em>
+          </h2>
+          <MorphButton
+            variant="danger"
+            onClick={() => setIsTrackModalOpen(false)}
+            disabled={isTrackingGlobal}
+            style={{ padding: "0.42rem 0.55rem" }}
+          >
+            <X size={18} />
+          </MorphButton>
+        </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  gap: "10px",
-                  marginBottom: "1.25rem",
-                  alignItems: "center",
-                  background: "#f8fcfa",
-                  padding: "0.85rem 1rem",
-                  borderRadius: "13px",
-                  border: "1px solid rgba(16, 185, 129, 0.2)",
-                  flexWrap: "wrap",
-                }}
-              >
-                <span
-                  style={{
-                    color: "#065f46",
-                    fontSize: "0.8rem",
-                    fontWeight: 800,
-                    backgroundColor: "#d1fae5",
-                    padding: "6px 12px",
-                    borderRadius: "999px",
-                    border: "1px solid rgba(16, 185, 129, 0.36)",
-                  }}
-                >
-                  SECTOR: {globalCategory}
-                </span>
-                <TissueSelect
-                  width="145px"
-                  value={trackYear}
-                  options={trackYearOptions}
-                  onChange={setTrackYear}
-                  variant="emerald"
-                />
-                <TissueSelect
-                  width="145px"
-                  value={trackMonth}
-                  options={trackMonthOptions}
-                  onChange={setTrackMonth}
-                  variant="emerald"
-                />
-                <TissueSelect
-                  width="210px"
-                  value={trackEtat}
-                  options={etatOptions}
-                  onChange={setTrackEtat}
-                  variant="teal"
-                />
-              </div>
+        <div
+          style={{
+            display: "flex",
+            gap: "10px",
+            marginBottom: "1.25rem",
+            alignItems: "center",
+            background: "#f8fafc",
+            padding: "0.85rem 1rem",
+            borderRadius: "14px",
+            border: "1px solid rgba(15, 30, 61, 0.08)",
+            flexWrap: "wrap",
+          }}
+        >
+          <span
+            style={{
+              color: "#065f46",
+              fontSize: "0.78rem",
+              fontWeight: 800,
+              backgroundColor: "#ecfdf5",
+              padding: "6px 12px",
+              borderRadius: "999px",
+              border: "1px solid rgba(16, 185, 129, 0.32)",
+            }}
+          >
+            SECTOR: {globalCategory}
+          </span>
+          <TissueSelect
+            width="145px"
+            value={trackYear}
+            options={trackYearOptions}
+            onChange={setTrackYear}
+            variant="emerald"
+          />
+          <TissueSelect
+            width="145px"
+            value={trackMonth}
+            options={trackMonthOptions}
+            onChange={setTrackMonth}
+            variant="emerald"
+          />
+          <TissueSelect
+            width="210px"
+            value={trackEtat}
+            options={etatOptions}
+            onChange={setTrackEtat}
+            variant="teal"
+          />
+        </div>
 
-              <div style={{ marginBottom: "1.5rem" }}>
-                <label
-                  style={{
-                    display: "block",
-                    color: "#334155",
-                    marginBottom: "8px",
-                    fontSize: "0.82rem",
-                    fontWeight: 700,
-                  }}
-                >
-                  Tissue EPS Reference List (One per line or comma-separated)
-                </label>
-                <textarea
-                  className="tissue-textarea tissue-scroll"
-                  rows={7}
-                  placeholder={
-                    trackEtat !== "ALL"
-                      ? "✅ Status filter active: Leave empty to extract all EPS matching this status, or paste specific EPS IDs."
-                      : "EPS-001424\nEPS-001425\nEPS-001426"
-                  }
-                  value={trackEpsList}
-                  onChange={(e) => setTrackEpsList(e.target.value)}
-                  disabled={isTrackingGlobal}
-                />
-              </div>
+        <div style={{ marginBottom: "1.5rem" }}>
+          <label
+            style={{
+              display: "block",
+              color: "#334155",
+              marginBottom: "8px",
+              fontSize: "0.82rem",
+              fontWeight: 700,
+            }}
+          >
+            Tissue EPS Reference List (One per line or comma-separated)
+          </label>
+          <textarea
+            className="tissue-textarea tissue-scroll"
+            rows={7}
+            placeholder={
+              trackEtat !== "ALL"
+                ? "✅ Status filter active: Leave empty to extract all EPS matching this status, or paste specific EPS IDs."
+                : "EPS-001424\nEPS-001425\nEPS-001426"
+            }
+            value={trackEpsList}
+            onChange={(e) => setTrackEpsList(e.target.value)}
+            disabled={isTrackingGlobal}
+          />
+        </div>
 
-              <MorphButton
-                variant="primary"
-                onClick={executeGlobalTrack}
-                disabled={
-                  isTrackingGlobal ||
-                  (trackEpsList.trim() === "" && trackEtat === "ALL")
-                }
-                style={{ width: "100%", padding: "0.95rem", fontSize: "0.92rem" }}
-              >
-                <DownloadCloud size={17} />
-                {isTrackingGlobal
-                  ? "Extracting Tissue Global Timeline…"
-                  : "Generate Tissue Global Timeline Excel"}
-              </MorphButton>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <MorphButton
+          variant="primary"
+          onClick={executeGlobalTrack}
+          disabled={
+            isTrackingGlobal ||
+            (trackEpsList.trim() === "" && trackEtat === "ALL")
+          }
+          style={{ width: "100%", padding: "0.92rem", fontSize: "0.9rem" }}
+        >
+          <DownloadCloud size={17} />
+          {isTrackingGlobal
+            ? "Extracting Tissue Global Timeline…"
+            : "Generate Tissue Global Timeline Excel"}
+        </MorphButton>
+      </LuxuryModalPortal>
 
       {/* MODAL 3: TEAM EXPORT PROTOCOL */}
-      <AnimatePresence>
-        {isTeamModalOpen && (
-          <motion.div
-            key="team-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => {
-              if (!isExportingTeam) setIsTeamModalOpen(false);
-            }}
+      <LuxuryModalPortal
+        isOpen={isTeamModalOpen}
+        onClose={() => setIsTeamModalOpen(false)}
+        locked={isExportingTeam}
+        width="720px"
+        accent="emerald"
+        panelStyle={{ padding: "1.85rem 2rem" }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1.25rem",
+            borderBottom: "1px solid rgba(15, 30, 61, 0.08)",
+            paddingBottom: "14px",
+          }}
+        >
+          <h2
             style={{
-              position: "fixed",
-              inset: 0,
-              backgroundColor: "rgba(15, 30, 61, 0.45)",
+              color: "#0f1e3d",
+              margin: 0,
+              fontSize: "1.2rem",
               display: "flex",
-              justifyContent: "center",
               alignItems: "center",
-              zIndex: 1050,
-              padding: "1rem",
+              gap: "10px",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
             }}
           >
-            <motion.div
-              key="team-panel"
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ type: "spring", stiffness: 360, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                background: "#ffffff",
-                border: "1.5px solid rgba(16, 185, 129, 0.34)",
-                borderRadius: "22px",
-                width: "720px",
-                maxWidth: "100%",
-                padding: "2rem",
-                boxShadow: "0 34px 70px -16px rgba(15, 30, 61, 0.34)",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: "4px",
-                  background: "linear-gradient(90deg, #059669, #0d9488, #0ea5e9)",
-                }}
-              />
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: "1.25rem",
-                  borderBottom: "1px solid rgba(16, 185, 129, 0.16)",
-                  paddingBottom: "14px",
-                }}
-              >
-                <h2
-                  style={{
-                    color: "#0f1e3d",
-                    margin: 0,
-                    fontSize: "1.2rem",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    fontWeight: 800,
-                  }}
-                >
-                  <Users color="#059669" size={24} /> Tissue Team Export Protocol
-                </h2>
-                <MorphButton
-                  variant="danger"
-                  onClick={() => setIsTeamModalOpen(false)}
-                  disabled={isExportingTeam}
-                  style={{ padding: "0.42rem 0.55rem" }}
-                >
-                  <X size={18} />
-                </MorphButton>
-              </div>
+            <Users color="#059669" size={23} /> Tissue{" "}
+            <em className="kx-serif" style={{ color: "#059669", fontWeight: 400 }}>
+              Team Export
+            </em>
+          </h2>
+          <MorphButton
+            variant="danger"
+            onClick={() => setIsTeamModalOpen(false)}
+            disabled={isExportingTeam}
+            style={{ padding: "0.42rem 0.55rem" }}
+          >
+            <X size={18} />
+          </MorphButton>
+        </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  gap: "10px",
-                  marginBottom: "1.25rem",
-                  alignItems: "center",
-                  background: "#f8fcfa",
-                  padding: "0.85rem 1rem",
-                  borderRadius: "13px",
-                  border: "1px solid rgba(16, 185, 129, 0.2)",
-                  flexWrap: "wrap",
-                }}
-              >
-                <span
-                  style={{
-                    color: "#065f46",
-                    fontSize: "0.8rem",
-                    fontWeight: 800,
-                    backgroundColor: "#d1fae5",
-                    padding: "6px 12px",
-                    borderRadius: "999px",
-                    border: "1px solid rgba(16, 185, 129, 0.36)",
-                  }}
-                >
-                  SECTOR: {globalCategory}
-                </span>
-                <TissueSelect
-                  width="160px"
-                  value={teamYear}
-                  options={trackYearOptions}
-                  onChange={setTeamYear}
-                  variant="teal"
-                />
-                <TissueSelect
-                  width="160px"
-                  value={teamMonth}
-                  options={trackMonthOptions}
-                  onChange={setTeamMonth}
-                  variant="teal"
-                />
-              </div>
+        <div
+          style={{
+            display: "flex",
+            gap: "10px",
+            marginBottom: "1.25rem",
+            alignItems: "center",
+            background: "#f8fafc",
+            padding: "0.85rem 1rem",
+            borderRadius: "14px",
+            border: "1px solid rgba(15, 30, 61, 0.08)",
+            flexWrap: "wrap",
+          }}
+        >
+          <span
+            style={{
+              color: "#065f46",
+              fontSize: "0.78rem",
+              fontWeight: 800,
+              backgroundColor: "#ecfdf5",
+              padding: "6px 12px",
+              borderRadius: "999px",
+              border: "1px solid rgba(16, 185, 129, 0.32)",
+            }}
+          >
+            SECTOR: {globalCategory}
+          </span>
+          <TissueSelect
+            width="160px"
+            value={teamYear}
+            options={trackYearOptions}
+            onChange={setTeamYear}
+            variant="teal"
+          />
+          <TissueSelect
+            width="160px"
+            value={teamMonth}
+            options={trackMonthOptions}
+            onChange={setTeamMonth}
+            variant="teal"
+          />
+        </div>
 
-              <div style={{ marginBottom: "1.5rem" }}>
-                <label
-                  style={{
-                    display: "block",
-                    color: "#334155",
-                    marginBottom: "8px",
-                    fontSize: "0.82rem",
-                    fontWeight: 700,
-                  }}
-                >
-                  Tissue Team EPS Payload
-                </label>
-                <textarea
-                  className="tissue-textarea tissue-scroll"
-                  rows={7}
-                  placeholder={"EPS-001424\nEPS-001425\nEPS-001426"}
-                  value={teamEpsList}
-                  onChange={(e) => setTeamEpsList(e.target.value)}
-                  disabled={isExportingTeam}
-                />
-              </div>
+        <div style={{ marginBottom: "1.5rem" }}>
+          <label
+            style={{
+              display: "block",
+              color: "#334155",
+              marginBottom: "8px",
+              fontSize: "0.82rem",
+              fontWeight: 700,
+            }}
+          >
+            Tissue Team EPS Payload
+          </label>
+          <textarea
+            className="tissue-textarea tissue-scroll"
+            rows={7}
+            placeholder={"EPS-001424\nEPS-001425\nEPS-001426"}
+            value={teamEpsList}
+            onChange={(e) => setTeamEpsList(e.target.value)}
+            disabled={isExportingTeam}
+          />
+        </div>
 
-              <MorphButton
-                variant="primary"
-                onClick={executeTeamExport}
-                disabled={isExportingTeam || teamEpsList.trim() === ""}
-                style={{ width: "100%", padding: "0.95rem", fontSize: "0.92rem" }}
-              >
-                <DownloadCloud size={17} />
-                {isExportingTeam
-                  ? "Extracting Tissue Team Timelines…"
-                  : "Generate Tissue Team Export Excel"}
-              </MorphButton>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <MorphButton
+          variant="primary"
+          onClick={executeTeamExport}
+          disabled={isExportingTeam || teamEpsList.trim() === ""}
+          style={{ width: "100%", padding: "0.92rem", fontSize: "0.9rem" }}
+        >
+          <DownloadCloud size={17} />
+          {isExportingTeam
+            ? "Extracting Tissue Team Timelines…"
+            : "Generate Tissue Team Export Excel"}
+        </MorphButton>
+      </LuxuryModalPortal>
 
       {/* MODAL 4: OMNI SEARCH PROTOCOL */}
-      <AnimatePresence>
-        {isOmniSearchModalOpen && (
-          <motion.div
-            key="omni-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => {
-              if (!isExportingOmniSearch) setIsOmniSearchModalOpen(false);
-            }}
+      <LuxuryModalPortal
+        isOpen={isOmniSearchModalOpen}
+        onClose={() => setIsOmniSearchModalOpen(false)}
+        locked={isExportingOmniSearch}
+        width="720px"
+        accent="teal"
+        panelStyle={{ padding: "1.85rem 2rem" }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1.25rem",
+            borderBottom: "1px solid rgba(15, 30, 61, 0.08)",
+            paddingBottom: "14px",
+          }}
+        >
+          <h2
             style={{
-              position: "fixed",
-              inset: 0,
-              backgroundColor: "rgba(15, 30, 61, 0.45)",
+              color: "#0f1e3d",
+              margin: 0,
+              fontSize: "1.2rem",
               display: "flex",
-              justifyContent: "center",
               alignItems: "center",
-              zIndex: 1050,
-              padding: "1rem",
+              gap: "10px",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
             }}
           >
-            <motion.div
-              key="omni-panel"
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ type: "spring", stiffness: 360, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                background: "#ffffff",
-                border: "1.5px solid rgba(20, 184, 166, 0.36)",
-                borderRadius: "22px",
-                width: "720px",
-                maxWidth: "100%",
-                padding: "2rem",
-                boxShadow: "0 34px 70px -16px rgba(15, 30, 61, 0.34)",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: "4px",
-                  background: "linear-gradient(90deg, #0d9488, #0ea5e9, #10b981)",
-                }}
-              />
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: "1.25rem",
-                  borderBottom: "1px solid rgba(20, 184, 166, 0.16)",
-                  paddingBottom: "14px",
-                }}
-              >
-                <h2
-                  style={{
-                    color: "#0f1e3d",
-                    margin: 0,
-                    fontSize: "1.2rem",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    fontWeight: 800,
-                  }}
-                >
-                  <Globe color="#0d9488" size={24} /> Tissue Recherche globale
-                </h2>
-                <MorphButton
-                  variant="danger"
-                  onClick={() => setIsOmniSearchModalOpen(false)}
-                  disabled={isExportingOmniSearch}
-                  style={{ padding: "0.42rem 0.55rem" }}
-                >
-                  <X size={18} />
-                </MorphButton>
-              </div>
+            <Globe color="#0d9488" size={23} /> Tissue{" "}
+            <em className="kx-serif" style={{ color: "#0d9488", fontWeight: 400 }}>
+              Recherche globale
+            </em>
+          </h2>
+          <MorphButton
+            variant="danger"
+            onClick={() => setIsOmniSearchModalOpen(false)}
+            disabled={isExportingOmniSearch}
+            style={{ padding: "0.42rem 0.55rem" }}
+          >
+            <X size={18} />
+          </MorphButton>
+        </div>
 
-              <div
-                style={{
-                  marginBottom: "1.25rem",
-                  background: "#f0fdfa",
-                  padding: "0.9rem 1.1rem",
-                  borderRadius: "13px",
-                  border: "1px solid rgba(20, 184, 166, 0.3)",
-                }}
-              >
-                <p
-                  style={{
-                    color: "#0f1e3d",
-                    margin: 0,
-                    fontSize: "0.84rem",
-                    lineHeight: 1.5,
-                    fontWeight: 550,
-                  }}
-                >
-                  <strong style={{ color: "#0f766e" }}>Recherche globale Tissue :</strong>{" "}
-                  This protocol bypasses Category, Year, and Month filters to scan the{" "}
-                  <span style={{ textDecoration: "underline", fontWeight: 750 }}>
-                    entire Tissue database
-                  </span>{" "}
-                  and extract every version of the requested EPS IDs.
-                </p>
-              </div>
+        <div
+          style={{
+            marginBottom: "1.25rem",
+            background: "#f4fbfa",
+            padding: "0.9rem 1.1rem",
+            borderRadius: "13px",
+            border: "1px solid rgba(20, 184, 166, 0.25)",
+          }}
+        >
+          <p
+            style={{
+              color: "#0f1e3d",
+              margin: 0,
+              fontSize: "0.84rem",
+              lineHeight: 1.5,
+              fontWeight: 550,
+            }}
+          >
+            <strong style={{ color: "#0f766e" }}>Recherche globale Tissue :</strong>{" "}
+            This protocol bypasses Category, Year, and Month filters to scan the{" "}
+            <span style={{ textDecoration: "underline", fontWeight: 750 }}>
+              entire Tissue database
+            </span>{" "}
+            and extract every version of the requested EPS IDs.
+          </p>
+        </div>
 
-              <div style={{ marginBottom: "1.5rem" }}>
-                <label
-                  style={{
-                    display: "block",
-                    color: "#334155",
-                    marginBottom: "8px",
-                    fontSize: "0.82rem",
-                    fontWeight: 700,
-                  }}
-                >
-                  Global Tissue EPS Payload
-                </label>
-                <textarea
-                  className="tissue-textarea tissue-scroll"
-                  rows={7}
-                  placeholder={"EPS-100200\nEPS-100201\nEPS-100202"}
-                  value={omniSearchEpsList}
-                  onChange={(e) => setOmniSearchEpsList(e.target.value)}
-                  disabled={isExportingOmniSearch}
-                />
-              </div>
+        <div style={{ marginBottom: "1.5rem" }}>
+          <label
+            style={{
+              display: "block",
+              color: "#334155",
+              marginBottom: "8px",
+              fontSize: "0.82rem",
+              fontWeight: 700,
+            }}
+          >
+            Global Tissue EPS Payload
+          </label>
+          <textarea
+            className="tissue-textarea tissue-scroll"
+            rows={7}
+            placeholder={"EPS-100200\nEPS-100201\nEPS-100202"}
+            value={omniSearchEpsList}
+            onChange={(e) => setOmniSearchEpsList(e.target.value)}
+            disabled={isExportingOmniSearch}
+          />
+        </div>
 
-              <MorphButton
-                variant="primary"
-                onClick={executeOmniSearchExport}
-                disabled={isExportingOmniSearch || omniSearchEpsList.trim() === ""}
-                style={{ width: "100%", padding: "0.95rem", fontSize: "0.92rem" }}
-              >
-                <Globe size={17} />
-                {isExportingOmniSearch
-                  ? "Recherche en cours…"
-                  : "Lancer la recherche globale"}
-              </MorphButton>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <MorphButton
+          variant="primary"
+          onClick={executeOmniSearchExport}
+          disabled={isExportingOmniSearch || omniSearchEpsList.trim() === ""}
+          style={{ width: "100%", padding: "0.92rem", fontSize: "0.9rem" }}
+        >
+          <Globe size={17} />
+          {isExportingOmniSearch
+            ? "Recherche en cours…"
+            : "Lancer la recherche globale"}
+        </MorphButton>
+      </LuxuryModalPortal>
     </main>
   );
 }

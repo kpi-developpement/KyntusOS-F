@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import type { LucideIcon } from "lucide-react";
 import styles from "./TissueMorph.module.css";
@@ -361,3 +363,120 @@ export function MorphKpiCard({
     </div>
   );
 }
+
+/* ==========================================================================
+   LuxuryModalPortal — Escapes PilotLayout stacking context (z-index: 1)
+   and renders cleanly above PilotNavbar (z-index: 1000) via document.body
+   ========================================================================== */
+const noopSubscribe = () => () => {};
+
+interface LuxuryModalPortalProps {
+  isOpen: boolean;
+  onClose?: () => void;
+  locked?: boolean;
+  width?: string;
+  accent?: "emerald" | "teal";
+  children: React.ReactNode;
+  panelStyle?: React.CSSProperties;
+}
+
+export function LuxuryModalPortal({
+  isOpen,
+  onClose,
+  locked = false,
+  width = "740px",
+  accent = "emerald",
+  children,
+  panelStyle,
+}: LuxuryModalPortalProps) {
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
+  if (!mounted) return null;
+
+  return createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget && !locked && onClose) {
+              onClose();
+            }
+          }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 6000,
+            backgroundColor: "rgba(11, 24, 46, 0.54)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "28px 18px",
+            overflowY: "auto",
+          }}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            initial={{ opacity: 0, scale: 0.95, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ type: "spring", stiffness: 360, damping: 30 }}
+            onMouseDown={(e) => e.stopPropagation()}
+            style={{
+              background: "#ffffff",
+              border: "1px solid rgba(15, 30, 61, 0.1)",
+              borderRadius: "24px",
+              width,
+              maxWidth: "100%",
+              maxHeight: "min(88vh, calc(100vh - 56px))",
+              display: "flex",
+              flexDirection: "column",
+              boxShadow:
+                "0 40px 84px -18px rgba(11, 24, 46, 0.42), 0 12px 32px -12px rgba(5, 150, 105, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+              position: "relative",
+              overflow: "hidden",
+              fontFamily: "var(--k-font-display)",
+              ...panelStyle,
+            }}
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                height: "3px",
+                background:
+                  accent === "teal"
+                    ? "linear-gradient(90deg, #0d9488 0%, #0ea5e9 55%, #10b981 100%)"
+                    : "linear-gradient(90deg, #059669 0%, #10b981 48%, #0d9488 100%)",
+                zIndex: 3,
+              }}
+            />
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+}
+
