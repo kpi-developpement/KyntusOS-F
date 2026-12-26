@@ -52,12 +52,13 @@ def records(tab, base, pre, n, cat='RACC'):
         e = HERO if (k == n - 1 and pre == 'EPS') else f'{pre}-{base + k * 7}'; nv = 4 if e == HERO else R.choices([1, 2, 3, 4], [.4, .3, .2, .1])[0]
         for v in range(1, nv + 1):
             etat = ETA[0] if (v < nv or R.random() < .3) else R.choice(ETA[1:]); com = COM[(k + v) % len(COM)] if not (k % 23 == 0) else COM[0]
-            com = ['Câble posé en façade', 'Photo manquante, à renvoyer', 'Photo reçue', 'Contrôle terminé, conforme'][v - 1] if e == HERO else com
+            com = ['Câble aérien posé', 'Photo manquante, à renvoyer', 'Photo reçue', 'Contrôle terminé, conforme'][v - 1] if e == HERO else com
             d = {'etat': etat, 'commentaire': com, 'Ville': R.choice(VILLES), 'Technicien': f'TECH-{R.randint(11, 98):03d}', 'Type': R.choice(TYP), 'Montant': f'{R.randint(60, 420)},00 €', 'Secteur': f'S{R.randint(1, 9):02d}'}
+            if e == HERO: d.update({'etat': 'RÉALISÉ OK' if v == 4 else ETA[1] if v == 2 else ETA[0], 'Ville': 'Valbourg', 'Technicien': 'TECH-042', 'Type': 'Aérien', 'Montant': '231,00 €', 'Secteur': 'S04'})
             rows.append((v, k, e, d))
     rows.sort(key=lambda r: (r[0], r[1]))
     for v, k, e, d in rows:
-        S.append(f"insert into {tab}(id,eps_reference,dynamic_data,version,imported_at,import_year,import_month,category,source_file,file_rank,data_hash,pilot_id) values ({rid},{q(e)},{J(d)},'V{v}','2026-12-{min(21, 5 + v * 4):02d} 0{R.randint(7, 9)}:{R.randint(10, 59)}:00',2026,12,'{cat}','Terrain_semaine_{48 + v}.xlsx',{v},{R.randint(1, 2**30)},2);"); rid += 1
+        S.append(f"insert into {tab}(id,eps_reference,dynamic_data,version,imported_at,import_year,import_month,category,source_file,file_rank,data_hash,pilot_id) values ({rid},{q(e)},{J(d)},'V{v}','2026-12-{17 + v if e == HERO else min(21, 5 + v * 4):02d} 0{R.randint(7, 9)}:{R.randint(10, 59)}:00',2026,12,'{cat}','Terrain_semaine_{48 + v}.xlsx',{v},{R.randint(1, 2**30)},2);"); rid += 1
     return rid
 records('pilot_records', 310000, 'EPS', 2600); records('tissue_records', 88000, 'LOR', 1900)
 for dom, f0 in (('KYNTUS', 'Terrain'), ('ORVANE', 'Terrain'), ('TISSUE', 'Lumea'), ('LUMEA', 'Lumea')):
@@ -70,9 +71,11 @@ def dash(per, n, base):
     o = []
     for k in range(n):
         e = HERO if k == 0 and base == 512000 else f'EPS-{base + k * 9}'; nv = 4 if e == HERO else R.choices([1, 2, 3, 4, 5], [.35, .3, .2, .1, .05])[0]; ty = R.choices(list(TI), [.6, .25, .15])[0]; qs = []; dd = D.datetime(int(per[:4]), int(per[-2:]), R.randint(1, 18), R.randint(8, 17), R.randint(0, 59))
+        if e == HERO: ty, dd = 'QualificationRaccordement', D.datetime(2026, 12, 18, 10, 20)
         for v in range(nv):
             last = v == nv - 1; et = (ET[0] if e == HERO else R.choices(ET, [.45, .2, .1, .25])[0]) if last else R.choice(ET[:3]); inst = R.randint(60, 320); el = {'INSTALLATION': inst, 'MES': R.choice([0, 18, 24, 32]), 'MATERIEL': R.choice([0, 6, 14, 30]), 'LOGISTIQUE': R.choice([0, 0, 15])}
-            qs.insert(0, {'identifiant': f'{R.getrandbits(32):08x}-{R.getrandbits(16):04x}-4{R.getrandbits(12):03x}-a{R.getrandbits(12):03x}-{R.getrandbits(48):012x}', 'date': (dd + D.timedelta(days=v, hours=R.randint(0, 7))).strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'etat': et, '_type': ty, 'typeIntervention': R.choice(TI[ty]), 'typeRaccordement': R.choice(['AERIEN', 'FACADE', 'CHAMBRE', 'INTERIEUR', 'EXISTANTE']), 'typePrestation': 'STANDARD',
+            if e == HERO: el = {'INSTALLATION': 191, 'MES': 21, 'MATERIEL': 14, 'LOGISTIQUE': 15}
+            qs.insert(0, {'identifiant': f'{R.getrandbits(32):08x}-{R.getrandbits(16):04x}-4{R.getrandbits(12):03x}-a{R.getrandbits(12):03x}-{R.getrandbits(48):012x}', 'date': (dd + D.timedelta(days=v, hours=R.randint(0, 7))).strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'etat': et, '_type': ty, 'typeIntervention': 'RACCORDEMENT' if e == HERO else R.choice(TI[ty]), 'typeRaccordement': 'AERIEN' if e == HERO else R.choice(['AERIEN', 'FACADE', 'CHAMBRE', 'INTERIEUR', 'EXISTANTE']), 'typePrestation': 'STANDARD',
                 'coutIntervention': {'montant': sum(el.values())}, 'elementsFacturationCalcule': [{'designationElementFacturation': a, 'montant': b} for a, b in el.items()],
                 'etapeTraitementFacturation': {'_type': 'EtapeQualification', 'avis': 'FAVORABLE' if et == 'VALIDEE' else 'A_REVOIR', 'commentaire': R.choice(COM), 'acteur': {'login': R.choice(['a.morvan', 'j.delcourt', 's.vidal', 'm.renoir'])}}})
         o.append({'id': k + 1, 'idIntervention': e, 'periode': per, 'environment': 'DEMO', 'detail_intervention': json.dumps({'periode': per, 'codeCloture': 'OK', 'departement': str(R.randint(1, 89)), 'dateIntervention': dd.isoformat(), 'identifiantTechnicien': f'TECH-{R.randint(11,98):03d}', 'sousTraitant': 'Équipe ' + R.choice('ABCD'), 'oi': 'OI-1', 'qualificationInterventions': qs})})
@@ -97,9 +100,11 @@ for i in cid:
     a = [R.choice([94, 185, 231, 256]), R.choice([6, 14, 30]), R.choice([21, 24, 33]), R.choice([0, 0, 20]), R.choice([0, 15]), 0]; bad = R.random() < .34 or i == HERO; a = [231, 14, 21, 0, 15, 0] if i == HERO else a; b = list(a)
     nok = R.choice(['NOK_PHOTO', 'NOK_ETIQUETTE', 'NOK_FIXATION']) if bad and (i == HERO or R.random() < .75) else 'OK'
     if bad: a[0] = max(60, a[0] - R.choice([40, 90, 135]))
-    for p in range(R.choices([1, 2, 3], [.7, .22, .08])[0]): g.append([i, 'EN_ATTENTE_VALIDATION_PARTENAIRE', R.choice(['RACCORDEMENT', 'BRASSAGE_PM', 'PLP']), R.choice(['Pose à justifier', 'Photo floue', 'Étiquette illisible']) if bad and nok == 'OK' and R.random() < .6 else '', 'OK', nok if R.random() < .5 else 'OK', nok, 'OK', 'OK', f'2026-M{10 + p}', a[0], a[1], a[2], a[3], a[4], a[5], sum(a)])
+    if i == HERO: a[0], nok = 191, 'NOK_FIXATION'
+    for p in [2] if i == HERO else range(R.choices([1, 2, 3], [.7, .22, .08])[0]): g.append([i, 'EN_ATTENTE_VALIDATION_PARTENAIRE', 'RACCORDEMENT' if i == HERO else R.choice(['RACCORDEMENT', 'BRASSAGE_PM', 'PLP']), R.choice(['Pose à justifier', 'Photo floue', 'Étiquette illisible']) if bad and nok == 'OK' and R.random() < .6 else '', 'OK', nok if R.random() < .5 else 'OK', nok, 'OK', 'OK', f'2026-M{10 + p}', a[0], a[1], a[2], a[3], a[4], a[5], sum(a)])
     f.append([i, b[0], b[2], b[1], b[3], b[4], b[5], sum(b), sum(a) - sum(b)])
-    if R.random() < .7: ca.append([i, R.choice(['P1', 'P2', 'P3']), R.choice(['Aérien', 'Façade', 'Chambre']), R.choice(['Aérien', 'Façade', 'Chambre']), R.choice(['Honoré', 'Honoré', 'Reporté'])])
+    if i == HERO: ca.append([i, 'P2', 'Aérien', 'Aérien', 'Honoré'])
+    elif R.random() < .7: ca.append([i, R.choice(['P1', 'P2', 'P3']), R.choice(['Aérien', 'Façade', 'Chambre']), R.choice(['Aérien', 'Façade', 'Chambre']), R.choice(['Honoré', 'Honoré', 'Reporté'])])
     vf.append([i, 'OK' if R.random() < .9 else 'NOK'])
 xl('Global_decembre.xlsx', ['idIntervention', 'etat', 'typeIntervention', 'Commentaire Telvo', 'A3_FIN_CMD', 'KX', 'C1_NOK_POSE', 'C1_PHOTO', 'sousCategorieControlePhoto', 'periode', 'INSTALLATION', 'MATERIEL', 'MES', 'SUPPORT', 'LOGISTIQUE', 'GOULOTTE', 'TOTAL'], g)
 xl('Facture_decembre.xlsx', ['idIntervention', 'INST', 'MES', 'MATERIEL', 'SUPPORT', 'LOGISTIQUE', 'GOULOTTE', 'TOTAL', 'Diff'], f)
