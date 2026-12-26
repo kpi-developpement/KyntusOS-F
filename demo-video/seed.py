@@ -26,6 +26,7 @@ MIX = [(.22, .10, .22, .42, .04), (.30, .12, .20, .34, .04), (.18, .08, .26, .44
 def eps():
     global num; num += R.choice([3, 5, 7, 11, 13]); return f'EPS-{num}'
 def dyn(e, done):
+    if e == 'EPS-204817': return {'Ville': 'Valbourg', 'Type': 'Aérien', 'Montant': '231,00 €', 'Secteur': 'S04', 'Technicien': 'TECH-042', 'Date pose': '18/12/2026', 'Nacelle': 'Oui', 'Anomalie 1': 'Photo manquante', 'Anomalie 2': 'RAS', 'Intervention': e, 'Groupe de catégorie Racco Logement': 'Aérien', 'Typologie PBO-PTO déclarée par le technicien': 'Aérien', 'ANALYSE': '', 'DÉCISION': ''}
     t = R.choice(TYP); a = R.choice(ANA)
     d = {'Ville': R.choice(VILLES), 'Type': t, 'Montant': f'{R.randint(60, 420)},00 €', 'Secteur': f'S{R.randint(1, 9):02d}', 'Technicien': f'TECH-{R.randint(11, 98):03d}', 'Date pose': f'{R.randint(1, 20):02d}/12/2026',
          'Nacelle': R.choice(['Oui', 'Non', 'Non']), 'Anomalie 1': R.choice(ANO), 'Anomalie 2': R.choice(ANO), 'Intervention': e, 'Groupe de catégorie Racco Logement': t, 'Typologie PBO-PTO déclarée par le technicien': R.choice(TYP),
@@ -43,11 +44,12 @@ for i, (_, _, _, n) in enumerate(TPL):
         dl = '2026-12-%02d 18:00:00' % R.randint(28, 31)
         S.append(f"insert into tasks(id,eps_reference,status,batch_id,assigned_to,template_id,dynamic_data,deadline,imported_at,flagged_error,cumulative_time_seconds,last_started_at) values ({tid},{q(e)},'{st}',1,{pil or 'NULL'},{i+1},{J(dyn(e, st in ('DONE','VALIDE','REJETE')))},'{dl}','2026-12-{R.randint(14,21)} 08:{R.randint(10,59)}:00',false,{sec},{ls});"); tid += 1
 # ---- Terrain et second client : versions successives d'un même dossier
+HERO = 'EPS-204817'  # le dossier que le film suit d'un bout à l'autre
 ETA = ['EN ATTENTE VALIDATION', 'EN COURS ANALYSE', 'RÉALISÉ OK', 'KO ANOMALIE']; COM = ['Photo jointe, conforme', 'Reprise planifiée', 'Étiquette posée', 'Client absent, nouveau rendez-vous', 'Câble refixé', 'Contrôle terminé', 'Pièce manquante', 'En attente du retour terrain']
 def records(tab, base, pre, n, cat='RACC'):
     rows, rid = [], 1
     for k in range(n):
-        e = f'{pre}-{base + k * 7}'; nv = R.choices([1, 2, 3, 4], [.4, .3, .2, .1])[0]
+        e = HERO if (k == n - 1 and pre == 'EPS') else f'{pre}-{base + k * 7}'; nv = 4 if e == HERO else R.choices([1, 2, 3, 4], [.4, .3, .2, .1])[0]
         for v in range(1, nv + 1):
             etat = ETA[0] if (v < nv or R.random() < .3) else R.choice(ETA[1:]); com = COM[(k + v) % len(COM)] if not (k % 23 == 0) else COM[0]
             d = {'etat': etat, 'commentaire': com, 'Ville': R.choice(VILLES), 'Technicien': f'TECH-{R.randint(11, 98):03d}', 'Type': R.choice(TYP), 'Montant': f'{R.randint(60, 420)},00 €', 'Secteur': f'S{R.randint(1, 9):02d}'}
@@ -66,9 +68,9 @@ ET = ['EN_ATTENTE_VALIDATION_PARTENAIRE', 'EN_ATTENTE_VALIDATION_TELVO', 'EN_ATT
 def dash(per, n, base):
     o = []
     for k in range(n):
-        e = f'EPS-{base + k * 9}'; nv = R.choices([1, 2, 3, 4, 5], [.35, .3, .2, .1, .05])[0]; ty = R.choices(list(TI), [.6, .25, .15])[0]; qs = []; dd = D.datetime(int(per[:4]), int(per[-2:]), R.randint(1, 18), R.randint(8, 17), R.randint(0, 59))
+        e = HERO if k == 0 and base == 512000 else f'EPS-{base + k * 9}'; nv = 4 if e == HERO else R.choices([1, 2, 3, 4, 5], [.35, .3, .2, .1, .05])[0]; ty = R.choices(list(TI), [.6, .25, .15])[0]; qs = []; dd = D.datetime(int(per[:4]), int(per[-2:]), R.randint(1, 18), R.randint(8, 17), R.randint(0, 59))
         for v in range(nv):
-            last = v == nv - 1; et = R.choices(ET, [.45, .2, .1, .25])[0] if last else R.choice(ET[:3]); inst = R.randint(60, 320); el = {'INSTALLATION': inst, 'MES': R.choice([0, 18, 24, 32]), 'MATERIEL': R.choice([0, 6, 14, 30]), 'LOGISTIQUE': R.choice([0, 0, 15])}
+            last = v == nv - 1; et = (ET[0] if e == HERO else R.choices(ET, [.45, .2, .1, .25])[0]) if last else R.choice(ET[:3]); inst = R.randint(60, 320); el = {'INSTALLATION': inst, 'MES': R.choice([0, 18, 24, 32]), 'MATERIEL': R.choice([0, 6, 14, 30]), 'LOGISTIQUE': R.choice([0, 0, 15])}
             qs.insert(0, {'identifiant': f'{R.getrandbits(32):08x}-{R.getrandbits(16):04x}-4{R.getrandbits(12):03x}-a{R.getrandbits(12):03x}-{R.getrandbits(48):012x}', 'date': (dd + D.timedelta(days=v, hours=R.randint(0, 7))).strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'etat': et, '_type': ty, 'typeIntervention': R.choice(TI[ty]), 'typeRaccordement': R.choice(['AERIEN', 'FACADE', 'CHAMBRE', 'INTERIEUR', 'EXISTANTE']), 'typePrestation': 'STANDARD',
                 'coutIntervention': {'montant': sum(el.values())}, 'elementsFacturationCalcule': [{'designationElementFacturation': a, 'montant': b} for a, b in el.items()],
                 'etapeTraitementFacturation': {'_type': 'EtapeQualification', 'avis': 'FAVORABLE' if et == 'VALIDEE' else 'A_REVOIR', 'commentaire': R.choice(COM), 'acteur': {'login': R.choice(['a.morvan', 'j.delcourt', 's.vidal', 'm.renoir'])}}})
@@ -81,7 +83,7 @@ def xl(name, head, rows, sheet='Feuil1'):
     wb = openpyxl.Workbook(); ws = wb.active; ws.title = sheet; ws.append(head)
     for r in rows: ws.append(r)
     wb.save(f'{OUT}/{name}')
-N = 1240; ids = [f'EPS-{620000 + k * 13}' for k in range(N)]
+N = 1240; ids = [HERO] + [f'EPS-{620000 + k * 13}' for k in range(1, N)]
 xl('A_VIDE_decembre.xlsx', ['CODE_INTER', 'ETAT', 'VILLE', 'LIBELLE', 'PTO_INSTALLED', 'CATEG_RACC_LOGMNT_REAL', 'CATEG_RACC_LOGMNT_REAL_TIC', 'CODE_INSEE', 'INSTALLATION', 'MES', 'MATERIEL', 'SUPPORT', 'LOGISTIQUE', 'DEPLACEMENT', 'COEFF_ZONE', 'CODE_POSTAL', 'PRIX_HT_GOULOTTE', 'PRIX_HT_ETH', 'INTERNET_STATUS', 'PHONE_STATUS', 'TV_STATUS', 'TOTAL'],
    [[i, 'TERMINEE_OK', R.choice(VILLES), R.choice(['Fibre Essentiel', 'Fibre Plus', 'Fibre Pro']), 'O', R.choice(['Aérien', 'Façade', 'Chambre', 'Immeuble']), R.choice(['Aérien', 'Façade', 'Chambre', 'Immeuble']), f'{R.randint(10000, 12999)}', 0, 0, 0, 0, 0, 0, 1, '', 0, 0, 'OK', R.choice(['OK', 'NOK']), R.choice(['OK', 'NOK']), 0] for i in ids])
 xl('TVC_decembre.xlsx', ['EPS', 'DURÉE', 'ANALYSE', 'METRAGE BY MAPS'], [[i, f'{R.randint(1, 5)}:{R.randint(10, 59)}', 'conforme' if R.random() < .8 else 'à revoir', R.randint(20, 240)] for i in ids[::4]])
@@ -89,10 +91,10 @@ xl('REPETEUR_decembre.xlsx', ['INTERVENTION', 'IMEIS RÉPÉTEURS'], [[i, ','.joi
 xl('DIAG_WIFI_decembre.xlsx', ['INTERVENTION', 'DIAGNOSTIC WIFI RÉALISÉ'], [[i, R.choice(['OUI', 'OUI', 'NON'])] for i in ids[::2]])
 xl('QUESTIONS_decembre.xlsx', ['INTERVENTION', 'QUESTION NAME', 'RÉPONSE'], [[i, R.choice(['Message_Mise_en_service', 'Q_Client_Recuperation_Equipement', 'Q_TV']), R.choice(['OUI', 'n/a'])] for i in ids])
 xl('INTERVENTION_decembre.xlsx', ['INTERVENTION', 'LIBELLE OFFRE'], [[i, R.choice(['Fibre Essentiel', 'Fibre Plus', 'Fibre Pro'])] for i in ids])
-C = 860; cid = [f'EPS-{730000 + k * 17}' for k in range(C)]; g, f, ca, vf = [], [], [], []
+C = 860; cid = [HERO] + [f'EPS-{730000 + k * 17}' for k in range(1, C)]; g, f, ca, vf = [], [], [], []
 for i in cid:
-    a = [R.choice([94, 185, 231, 256]), R.choice([6, 14, 30]), R.choice([21, 24, 33]), R.choice([0, 0, 20]), R.choice([0, 15]), 0]; bad = R.random() < .34; b = list(a)
-    nok = R.choice(['NOK_PHOTO', 'NOK_ETIQUETTE', 'NOK_FIXATION']) if bad and R.random() < .75 else 'OK'
+    a = [R.choice([94, 185, 231, 256]), R.choice([6, 14, 30]), R.choice([21, 24, 33]), R.choice([0, 0, 20]), R.choice([0, 15]), 0]; bad = R.random() < .34 or i == HERO; a = [231, 14, 21, 0, 15, 0] if i == HERO else a; b = list(a)
+    nok = R.choice(['NOK_PHOTO', 'NOK_ETIQUETTE', 'NOK_FIXATION']) if bad and (i == HERO or R.random() < .75) else 'OK'
     if bad: a[0] = max(60, a[0] - R.choice([40, 90, 135]))
     for p in range(R.choices([1, 2, 3], [.7, .22, .08])[0]): g.append([i, 'EN_ATTENTE_VALIDATION_PARTENAIRE', R.choice(['RACCORDEMENT', 'BRASSAGE_PM', 'PLP']), R.choice(['Pose à justifier', 'Photo floue', 'Étiquette illisible']) if bad and nok == 'OK' and R.random() < .6 else '', 'OK', nok if R.random() < .5 else 'OK', nok, 'OK', 'OK', f'2026-M{10 + p}', a[0], a[1], a[2], a[3], a[4], a[5], sum(a)])
     f.append([i, b[0], b[2], b[1], b[3], b[4], b[5], sum(b), sum(a) - sum(b)])
@@ -111,5 +113,5 @@ for n, k in (('TCE', 0), ('PPE', 1), ('Contrôle Qualité', 2)):
     ws = wb.active if k == 0 else wb.create_sheet(); ws.title = n; ws.append(H)
     for r in vent[k::3]: ws.append([r[0], r[1], r[2], r[3], r[4], f'{r[5]:.2f} €'])
 wb.save(OUT + '/Ventilation_decembre.xlsx'); json.dump([H] + vent, open(OUT + '/partenaires.json', 'w'))
-xl('Injection_janvier.xlsx', ['Intervention', 'Ville', 'Type', 'Secteur', 'Technicien', 'Montant'], [[f'EPS-{905000 + k * 3}', R.choice(VILLES), R.choice(TYP), f'S{R.randint(1, 9):02d}', f'TECH-{R.randint(11, 98):03d}', f'{R.randint(60, 420)},00 €'] for k in range(320)])
+xl('Injection_janvier.xlsx', ['Intervention', 'Ville', 'Type', 'Secteur', 'Technicien', 'Montant'], [[HERO if k == 0 else f'EPS-{905000 + k * 3}', R.choice(VILLES), R.choice(TYP), f'S{R.randint(1, 9):02d}', f'TECH-{R.randint(11, 98):03d}', f'{R.randint(60, 420)},00 €'] for k in range(320)])
 print('données prêtes', tid - 1, 'tâches')

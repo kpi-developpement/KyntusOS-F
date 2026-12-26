@@ -71,7 +71,7 @@ class S {
   async click(hold = .08) { this.down = 1; this.mark('click'); await page.mouse.down(); await this.hold(hold); await page.mouse.up(); this.down = 0; }
   async type(text, cps = 14) { const step = Math.max(1, Math.round(FPS / cps)); for (const c of text) { this.mark('key'); await page.keyboard.insertText(c); await page.evaluate(() => document.activeElement && document.activeElement.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true }))); for (let i = 0; i < step; i++) await this.frame(); } }
   mark(k) { (this.marks[k] ||= []).push(this.n); }
-  async rect(key, sel, i = 0) { const b = await page.locator(sel).nth(i).boundingBox().catch(() => null); if (b) this.rects[key] = { f: this.n, sy: await page.evaluate(() => scrollY), ...Object.fromEntries(Object.entries(b).map(([k, v]) => [k, +v.toFixed(1)])) }; return b; }
+  async rect(key, sel, i = 0) { const b = await (typeof sel === 'string' ? page.locator(sel) : sel).nth(i).boundingBox({ timeout: 2500 }).catch(() => null); if (b) this.rects[key] = { f: this.n, sy: 0, ...Object.fromEntries(Object.entries(b).map(([k, v]) => [k, +v.toFixed(1)])) }; else console.log('sans repère', key); return b; }
   async shot(file, full = false) { await page.screenshot({ path: path.join(OUT, file + '.jpg'), type: 'jpeg', quality: 72, scale: 'css', animations: 'allow', fullPage: full }); }
   /** Retient la réponse d'une requête le temps de filmer l'attente ; renvoie la fonction qui la libère. */
   async gate(pattern, method = 'POST') { let open; const g = new Promise(r => open = r); await page.route(pattern, async r => { if (r.request().method() === method) await g; await r.continue(); }); return open; }
