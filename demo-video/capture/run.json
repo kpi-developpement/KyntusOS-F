@@ -1,1 +1,1 @@
-{"run": 5, "scenes": ["v_analyse", "v_taches", "v_facture", "v_sync", "v_terrain", "v_contest", "v_dispatch", "v_tactique", "v_inspect", "v_tracer", "v_omni", "v_archive", "v_audit"]}
+{"run":6,"scenes":["v_sync","v_contest"]}
