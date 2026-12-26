@@ -1,6 +1,9 @@
 import java.io.*; import java.util.*; import org.apache.poi.xssf.usermodel.*; import org.apache.poi.ss.usermodel.*; import org.apache.poi.ss.util.*; import org.apache.poi.ss.SpreadsheetVersion; import com.fasterxml.jackson.databind.*;
-public class Pivot { public static void main(String[] a) throws Exception {
+public class Pivot { static Row row(Sheet s, int i) { Row r = s.getRow(i); return r == null ? s.createRow(i) : r; } public static void main(String[] a) throws Exception {
   JsonNode d = new ObjectMapper().readTree(new File(a[0])); XSSFWorkbook wb = new XSSFWorkbook(); XSSFSheet s = wb.createSheet("VENTIL");
   for (int r = 0; r < d.size(); r++) { Row row = s.createRow(r); for (int c = 0; c < d.get(r).size(); c++) { JsonNode v = d.get(r).get(c); if (v.isNumber()) row.createCell(c).setCellValue(v.asDouble()); else row.createCell(c).setCellValue(v.asText()); } }
-  XSSFPivotTable p = wb.createSheet("TCD").createPivotTable(new AreaReference("A1:F" + d.size(), SpreadsheetVersion.EXCEL2007), new CellReference("A3"), s);
-  p.addRowLabel(1); p.addColumnLabel(DataConsolidateFunction.SUM, 5, "Somme de Mt SST"); try (FileOutputStream o = new FileOutputStream(a[1])) { wb.write(o); } } }
+  XSSFSheet T = wb.createSheet("TCD"); XSSFPivotTable p = T.createPivotTable(new AreaReference("A1:F" + d.size(), SpreadsheetVersion.EXCEL2007), new CellReference("A3"), s);
+  p.addRowLabel(1); p.addColumnLabel(DataConsolidateFunction.SUM, 5, "Somme de Mt SST"); TreeMap<String, Double> m = new TreeMap<>(); double g = 0; for (int r = 1; r < d.size(); r++) { m.merge(d.get(r).get(1).asText(), d.get(r).get(5).asDouble(), Double::sum); g += d.get(r).get(5).asDouble(); }
+  int k = 2; Row h = row(T, k++); h.createCell(0).setCellValue("Étiquettes de lignes"); h.createCell(1).setCellValue("Somme de Mt SST"); for (Map.Entry<String, Double> e : m.entrySet()) { Row q = row(T, k++); q.createCell(0).setCellValue(e.getKey()); q.createCell(1).setCellValue(Math.round(e.getValue() * 100) / 100.0); } Row z = row(T, k); z.createCell(0).setCellValue("Total général"); z.createCell(1).setCellValue(Math.round(g * 100) / 100.0);
+  p.getCTPivotTableDefinition().getLocation().setRef("A3:B" + (k + 1));
+  try (FileOutputStream o = new FileOutputStream(a[1])) { wb.write(o); } } }
