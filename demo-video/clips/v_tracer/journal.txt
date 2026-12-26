@@ -1,0 +1,4 @@
+page: Permissions policy violation: unload is not allowed in this document.
+taille 2880 x 2400
+60 images, 310 ms/image
+v_tracer 96 images
