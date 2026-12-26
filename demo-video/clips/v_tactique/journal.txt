@@ -1,4 +1,4 @@
 page: Permissions policy violation: unload is not allowed in this document.
 taille 2880 x 1800
-60 images, 216 ms/image
+60 images, 267 ms/image
 v_tactique 80 images
