@@ -1,5 +1,5 @@
 page: Permissions policy violation: unload is not allowed in this document.
 taille 2880 x 1800
-60 images, 427 ms/image
-120 images, 435 ms/image
+60 images, 429 ms/image
+120 images, 433 ms/image
 v_terrain 153 images
