@@ -1,0 +1,14 @@
+page: Permissions policy violation: unload is not allowed in this document.
+taille 2880 x 1800
+page: Bad uncompressed size: 1189 != 0
+page: Bad uncompressed size: 586 != 0
+page: Bad uncompressed size: 183 != 0
+page: Bad uncompressed size: 433 != 0
+page: Bad uncompressed size: 137 != 0
+page: Bad uncompressed size: 1062 != 0
+page: Bad uncompressed size: 559 != 0
+page: Bad uncompressed size: 705 != 0
+page: Bad uncompressed size: 727458 != 0
+page: Bad uncompressed size: 1956 != 0
+60 images, 1268 ms/image
+param 87 images

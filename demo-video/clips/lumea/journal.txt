@@ -1,0 +1,5 @@
+page: Permissions policy violation: unload is not allowed in this document.
+taille 2880 x 1800
+60 images, 2920 ms/image
+120 images, 2982 ms/image
+lumea 137 images
