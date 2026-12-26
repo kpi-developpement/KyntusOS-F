@@ -1,0 +1,56 @@
+Orvane OS
+/pilot/facture
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+FACTURATION
+Moteur de facturation
+FICHIERS CHARGÉS
+0 / 6
+GRILLE ACTIVE
+ORVANE
+BACKEND
+En ligne
+Facture ORVANE
+Grille standard Orvane (coef zone VIP inclus)
+Facture LUMEA
+Même traitement, prix finaux remplacés par la grille Lumea
+Alimentation des données
+Auto-détection
+Glissez vos fichiers ici ou cliquez
+.xlsx / .csv — les 6 rapports en une seule fois
+A VIDE *
+nom contient « VIDE »
+TVC *
+nom contient « TVC »
+RÉPÉTEUR *
+« REPETEUR » / « VALIDATION »
+DIAG WIFI *
+nom contient « DIAG »
+QA DONNÉES *
+« QUESTION » / « ANSWER »
+INTERVENTION
+optionnel — « INTERVENTION » / « BOTE »
+Override manuel (support devis)
+0 actif(s)
+Aucun override devis
+Ajoutez un code EPS et son montant en euros
+GÉNÉRER LA FACTURE
+ORVANE
+Les 5 fichiers marqués * sont obligatoires.
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | nom contient « VIDE » | nom contient « TVC » | « REPETEUR » / « VALIDATION » | nom contient « DIAG » | « QUESTION » / « ANSWER » | optionnel — « INTERVENTION » / « BOTE » | Code EPS (ex : EPS-4920) | Montant (€)

@@ -1,0 +1,61 @@
+Orvane OS
+/admin/eps-tracer
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+ADMIN · TRAÇABILITÉ
+EPS Tracer
+
+Colle autant de références EPS ou LOR que tu veux : on retrouve chaque ligne dans tous les templates, avec le pilote qui l'a traitée.
+
+Références à tracer
+Uniques
+0
+EPS
+0
+LOR
+0
+Tracer référence
+Vider
+AFFICHER
+Toutes
+Traitées
+Non traitées
+COMMENT ÇA MARCHE
+1
+Copie ta colonne EPS / LOR depuis Excel et colle-la à gauche.
+2
+On cherche dans la référence de chaque ligne et dans toutes ses colonnes Excel, sur tous les templates.
+3
+Filtre par template ou pilote, clique une ligne pour voir ses données, puis exporte en Excel.
+Astuce :
+Ctrl + Entrée
+pour lancer
+Prêt à tracer
+Colle tes références au-dessus et lance la recherche.
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | EPS-2026-000123
+EPS-2026-000124
+LOR-88412
+…
+
+Colle une colonne Excel directement

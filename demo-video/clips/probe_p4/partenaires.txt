@@ -1,0 +1,40 @@
+Orvane OS
+/pilot/partenaires
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+VENTILATION · TCD
+Détail par partenaire
+
+Déposez le classeur avec son TCD : chaque valeur « Somme de Mt SST » est ouverte comme un double-clic, dans une feuille au nom du partenaire. Vous récupérez le fichier complet.
+
+01
+Le TCD
+Une ligne par partenaire, avec sa somme.
+02
+Double-clic automatique
+Toutes les valeurs, du premier au dernier partenaire.
+03
+Une feuille par partenaire
+Ses lignes détaillées, dans un tableau Excel.
+04
+Fichier complet
+Feuilles d'origine + TCD intacts, téléchargé aussitôt.
+Glissez le classeur avec son TCD ici
+ou cliquez pour parcourir · .xlsx
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Fonctionnement

@@ -1,0 +1,29 @@
+Orvane OS
+/pilot/kanban
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+TACTICAL
+Tableau de tâches
+
+Pilote Inès · faites avancer vos tâches d'une colonne à l'autre.
+
+Choisir une mission
+Aucune mission chargée
+Choisissez une mission en haut à droite pour afficher son tableau.
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter

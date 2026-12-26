@@ -1,0 +1,45 @@
+Orvane OS
+/import
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+DONNÉES
+Injection de données
+
+Importez un fichier Excel dans un projet : chaque ligne devient une tâche prête à être dispatchée.
+
+1
+Projet cible
+
+Les colonnes du fichier seront rattachées à ce projet.
+
+Choisir un projet
+2
+Fichier Excel
+
+Formats acceptés : .xlsx, .xls.
+
+Glissez le fichier ici
+ou cliquez pour parcourir
+Lancer l'import
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications

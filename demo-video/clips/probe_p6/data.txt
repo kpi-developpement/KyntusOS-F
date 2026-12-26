@@ -1,0 +1,40 @@
+Orvane OS
+/admin/data
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+CONTRÔLE
+Omni-grid
+
+Toutes les tâches d'un projet, avec leurs colonnes Excel, filtrables par statut et par pilote.
+
+PROJET
+Choisir un projet
+STATUT
+TOUS LES STATUTS
+PILOTE
+TOUS LES PILOTES
+Référence EPS	Statut	Pilote	Temps
+Choisissez un projet pour afficher ses tâches.
+0 tâche(s)
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | Actualiser

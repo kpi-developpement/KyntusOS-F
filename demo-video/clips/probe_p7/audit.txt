@@ -1,0 +1,37 @@
+Orvane OS
+/admin/audit
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+QUALITÉ
+Audit & qualité
+
+Retrouvez une tâche par sa référence EPS et signalez une erreur au pilote concerné.
+
+Recherche par EPS
+Chercher
+Erreurs par pilote
+0
+Aucun pilote
+Le suivi qualité apparaîtra ici.
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | EPS-204817

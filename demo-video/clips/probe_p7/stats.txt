@@ -1,0 +1,98 @@
+Orvane OS
+/admin/stats
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+ÉQUIPE
+Classement des pilotes
+
+Points de ligue calculés à partir du volume, du temps passé et de la qualité.
+
+Règles
+Calcul du score
++100 pts par tâche
+−0,5 pt par minute passée
+× taux de qualité
+score = (base − temps) × qualité %
+Actualiser
+#2
+TH
+Théo
+2 554
+points de ligue
+94 %
+qualité
+0s
+temps moyen
+Ajuster les points
+LÉ
+Léa
+2 672
+points de ligue
+97 %
+qualité
+0s
+temps moyen
+Ajuster les points
+#3
+CL
+Clara
+2 469
+points de ligue
+91 %
+qualité
+0s
+temps moyen
+Ajuster les points
+Suite du classement
+4
+SA
+Samir
+96 % ·
+0s
+2299pts
+5
+KA
+Karim
+96 % ·
+0s
+2183pts
+6
+IN
+Inès
+80 % ·
+0s
+2172pts
+7
+HU
+Hugo
+100 % ·
+0s
+1963pts
+8
+YA
+Yara
+0 % ·
+0s
+0pts
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | Ajuster les points | Ajuster les points | Ajuster les points | Ajuster les points | Ajuster les points

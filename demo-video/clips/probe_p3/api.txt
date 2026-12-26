@@ -1,0 +1,56 @@
+Orvane OS
+/pilot/api
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+API Telvo
+LIVE API
+ENVOI TELVO DÉSACTIVÉ
+Données lues directement dans l'API Gringotts · 1 ligne = 1 EPS · période
+2026_M12
+Purge DB
+Extract Excel
+Global Track
+Team Export
+Omni Search
+Sync API
+SECTEUR
+SECTEUR : TOUS
+CYCLE
+2026
+M-12
+Multi-EPS
+Sélectionner...
+Tous les types
+Traitées + non
+Toutes versions
+Reset
+LECTURE COPIE SYNCHRONISÉE
+Copie locale vide : lancez Sync API pour filtres, alertes et exports
+Interventions
+0
+Historique / Versions
+Décisions Orvane
+API DATAGRID · INTERVENTIONS
+Confort
+Compact
+SYNC COPY
+0 EPS
+Aucun EPS pour 2026_M12
+Ajustez les filtres, ou lancez Sync API pour alimenter la copie locale.
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Purger la copie locale de la période | Exporte toutes les lignes correspondant aux filtres de l'onglet | Copie le mois depuis l'API pour les filtres, alertes et exports | Forcer : relance même si le mois est déjà à jour | Rechercher un EPS... (collez-en plusieurs) | Filtrer cette page... | Densité d'affichage de la table

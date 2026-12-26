@@ -1,0 +1,42 @@
+Orvane OS
+/pilot/ventilation
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+FINANCE
+Ventilation mensuelle
+
+Choisissez une période, importez le fichier du mois et parcourez chaque onglet.
+
+Période
+2026
+Janv.
+Févr.
+Mars
+Avr.
+Mai
+Juin
+Juil.
+Août
+Sept.
+Oct.
+Nov.
+Déc.
+Importer les données de Déc. 2026
+Fichiers acceptés : TCE, PPE, Contrôle Qualité · .xlsx, .xls, .csv
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Année précédente | Année suivante | Mois

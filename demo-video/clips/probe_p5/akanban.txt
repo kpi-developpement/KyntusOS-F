@@ -1,0 +1,2867 @@
+Orvane OS
+/admin/kanban
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+PILOTAGE
+Tableau tactique
+
+Suivez toutes les tâches en direct et validez le travail des pilotes.
+
+TOUS LES PILOTES
+TOUTES MISSIONS
+File d'attente
+219
+EPS-204812
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-204817
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-204827
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-204838
+I
+Inès
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-204849
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-204860
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-204903
+I
+Inès
+Raccordement décembre
+Façade
+Durée 0s
+EPS-204919
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-204932
+I
+Inès
+Raccordement décembre
+Façade
+Durée 0s
+EPS-204968
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205003
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205028
+I
+Inès
+Raccordement décembre
+Façade
+Durée 0s
+EPS-205042
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205053
+I
+Inès
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205067
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205078
+I
+Inès
+Raccordement décembre
+Façade
+Durée 0s
+EPS-205102
+I
+Inès
+Raccordement décembre
+Façade
+Durée 0s
+EPS-205119
+K
+Karim
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205122
+T
+Théo
+Raccordement décembre
+Façade
+Durée 0s
+EPS-205151
+H
+Hugo
+Raccordement décembre
+Façade
+Durée 0s
+EPS-205240
+L
+Léa
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205245
+I
+Inès
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205609
+?
+N/A
+Raccordement décembre
+Façade
+Durée 0s
+EPS-205275
+T
+Théo
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205325
+K
+Karim
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205355
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205429
+C
+Clara
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205440
+H
+Hugo
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205467
+S
+Samir
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205474
+L
+Léa
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205488
+C
+Clara
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205596
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205565
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205568
+?
+N/A
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205575
+?
+N/A
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205586
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205593
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205616
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205619
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205624
+?
+N/A
+Raccordement décembre
+Façade
+Durée 0s
+EPS-205629
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205632
+?
+N/A
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205643
+?
+N/A
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205648
+?
+N/A
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205653
+?
+N/A
+Raccordement décembre
+Façade
+Durée 0s
+EPS-205658
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205671
+?
+N/A
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205678
+?
+N/A
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205685
+?
+N/A
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205692
+?
+N/A
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205705
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205716
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205719
+?
+N/A
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205722
+?
+N/A
+Raccordement décembre
+Aérien
+Durée 0s
+EPS-205735
+?
+N/A
+Raccordement décembre
+Immeuble
+Durée 0s
+EPS-205740
+?
+N/A
+Raccordement décembre
+Chambre
+Durée 0s
+EPS-205790
+C
+Clara
+SAV fibre
+Aérien
+Durée 0s
+EPS-205795
+H
+Hugo
+SAV fibre
+Immeuble
+Durée 0s
+EPS-205801
+T
+Théo
+SAV fibre
+Immeuble
+Durée 0s
+EPS-205812
+S
+Samir
+SAV fibre
+Chambre
+Durée 0s
+EPS-205846
+H
+Hugo
+SAV fibre
+Aérien
+Durée 0s
+EPS-205872
+L
+Léa
+SAV fibre
+Immeuble
+Durée 0s
+EPS-205883
+I
+Inès
+SAV fibre
+Façade
+Durée 0s
+EPS-205915
+T
+Théo
+SAV fibre
+Aérien
+Durée 0s
+EPS-205918
+S
+Samir
+SAV fibre
+Chambre
+Durée 0s
+EPS-205960
+H
+Hugo
+SAV fibre
+Aérien
+Durée 0s
+EPS-206033
+T
+Théo
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206038
+S
+Samir
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206091
+S
+Samir
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206109
+I
+Inès
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206120
+C
+Clara
+SAV fibre
+Chambre
+Durée 0s
+EPS-206141
+T
+Théo
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206152
+S
+Samir
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206206
+T
+Théo
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206211
+S
+Samir
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206234
+C
+Clara
+SAV fibre
+Façade
+Durée 0s
+EPS-206249
+T
+Théo
+SAV fibre
+Aérien
+Durée 0s
+EPS-206252
+S
+Samir
+SAV fibre
+Façade
+Durée 0s
+EPS-206257
+L
+Léa
+SAV fibre
+Façade
+Durée 0s
+EPS-206279
+K
+Karim
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206284
+T
+Théo
+SAV fibre
+Façade
+Durée 0s
+EPS-206308
+L
+Léa
+SAV fibre
+Façade
+Durée 0s
+EPS-206370
+I
+Inès
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206383
+?
+N/A
+SAV fibre
+Chambre
+Durée 0s
+EPS-206394
+?
+N/A
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206401
+?
+N/A
+SAV fibre
+Aérien
+Durée 0s
+EPS-206406
+?
+N/A
+SAV fibre
+Aérien
+Durée 0s
+EPS-206409
+?
+N/A
+SAV fibre
+Façade
+Durée 0s
+EPS-206414
+?
+N/A
+SAV fibre
+Aérien
+Durée 0s
+EPS-206419
+?
+N/A
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206422
+?
+N/A
+SAV fibre
+Façade
+Durée 0s
+EPS-206433
+?
+N/A
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206444
+?
+N/A
+SAV fibre
+Chambre
+Durée 0s
+EPS-206449
+?
+N/A
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206452
+?
+N/A
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206455
+?
+N/A
+SAV fibre
+Chambre
+Durée 0s
+EPS-206460
+?
+N/A
+SAV fibre
+Façade
+Durée 0s
+EPS-206471
+?
+N/A
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206474
+?
+N/A
+SAV fibre
+Immeuble
+Durée 0s
+EPS-206479
+?
+N/A
+SAV fibre
+Chambre
+Durée 0s
+EPS-206484
+?
+N/A
+SAV fibre
+Chambre
+Durée 0s
+EPS-206524
+T
+Théo
+Audit photos
+Façade
+Durée 0s
+EPS-206564
+K
+Karim
+Audit photos
+Chambre
+Durée 0s
+EPS-206616
+L
+Léa
+Audit photos
+Chambre
+Durée 0s
+EPS-206658
+S
+Samir
+Audit photos
+Façade
+Durée 0s
+EPS-206697
+K
+Karim
+Audit photos
+Aérien
+Durée 0s
+EPS-206715
+S
+Samir
+Audit photos
+Aérien
+Durée 0s
+EPS-206722
+L
+Léa
+Audit photos
+Chambre
+Durée 0s
+EPS-206787
+C
+Clara
+Audit photos
+Chambre
+Durée 0s
+EPS-206798
+H
+Hugo
+Audit photos
+Chambre
+Durée 0s
+EPS-206848
+C
+Clara
+Audit photos
+Façade
+Durée 0s
+EPS-206905
+K
+Karim
+Audit photos
+Aérien
+Durée 0s
+EPS-207001
+?
+N/A
+Audit photos
+Immeuble
+Durée 0s
+EPS-207004
+?
+N/A
+Audit photos
+Chambre
+Durée 0s
+EPS-207009
+?
+N/A
+Audit photos
+Façade
+Durée 0s
+EPS-207020
+?
+N/A
+Audit photos
+Aérien
+Durée 0s
+EPS-207027
+?
+N/A
+Audit photos
+Immeuble
+Durée 0s
+EPS-207034
+?
+N/A
+Audit photos
+Chambre
+Durée 0s
+EPS-207047
+?
+N/A
+Audit photos
+Façade
+Durée 0s
+EPS-207052
+?
+N/A
+Audit photos
+Chambre
+Durée 0s
+EPS-207059
+?
+N/A
+Audit photos
+Immeuble
+Durée 0s
+EPS-207070
+?
+N/A
+Audit photos
+Chambre
+Durée 0s
+EPS-207083
+?
+N/A
+Audit photos
+Aérien
+Durée 0s
+EPS-207094
+?
+N/A
+Audit photos
+Façade
+Durée 0s
+EPS-207099
+?
+N/A
+Audit photos
+Façade
+Durée 0s
+EPS-207110
+?
+N/A
+Audit photos
+Aérien
+Durée 0s
+EPS-207113
+?
+N/A
+Audit photos
+Immeuble
+Durée 0s
+EPS-207126
+?
+N/A
+Audit photos
+Chambre
+Durée 0s
+EPS-207131
+?
+N/A
+Audit photos
+Immeuble
+Durée 0s
+EPS-207138
+?
+N/A
+Audit photos
+Aérien
+Durée 0s
+EPS-207145
+?
+N/A
+Audit photos
+Façade
+Durée 0s
+EPS-207150
+?
+N/A
+Audit photos
+Immeuble
+Durée 0s
+EPS-207161
+?
+N/A
+Audit photos
+Aérien
+Durée 0s
+EPS-207174
+?
+N/A
+Audit photos
+Immeuble
+Durée 0s
+EPS-207192
+K
+Karim
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207199
+T
+Théo
+Reprise malfaçons
+Chambre
+Durée 0s
+EPS-207263
+S
+Samir
+Reprise malfaçons
+Aérien
+Durée 0s
+EPS-207301
+H
+Hugo
+Reprise malfaçons
+Aérien
+Durée 0s
+EPS-207309
+T
+Théo
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207314
+S
+Samir
+Reprise malfaçons
+Chambre
+Durée 0s
+EPS-207326
+I
+Inès
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207329
+C
+Clara
+Reprise malfaçons
+Aérien
+Durée 0s
+EPS-207336
+H
+Hugo
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207369
+I
+Inès
+Reprise malfaçons
+Aérien
+Durée 0s
+EPS-207391
+H
+Hugo
+Reprise malfaçons
+Aérien
+Durée 0s
+EPS-207405
+T
+Théo
+Reprise malfaçons
+Aérien
+Durée 0s
+EPS-207455
+S
+Samir
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207462
+L
+Léa
+Reprise malfaçons
+Façade
+Durée 0s
+EPS-207467
+I
+Inès
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207470
+C
+Clara
+Reprise malfaçons
+Façade
+Durée 0s
+EPS-207536
+H
+Hugo
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207559
+S
+Samir
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207608
+S
+Samir
+Reprise malfaçons
+Chambre
+Durée 0s
+EPS-207651
+?
+N/A
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207654
+?
+N/A
+Reprise malfaçons
+Chambre
+Durée 0s
+EPS-207665
+?
+N/A
+Reprise malfaçons
+Chambre
+Durée 0s
+EPS-207668
+?
+N/A
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207675
+?
+N/A
+Reprise malfaçons
+Chambre
+Durée 0s
+EPS-207680
+?
+N/A
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207691
+?
+N/A
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207698
+?
+N/A
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207705
+?
+N/A
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207712
+?
+N/A
+Reprise malfaçons
+Chambre
+Durée 0s
+EPS-207723
+?
+N/A
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207728
+?
+N/A
+Reprise malfaçons
+Aérien
+Durée 0s
+EPS-207739
+?
+N/A
+Reprise malfaçons
+Immeuble
+Durée 0s
+EPS-207752
+?
+N/A
+Reprise malfaçons
+Chambre
+Durée 0s
+EPS-207763
+S
+Samir
+Contrôle de pose
+Chambre
+Durée 0s
+EPS-207776
+L
+Léa
+Contrôle de pose
+Chambre
+Durée 0s
+EPS-208335
+C
+Clara
+Zones denses
+Chambre
+Durée 0s
+EPS-207832
+S
+Samir
+Contrôle de pose
+Façade
+Durée 0s
+EPS-207859
+K
+Karim
+Contrôle de pose
+Chambre
+Durée 0s
+EPS-207894
+C
+Clara
+Contrôle de pose
+Immeuble
+Durée 0s
+EPS-207907
+H
+Hugo
+Contrôle de pose
+Chambre
+Durée 0s
+EPS-207914
+K
+Karim
+Contrôle de pose
+Immeuble
+Durée 0s
+EPS-207936
+S
+Samir
+Contrôle de pose
+Aérien
+Durée 0s
+EPS-207977
+K
+Karim
+Contrôle de pose
+Façade
+Durée 0s
+EPS-207982
+T
+Théo
+Contrôle de pose
+Immeuble
+Durée 0s
+EPS-208027
+H
+Hugo
+Contrôle de pose
+Aérien
+Durée 0s
+EPS-208038
+K
+Karim
+Contrôle de pose
+Aérien
+Durée 0s
+EPS-208065
+C
+Clara
+Contrôle de pose
+Façade
+Durée 0s
+EPS-208212
+T
+Théo
+Contrôle de pose
+Aérien
+Durée 0s
+EPS-208264
+H
+Hugo
+Zones denses
+Aérien
+Durée 0s
+EPS-208269
+K
+Karim
+Zones denses
+Chambre
+Durée 0s
+EPS-208282
+L
+Léa
+Zones denses
+Façade
+Durée 0s
+EPS-208308
+K
+Karim
+Zones denses
+Façade
+Durée 0s
+EPS-208318
+S
+Samir
+Zones denses
+Aérien
+Durée 0s
+EPS-208332
+I
+Inès
+Zones denses
+Immeuble
+Durée 0s
+EPS-208348
+H
+Hugo
+Zones denses
+Aérien
+Durée 0s
+EPS-208369
+S
+Samir
+Zones denses
+Immeuble
+Durée 0s
+EPS-208380
+L
+Léa
+Zones denses
+Immeuble
+Durée 0s
+EPS-208385
+I
+Inès
+Zones denses
+Façade
+Durée 0s
+EPS-208399
+H
+Hugo
+Zones denses
+Immeuble
+Durée 0s
+EPS-208410
+K
+Karim
+Zones denses
+Chambre
+Durée 0s
+EPS-208415
+T
+Théo
+Zones denses
+Aérien
+Durée 0s
+EPS-208438
+I
+Inès
+Zones denses
+Façade
+Durée 0s
+EPS-208463
+K
+Karim
+Zones denses
+Aérien
+Durée 0s
+EPS-208476
+T
+Théo
+Zones denses
+Chambre
+Durée 0s
+EPS-208479
+S
+Samir
+Zones denses
+Chambre
+Durée 0s
+EPS-208495
+I
+Inès
+Zones denses
+Immeuble
+Durée 0s
+EPS-208583
+K
+Karim
+Zones denses
+Chambre
+Durée 0s
+EPS-208594
+T
+Théo
+Zones denses
+Aérien
+Durée 0s
+EPS-208601
+S
+Samir
+Zones denses
+Chambre
+Durée 0s
+EPS-208659
+?
+N/A
+Zones denses
+Chambre
+Durée 0s
+EPS-208662
+?
+N/A
+Zones denses
+Chambre
+Durée 0s
+EPS-208669
+?
+N/A
+Zones denses
+Façade
+Durée 0s
+EPS-208680
+?
+N/A
+Zones denses
+Façade
+Durée 0s
+EPS-208691
+?
+N/A
+Zones denses
+Façade
+Durée 0s
+EPS-208702
+?
+N/A
+Zones denses
+Aérien
+Durée 0s
+EPS-208715
+?
+N/A
+Zones denses
+Immeuble
+Durée 0s
+EPS-208726
+?
+N/A
+Zones denses
+Façade
+Durée 0s
+EPS-208739
+?
+N/A
+Zones denses
+Façade
+Durée 0s
+EPS-208750
+?
+N/A
+Zones denses
+Façade
+Durée 0s
+EPS-208763
+?
+N/A
+Zones denses
+Façade
+Durée 0s
+EPS-208768
+?
+N/A
+Zones denses
+Façade
+Durée 0s
+EPS-208781
+?
+N/A
+Zones denses
+Aérien
+Durée 0s
+EPS-208788
+?
+N/A
+Zones denses
+Aérien
+Durée 0s
+EPS-208801
+?
+N/A
+Zones denses
+Aérien
+Durée 0s
+EPS-208808
+?
+N/A
+Zones denses
+Aérien
+Durée 0s
+En cours
+56
+EPS-204822
+I
+Inès
+Raccordement décembre
+Façade
+En direct
+26:14
+Suivi en cours
+EPS-204867
+I
+Inès
+Raccordement décembre
+Aérien
+En direct
+86:01
+Suivi en cours
+EPS-204916
+I
+Inès
+Raccordement décembre
+Aérien
+En direct
+12:38
+Suivi en cours
+EPS-205116
+H
+Hugo
+Raccordement décembre
+Chambre
+En direct
+14:56
+Suivi en cours
+EPS-205140
+L
+Léa
+Raccordement décembre
+Façade
+En direct
+09:07
+Suivi en cours
+EPS-205145
+I
+Inès
+Raccordement décembre
+Chambre
+En direct
+71:57
+Suivi en cours
+EPS-205165
+T
+Théo
+Raccordement décembre
+Façade
+En direct
+29:42
+Suivi en cours
+EPS-205178
+S
+Samir
+Raccordement décembre
+Aérien
+En direct
+70:19
+Suivi en cours
+EPS-205226
+T
+Théo
+Raccordement décembre
+Façade
+En direct
+13:01
+Suivi en cours
+EPS-205305
+C
+Clara
+Raccordement décembre
+Chambre
+En direct
+74:40
+Suivi en cours
+EPS-205328
+T
+Théo
+Raccordement décembre
+Immeuble
+En direct
+87:47
+Suivi en cours
+EPS-205366
+C
+Clara
+Raccordement décembre
+Immeuble
+En direct
+80:04
+Suivi en cours
+EPS-205405
+L
+Léa
+Raccordement décembre
+Immeuble
+En direct
+16:51
+Suivi en cours
+EPS-205547
+K
+Karim
+Raccordement décembre
+Aérien
+En direct
+23:02
+Suivi en cours
+EPS-205785
+I
+Inès
+SAV fibre
+Façade
+En direct
+27:10
+Suivi en cours
+EPS-205830
+I
+Inès
+SAV fibre
+Immeuble
+En direct
+15:59
+Suivi en cours
+EPS-205973
+K
+Karim
+SAV fibre
+Façade
+En direct
+18:37
+Suivi en cours
+EPS-206011
+I
+Inès
+SAV fibre
+Aérien
+En direct
+85:44
+Suivi en cours
+EPS-206070
+H
+Hugo
+SAV fibre
+Façade
+En direct
+80:56
+Suivi en cours
+EPS-206165
+L
+Léa
+SAV fibre
+Chambre
+En direct
+13:53
+Suivi en cours
+EPS-206176
+I
+Inès
+SAV fibre
+Immeuble
+En direct
+74:31
+Suivi en cours
+EPS-206199
+K
+Karim
+SAV fibre
+Chambre
+En direct
+29:36
+Suivi en cours
+EPS-206241
+H
+Hugo
+SAV fibre
+Immeuble
+En direct
+86:19
+Suivi en cours
+EPS-206321
+I
+Inès
+SAV fibre
+Immeuble
+En direct
+88:03
+Suivi en cours
+EPS-206346
+K
+Karim
+SAV fibre
+Aérien
+En direct
+87:31
+Suivi en cours
+EPS-206601
+K
+Karim
+Audit photos
+Chambre
+En direct
+74:09
+Suivi en cours
+EPS-206608
+T
+Théo
+Audit photos
+Aérien
+En direct
+16:51
+Suivi en cours
+EPS-206776
+I
+Inès
+Audit photos
+Aérien
+En direct
+79:20
+Suivi en cours
+EPS-206821
+S
+Samir
+Audit photos
+Chambre
+En direct
+18:29
+Suivi en cours
+EPS-206832
+L
+Léa
+Audit photos
+Aérien
+En direct
+17:38
+Suivi en cours
+EPS-206936
+C
+Clara
+Audit photos
+Chambre
+En direct
+25:13
+Suivi en cours
+EPS-206991
+L
+Léa
+Audit photos
+Aérien
+En direct
+88:14
+Suivi en cours
+EPS-207242
+H
+Hugo
+Reprise malfaçons
+Façade
+En direct
+09:11
+Suivi en cours
+EPS-207408
+S
+Samir
+Reprise malfaçons
+Chambre
+En direct
+88:03
+Suivi en cours
+EPS-207445
+K
+Karim
+Reprise malfaçons
+Aérien
+En direct
+19:18
+Suivi en cours
+EPS-207478
+K
+Karim
+Reprise malfaçons
+Chambre
+En direct
+89:11
+Suivi en cours
+EPS-207566
+L
+Léa
+Reprise malfaçons
+Aérien
+En direct
+25:53
+Suivi en cours
+EPS-207569
+I
+Inès
+Reprise malfaçons
+Aérien
+En direct
+78:24
+Suivi en cours
+EPS-207574
+C
+Clara
+Reprise malfaçons
+Façade
+En direct
+86:26
+Suivi en cours
+EPS-207620
+I
+Inès
+Reprise malfaçons
+Chambre
+En direct
+90:22
+Suivi en cours
+EPS-207627
+C
+Clara
+Reprise malfaçons
+Aérien
+En direct
+31:50
+Suivi en cours
+EPS-207818
+K
+Karim
+Contrôle de pose
+Chambre
+En direct
+76:56
+Suivi en cours
+EPS-208020
+C
+Clara
+Contrôle de pose
+Façade
+En direct
+92:36
+Suivi en cours
+EPS-208078
+H
+Hugo
+Contrôle de pose
+Immeuble
+En direct
+33:26
+Suivi en cours
+EPS-208237
+I
+Inès
+Contrôle de pose
+Façade
+En direct
+85:34
+Suivi en cours
+EPS-208133
+H
+Hugo
+Contrôle de pose
+Aérien
+En direct
+16:27
+Suivi en cours
+EPS-208194
+H
+Hugo
+Contrôle de pose
+Façade
+En direct
+20:07
+Suivi en cours
+EPS-208257
+C
+Clara
+Zones denses
+Immeuble
+En direct
+67:50
+Suivi en cours
+EPS-208276
+T
+Théo
+Zones denses
+Immeuble
+En direct
+91:16
+Suivi en cours
+EPS-208388
+C
+Clara
+Zones denses
+Façade
+En direct
+88:16
+Suivi en cours
+EPS-208484
+L
+Léa
+Zones denses
+Immeuble
+En direct
+94:12
+Suivi en cours
+EPS-208506
+C
+Clara
+Zones denses
+Immeuble
+En direct
+19:33
+Suivi en cours
+EPS-208541
+L
+Léa
+Zones denses
+Immeuble
+En direct
+78:27
+Suivi en cours
+EPS-208572
+H
+Hugo
+Zones denses
+Immeuble
+En direct
+20:50
+Suivi en cours
+EPS-208608
+L
+Léa
+Zones denses
+Chambre
+En direct
+26:48
+Suivi en cours
+EPS-208632
+C
+Clara
+Zones denses
+Aérien
+En direct
+76:43
+Suivi en cours
+À valider
+89
+Tout valider
+Tout refuser
+EPS-204807
+I
+Inès
+Raccordement décembre
+Façade
+Durée 2m 37s
+Rejeter
+Valider
+EPS-204872
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 6m 42s
+Rejeter
+Valider
+EPS-204890
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 13m 29s
+Rejeter
+Valider
+EPS-204945
+I
+Inès
+Raccordement décembre
+Immeuble
+Durée 10m 42s
+Rejeter
+Valider
+EPS-204979
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 4m 56s
+Rejeter
+Valider
+EPS-205000
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 17m 41s
+Rejeter
+Valider
+EPS-205008
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 16m 23s
+Rejeter
+Valider
+EPS-205064
+I
+Inès
+Raccordement décembre
+Façade
+Durée 13m 43s
+Rejeter
+Valider
+EPS-205203
+C
+Clara
+Raccordement décembre
+Aérien
+Durée 8m 38s
+Rejeter
+Valider
+EPS-205221
+K
+Karim
+Raccordement décembre
+Aérien
+Durée 9m 58s
+Rejeter
+Valider
+EPS-205233
+S
+Samir
+Raccordement décembre
+Chambre
+Durée 9m 7s
+Rejeter
+Valider
+EPS-205257
+H
+Hugo
+Raccordement décembre
+Aérien
+Durée 3m 7s
+Rejeter
+Valider
+EPS-205318
+H
+Hugo
+Raccordement décembre
+Immeuble
+Durée 19m 42s
+Rejeter
+Valider
+EPS-205335
+S
+Samir
+Raccordement décembre
+Aérien
+Durée 19m 28s
+Rejeter
+Valider
+EPS-205447
+K
+Karim
+Raccordement décembre
+Chambre
+Durée 19m 28s
+Rejeter
+Valider
+EPS-205507
+T
+Théo
+Raccordement décembre
+Immeuble
+Durée 18m 25s
+Rejeter
+Valider
+EPS-205512
+S
+Samir
+Raccordement décembre
+Chambre
+Durée 13m 45s
+Rejeter
+Valider
+EPS-205747
+K
+Karim
+SAV fibre
+Chambre
+Durée 9m 13s
+Rejeter
+Valider
+EPS-205780
+L
+Léa
+SAV fibre
+Façade
+Durée 13m 29s
+Rejeter
+Valider
+EPS-205890
+C
+Clara
+SAV fibre
+Aérien
+Durée 11m 13s
+Rejeter
+Valider
+EPS-205908
+K
+Karim
+SAV fibre
+Façade
+Durée 18m 36s
+Rejeter
+Valider
+EPS-206004
+L
+Léa
+SAV fibre
+Chambre
+Durée 5m 9s
+Rejeter
+Valider
+EPS-206014
+C
+Clara
+SAV fibre
+Immeuble
+Durée 16m 40s
+Rejeter
+Valider
+EPS-206019
+H
+Hugo
+SAV fibre
+Chambre
+Durée 19m 28s
+Rejeter
+Valider
+EPS-206075
+K
+Karim
+SAV fibre
+Façade
+Durée 18m 20s
+Rejeter
+Valider
+EPS-206086
+T
+Théo
+SAV fibre
+Immeuble
+Durée 19m 3s
+Rejeter
+Valider
+EPS-206123
+H
+Hugo
+SAV fibre
+Façade
+Durée 3m 54s
+Rejeter
+Valider
+EPS-206222
+L
+Léa
+SAV fibre
+Immeuble
+Durée 19m 16s
+Rejeter
+Valider
+EPS-206264
+I
+Inès
+SAV fibre
+Chambre
+Durée 20m 59s
+Rejeter
+Valider
+EPS-206335
+H
+Hugo
+SAV fibre
+Aérien
+Durée 4m 21s
+Rejeter
+Valider
+EPS-206359
+L
+Léa
+SAV fibre
+Immeuble
+Durée 16m 17s
+Rejeter
+Valider
+EPS-206519
+K
+Karim
+Audit photos
+Façade
+Durée 7m 43s
+Rejeter
+Valider
+EPS-206552
+C
+Clara
+Audit photos
+Chambre
+Durée 7m 38s
+Rejeter
+Valider
+EPS-206559
+H
+Hugo
+Audit photos
+Chambre
+Durée 15m 24s
+Rejeter
+Valider
+EPS-206581
+L
+Léa
+Audit photos
+Façade
+Durée 23m 1s
+Rejeter
+Valider
+EPS-206613
+S
+Samir
+Audit photos
+Façade
+Durée 6m 8s
+Rejeter
+Valider
+EPS-206619
+I
+Inès
+Audit photos
+Chambre
+Durée 15m 57s
+Rejeter
+Valider
+EPS-206622
+C
+Clara
+Audit photos
+Façade
+Durée 17m 14s
+Rejeter
+Valider
+EPS-206627
+H
+Hugo
+Audit photos
+Façade
+Durée 13m 8s
+Rejeter
+Valider
+EPS-206663
+L
+Léa
+Audit photos
+Chambre
+Durée 22m 49s
+Rejeter
+Valider
+EPS-206694
+H
+Hugo
+Audit photos
+Immeuble
+Durée 15m 51s
+Rejeter
+Valider
+EPS-206708
+T
+Théo
+Audit photos
+Chambre
+Durée 9m 26s
+Rejeter
+Valider
+EPS-206978
+S
+Samir
+Audit photos
+Immeuble
+Durée 11m 30s
+Rejeter
+Valider
+EPS-206874
+S
+Samir
+Audit photos
+Façade
+Durée 19m 32s
+Rejeter
+Valider
+EPS-206888
+I
+Inès
+Audit photos
+Chambre
+Durée 17m 8s
+Rejeter
+Valider
+EPS-206919
+S
+Samir
+Audit photos
+Chambre
+Durée 21m 43s
+Rejeter
+Valider
+EPS-206930
+L
+Léa
+Audit photos
+Chambre
+Durée 10m 8s
+Rejeter
+Valider
+EPS-206998
+I
+Inès
+Audit photos
+Immeuble
+Durée 21m 35s
+Rejeter
+Valider
+EPS-207179
+H
+Hugo
+Reprise malfaçons
+Chambre
+Durée 17m 44s
+Rejeter
+Valider
+EPS-207230
+I
+Inès
+Reprise malfaçons
+Immeuble
+Durée 19m 18s
+Rejeter
+Valider
+EPS-207304
+K
+Karim
+Reprise malfaçons
+Immeuble
+Durée 9m 31s
+Rejeter
+Valider
+EPS-207321
+L
+Léa
+Reprise malfaçons
+Façade
+Durée 11m 34s
+Rejeter
+Valider
+EPS-207343
+K
+Karim
+Reprise malfaçons
+Chambre
+Durée 21m 57s
+Rejeter
+Valider
+EPS-207380
+C
+Clara
+Reprise malfaçons
+Immeuble
+Durée 5m 37s
+Rejeter
+Valider
+EPS-207440
+H
+Hugo
+Reprise malfaçons
+Immeuble
+Durée 6m 43s
+Rejeter
+Valider
+EPS-207507
+L
+Léa
+Reprise malfaçons
+Immeuble
+Durée 6m 20s
+Rejeter
+Valider
+EPS-207518
+I
+Inès
+Reprise malfaçons
+Immeuble
+Durée 22m 46s
+Rejeter
+Valider
+EPS-207597
+T
+Théo
+Reprise malfaçons
+Immeuble
+Durée 14m 39s
+Rejeter
+Valider
+EPS-207840
+I
+Inès
+Contrôle de pose
+Immeuble
+Durée 4m 22s
+Rejeter
+Valider
+EPS-207854
+H
+Hugo
+Contrôle de pose
+Façade
+Durée 6m 49s
+Rejeter
+Valider
+EPS-207891
+I
+Inès
+Contrôle de pose
+Immeuble
+Durée 9m 18s
+Rejeter
+Valider
+EPS-207970
+H
+Hugo
+Contrôle de pose
+Aérien
+Durée 12m 32s
+Rejeter
+Valider
+EPS-208043
+T
+Théo
+Contrôle de pose
+Immeuble
+Durée 9m 34s
+Rejeter
+Valider
+EPS-208050
+S
+Samir
+Contrôle de pose
+Chambre
+Durée 20m 47s
+Rejeter
+Valider
+EPS-208107
+S
+Samir
+Contrôle de pose
+Aérien
+Durée 20m 42s
+Rejeter
+Valider
+EPS-208125
+I
+Inès
+Contrôle de pose
+Immeuble
+Durée 10m 32s
+Rejeter
+Valider
+EPS-208128
+C
+Clara
+Contrôle de pose
+Chambre
+Durée 12m 52s
+Rejeter
+Valider
+EPS-208234
+L
+Léa
+Contrôle de pose
+Chambre
+Durée 24m 6s
+Rejeter
+Valider
+EPS-208292
+C
+Clara
+Zones denses
+Chambre
+Durée 5m 51s
+Rejeter
+Valider
+EPS-208305
+H
+Hugo
+Zones denses
+Façade
+Durée 14m 32s
+Rejeter
+Valider
+EPS-208355
+K
+Karim
+Zones denses
+Façade
+Durée 7m 33s
+Rejeter
+Valider
+EPS-208519
+H
+Hugo
+Zones denses
+Façade
+Durée 19m 46s
+Rejeter
+Valider
+EPS-208536
+S
+Samir
+Zones denses
+Façade
+Durée 16m 14s
+Rejeter
+Valider
+EPS-208619
+I
+Inès
+Zones denses
+Chambre
+Durée 17m 30s
+Rejeter
+Valider
+EPS-208637
+H
+Hugo
+Zones denses
+Aérien
+Durée 16m 15s
+Rejeter
+Valider
+EPS-208840
+I
+Inès
+Clôtures novembre
+Chambre
+Durée 8m 29s
+Rejeter
+Valider
+EPS-208852
+H
+Hugo
+Clôtures novembre
+Immeuble
+Durée 21m 8s
+Rejeter
+Valider
+EPS-208884
+L
+Léa
+Clôtures novembre
+Chambre
+Durée 7m 53s
+Rejeter
+Valider
+EPS-208912
+K
+Karim
+Clôtures novembre
+Aérien
+Durée 8m 42s
+Rejeter
+Valider
+EPS-208947
+L
+Léa
+Clôtures novembre
+Aérien
+Durée 11m 40s
+Rejeter
+Valider
+EPS-208955
+C
+Clara
+Clôtures novembre
+Aérien
+Durée 11m 53s
+Rejeter
+Valider
+EPS-208962
+H
+Hugo
+Clôtures novembre
+Façade
+Durée 12m 48s
+Rejeter
+Valider
+EPS-209003
+I
+Inès
+Clôtures novembre
+Aérien
+Durée 10m 32s
+Rejeter
+Valider
+EPS-209017
+H
+Hugo
+Clôtures novembre
+Immeuble
+Durée 21m 8s
+Rejeter
+Valider
+EPS-209030
+K
+Karim
+Clôtures novembre
+Immeuble
+Durée 15m 24s
+Rejeter
+Valider
+EPS-209043
+T
+Théo
+Clôtures novembre
+Immeuble
+Durée 14m 16s
+Rejeter
+Valider
+EPS-209061
+L
+Léa
+Clôtures novembre
+Chambre
+Durée 6m 2s
+Rejeter
+Valider
+EPS-209105
+K
+Karim
+Clôtures novembre
+Immeuble
+Durée 8m 51s
+Rejeter
+Valider
+EPS-209118
+T
+Théo
+Clôtures novembre
+Façade
+Durée 8m 52s
+Rejeter
+Valider
+Archives (24 h)
+50
+EPS-204883
+I
+Inès
+Raccordement décembre
+Façade
+Durée 7m 7s
+Validée
+EPS-204950
+I
+Inès
+Raccordement décembre
+Façade
+Durée 24m 16s
+Rejetée
+EPS-204957
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 13m 53s
+Validée
+EPS-204990
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 7m 37s
+Validée
+EPS-204993
+I
+Inès
+Raccordement décembre
+Immeuble
+Durée 12m 42s
+Validée
+EPS-205015
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 9m 58s
+Validée
+EPS-205035
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 16m 1s
+Validée
+EPS-205091
+L
+Léa
+Raccordement décembre
+Façade
+Durée 15m 34s
+Validée
+EPS-205105
+C
+Clara
+Raccordement décembre
+Façade
+Durée 24m 21s
+Rejetée
+EPS-205133
+S
+Samir
+Raccordement décembre
+Immeuble
+Durée 22m 19s
+Validée
+EPS-205148
+C
+Clara
+Raccordement décembre
+Chambre
+Durée 4m 52s
+Validée
+EPS-205158
+K
+Karim
+Raccordement décembre
+Chambre
+Durée 19m 27s
+Validée
+EPS-205189
+L
+Léa
+Raccordement décembre
+Chambre
+Durée 11m 45s
+Validée
+EPS-205200
+I
+Inès
+Raccordement décembre
+Façade
+Durée 15m 10s
+Validée
+EPS-205208
+H
+Hugo
+Raccordement décembre
+Façade
+Durée 6m 58s
+Validée
+EPS-205250
+C
+Clara
+Raccordement décembre
+Façade
+Durée 21m 5s
+Validée
+EPS-205268
+K
+Karim
+Raccordement décembre
+Immeuble
+Durée 8m 34s
+Validée
+EPS-205286
+S
+Samir
+Raccordement décembre
+Façade
+Durée 14m 1s
+Validée
+EPS-205299
+L
+Léa
+Raccordement décembre
+Chambre
+Durée 4m 32s
+Validée
+EPS-205302
+I
+Inès
+Raccordement décembre
+Immeuble
+Durée 16m 57s
+Rejetée
+EPS-205348
+L
+Léa
+Raccordement décembre
+Aérien
+Durée 8m 25s
+Validée
+EPS-205493
+H
+Hugo
+Raccordement décembre
+Immeuble
+Durée 16m 17s
+Validée
+EPS-205373
+H
+Hugo
+Raccordement décembre
+Aérien
+Durée 17m 9s
+Validée
+EPS-205384
+K
+Karim
+Raccordement décembre
+Immeuble
+Durée 24m 41s
+Validée
+EPS-205387
+T
+Théo
+Raccordement décembre
+Immeuble
+Durée 11m 47s
+Validée
+EPS-205392
+S
+Samir
+Raccordement décembre
+Immeuble
+Durée 10m 21s
+Validée
+EPS-205418
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 24m 4s
+Validée
+EPS-205454
+T
+Théo
+Raccordement décembre
+Façade
+Durée 20m 17s
+Validée
+EPS-205477
+I
+Inès
+Raccordement décembre
+Chambre
+Durée 18m 10s
+Rejetée
+EPS-205500
+K
+Karim
+Raccordement décembre
+Immeuble
+Durée 3m 46s
+Validée
+EPS-205515
+L
+Léa
+Raccordement décembre
+Immeuble
+Durée 15m 20s
+Validée
+EPS-205526
+I
+Inès
+Raccordement décembre
+Aérien
+Durée 10m 19s
+Rejetée
+EPS-205537
+C
+Clara
+Raccordement décembre
+Immeuble
+Durée 18m 37s
+Validée
+EPS-205540
+H
+Hugo
+Raccordement décembre
+Aérien
+Durée 8m 16s
+Validée
+EPS-205554
+T
+Théo
+Raccordement décembre
+Chambre
+Durée 13m 50s
+Validée
+EPS-205754
+T
+Théo
+SAV fibre
+Chambre
+Durée 24m 54s
+Validée
+EPS-205767
+S
+Samir
+SAV fibre
+Aérien
+Durée 6m 52s
+Validée
+EPS-205798
+K
+Karim
+SAV fibre
+Immeuble
+Durée 9m 8s
+Validée
+EPS-205819
+L
+Léa
+SAV fibre
+Chambre
+Durée 17m 5s
+Validée
+EPS-205843
+C
+Clara
+SAV fibre
+Façade
+Durée 12m 40s
+Validée
+EPS-205851
+K
+Karim
+SAV fibre
+Chambre
+Durée 15m 34s
+Validée
+EPS-205864
+T
+Théo
+SAV fibre
+Chambre
+Durée 5m 54s
+Validée
+EPS-205867
+S
+Samir
+SAV fibre
+Immeuble
+Durée 23m 29s
+Rejetée
+EPS-205897
+H
+Hugo
+SAV fibre
+Immeuble
+Durée 4m 12s
+Validée
+EPS-205929
+L
+Léa
+SAV fibre
+Façade
+Durée 12m 10s
+Rejetée
+EPS-205942
+I
+Inès
+SAV fibre
+Chambre
+Durée 3m 20s
+Validée
+EPS-205947
+C
+Clara
+SAV fibre
+Chambre
+Durée 17m 41s
+Validée
+EPS-205984
+T
+Théo
+SAV fibre
+Chambre
+Durée 14m 7s
+Validée
+EPS-205991
+S
+Samir
+SAV fibre
+Immeuble
+Durée 21m 11s
+Validée
+EPS-206026
+K
+Karim
+SAV fibre
+Chambre
+Durée 22m 9s
+Validée
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | Actualiser | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Démarrer | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Remettre à faire | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Rejeter | Valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider | Revenir à valider

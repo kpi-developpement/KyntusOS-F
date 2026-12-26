@@ -1,0 +1,105 @@
+Orvane OS
+/admin/live-board
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+MISSIONS
+ÉQUIPE
+LIVE
+Live Monitor
+
+Choisissez une mission pour voir les pilotes qui y travaillent.
+
+Archives
+1
+Reste à faire
+Progression
+Nom
+6 active(s) · 1 archivée(s)
+Raccordement décembre
+Contrôle des raccordements du mois
+47 / 96 EPS traités
+49%
+Validé 30
+Terminé 17
+En cours 14
+À faire 30
+7 pilote(s)
+2 col.
+3
+SAV fibre
+Reprises et dépannages
+42 / 84 EPS traités
+50%
+Validé 28
+Terminé 14
+En cours 11
+À faire 27
+7 pilote(s)
+2 col.
+2
+Zones denses
+Immeubles et parties communes
+20 / 52 EPS traités
+38%
+Validé 13
+Terminé 7
+En cours 9
+À faire 22
+7 pilote(s)
+2 col.
+5
+Reprise malfaçons
+Dossiers à reprendre
+35 / 64 EPS traités
+55%
+Validé 25
+Terminé 10
+En cours 9
+À faire 19
+7 pilote(s)
+2 col.
+4
+Contrôle de pose
+Conformité des poses
+38 / 60 EPS traités
+63%
+Validé 28
+Terminé 10
+En cours 6
+À faire 14
+7 pilote(s)
+2 col.
+2
+Audit photos
+Lecture des photos de chantier
+52 / 72 EPS traités
+72%
+Validé 35
+Terminé 17
+En cours 7
+À faire 11
+7 pilote(s)
+2 col.
+2
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | Actualiser les statistiques | Chercher une mission... | Envoyer aux archives | Envoyer aux archives | Envoyer aux archives | Envoyer aux archives | Envoyer aux archives | Envoyer aux archives

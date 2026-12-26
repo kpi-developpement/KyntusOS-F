@@ -1,0 +1,113 @@
+Orvane OS
+/
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+ADMINISTRATION
+Centre de commande
+
+Vue en direct de toutes les opérations, projet par projet.
+
+Temps réel
+· 09:12
+219
+À faire
+56
+En cours
+89
+Terminées
+185
+Validées
+Répartition des tâches
+549
+À faire
+219
+40 %
+En cours
+56
+10 %
+Terminées
+89
+16 %
+Validées
+185
+34 %
+Opérations actives
+7
+38
+%
+Raccordement décembre
+122 tâches · projet #1
+14
+en cours
+30
+validées
+41
+%
+SAV fibre
+102 tâches · projet #2
+11
+en cours
+28
+validées
+55
+%
+Audit photos
+94 tâches · projet #3
+7
+en cours
+35
+validées
+44
+%
+Reprise malfaçons
+78 tâches · projet #4
+9
+en cours
+25
+validées
+63
+%
+Contrôle de pose
+60 tâches · projet #5
+6
+en cours
+28
+validées
+29
+%
+Zones denses
+68 tâches · projet #6
+9
+en cours
+13
+validées
+100
+%
+Clôtures novembre
+40 tâches · projet #7
+0
+en cours
+26
+validées
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | À faire 219, En cours 56, Terminées 89, Validées 185

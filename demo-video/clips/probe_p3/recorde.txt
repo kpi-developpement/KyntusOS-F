@@ -1,0 +1,346 @@
+Orvane OS
+/pilot/recorde
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+Terrain records
+Versions
+Imports Excel, versions et historique de chaque EPS
+Vider la base
+Extract Excel
+Suivi global
+Export équipe
+Recherche globale
+Importer
+Secteur
+CAT: RACC
+Période
+2026
+M-12
+Toutes les versions
+SECTOR VERIFIED SECURE — 0 STATUS OR COMMENT ANOMALIES DETECTED
+Tableau des enregistrements
+Synchro en direct
+5 134 RECORDS
+EPS	VER	STATUT	COMMENTAIRE PILOTE	TYPE	VILLE	MONTANT	SECTEUR	TECHNICIEN	DATE
+
+EPS-328039
+	V4	
+RÉALISÉ OK	
+Contrôle terminé
+	Aérien	Port-Lys	83,00 €	S05	TECH-042	21/12/2026 08:54:00
+
+EPS-328032
+	V4	
+EN COURS ANALYSE	
+Photo jointe, conforme
+	Immeuble	Port-Lys	299,00 €	S04	TECH-078	21/12/2026 07:16:00
+
+EPS-327899
+	V4	
+EN ATTENTE VALIDATION	
+Reprise planifiée
+	Aérien	Clairval	187,00 €	S05	TECH-065	21/12/2026 07:55:00
+
+EPS-327864
+	V4	
+EN COURS ANALYSE	
+Câble refixé
+	Façade	Clairval	146,00 €	S09	TECH-034	21/12/2026 07:52:00
+
+EPS-327857
+	V4	
+RÉALISÉ OK	
+Client absent, nouveau rendez-vous
+	Immeuble	Clairval	262,00 €	S04	TECH-018	21/12/2026 09:13:00
+
+EPS-327829
+	V4	
+RÉALISÉ OK	
+En attente du retour terrain
+	Façade	Port-Lys	237,00 €	S08	TECH-058	21/12/2026 07:11:00
+
+EPS-327808
+	V4	
+EN ATTENTE VALIDATION	
+Câble refixé
+	Chambre	Port-Lys	329,00 €	S05	TECH-092	21/12/2026 09:37:00
+
+EPS-327787
+	V4	
+EN ATTENTE VALIDATION	
+Reprise planifiée
+	Chambre	Hautelande	281,00 €	S06	TECH-091	21/12/2026 09:53:00
+
+EPS-327619
+	V4	
+RÉALISÉ OK	
+Reprise planifiée
+	Façade	Ormeval	152,00 €	S08	TECH-041	21/12/2026 09:28:00
+
+EPS-327598
+	V4	
+RÉALISÉ OK	
+Pièce manquante
+	Immeuble	Clairval	113,00 €	S06	TECH-028	21/12/2026 08:13:00
+
+EPS-327556
+	V4	
+RÉALISÉ OK	
+Photo jointe, conforme
+	Immeuble	Port-Lys	110,00 €	S03	TECH-058	21/12/2026 07:54:00
+
+EPS-327535
+	V4	
+EN ATTENTE VALIDATION	
+Contrôle terminé
+	Aérien	Brumelle	249,00 €	S07	TECH-092	21/12/2026 09:52:00
+
+EPS-327521
+	V4	
+KO ANOMALIE	
+Client absent, nouveau rendez-vous
+	Chambre	Ormeval	92,00 €	S06	TECH-044	21/12/2026 07:57:00
+
+EPS-327514
+	V4	
+RÉALISÉ OK	
+Étiquette posée
+	Aérien	Port-Lys	267,00 €	S08	TECH-023	21/12/2026 08:14:00
+
+EPS-327465
+	V4	
+KO ANOMALIE	
+Client absent, nouveau rendez-vous
+	Façade	Ormeval	369,00 €	S02	TECH-049	21/12/2026 07:30:00
+
+EPS-327255
+	V4	
+EN ATTENTE VALIDATION	
+Contrôle terminé
+	Immeuble	Clairval	97,00 €	S08	TECH-047	21/12/2026 09:53:00
+
+EPS-326996
+	V4	
+EN ATTENTE VALIDATION	
+Photo jointe, conforme
+	Façade	Clairval	269,00 €	S07	TECH-038	21/12/2026 07:13:00
+
+EPS-326940
+	V4	
+EN COURS ANALYSE	
+Photo jointe, conforme
+	Façade	Brumelle	143,00 €	S02	TECH-026	21/12/2026 09:22:00
+
+EPS-326898
+	V4	
+KO ANOMALIE	
+Étiquette posée
+	Façade	Rivesol	125,00 €	S03	TECH-059	21/12/2026 08:35:00
+
+EPS-326884
+	V4	
+KO ANOMALIE	
+Photo jointe, conforme
+	Aérien	Montrive	270,00 €	S01	TECH-049	21/12/2026 08:55:00
+
+EPS-326779
+	V4	
+EN ATTENTE VALIDATION	
+Reprise planifiée
+	Façade	Rivesol	358,00 €	S05	TECH-057	21/12/2026 08:10:00
+
+EPS-326723
+	V4	
+KO ANOMALIE	
+Reprise planifiée
+	Immeuble	Valbourg	236,00 €	S02	TECH-033	21/12/2026 07:42:00
+
+EPS-326688
+	V4	
+EN COURS ANALYSE	
+Câble refixé
+	Immeuble	Montrive	334,00 €	S02	TECH-035	21/12/2026 08:14:00
+
+EPS-326667
+	V4	
+RÉALISÉ OK	
+Reprise planifiée
+	Immeuble	Rivesol	312,00 €	S09	TECH-071	21/12/2026 07:46:00
+
+EPS-326604
+	V4	
+EN ATTENTE VALIDATION	
+Photo jointe, conforme
+	Façade	Montrive	125,00 €	S09	TECH-034	21/12/2026 07:36:00
+
+EPS-326576
+	V4	
+RÉALISÉ OK	
+Câble refixé
+	Aérien	Brumelle	351,00 €	S01	TECH-023	21/12/2026 09:32:00
+
+EPS-326541
+	V4	
+EN ATTENTE VALIDATION	
+En attente du retour terrain
+	Immeuble	Valbourg	163,00 €	S03	TECH-039	21/12/2026 08:54:00
+
+EPS-326506
+	V4	
+EN COURS ANALYSE	
+Étiquette posée
+	Chambre	Montrive	248,00 €	S02	TECH-031	21/12/2026 07:13:00
+
+EPS-326429
+	V4	
+RÉALISÉ OK	
+En attente du retour terrain
+	Immeuble	Clairval	304,00 €	S07	TECH-096	21/12/2026 07:49:00
+
+EPS-326359
+	V4	
+EN ATTENTE VALIDATION	
+Contrôle terminé
+	Immeuble	Valbourg	412,00 €	S06	TECH-085	21/12/2026 09:59:00
+
+EPS-326268
+	V4	
+RÉALISÉ OK	
+Photo jointe, conforme
+	Façade	Hautelande	346,00 €	S07	TECH-063	21/12/2026 08:36:00
+
+EPS-326212
+	V4	
+EN ATTENTE VALIDATION	
+Photo jointe, conforme
+	Immeuble	Valbourg	341,00 €	S07	TECH-014	21/12/2026 07:57:00
+
+EPS-326135
+	V4	
+RÉALISÉ OK	
+Contrôle terminé
+	Immeuble	Brumelle	236,00 €	S07	TECH-066	21/12/2026 09:35:00
+
+EPS-326121
+	V4	
+EN ATTENTE VALIDATION	
+Client absent, nouveau rendez-vous
+	Immeuble	Rivesol	216,00 €	S03	TECH-088	21/12/2026 07:56:00
+
+EPS-326107
+	V4	
+KO ANOMALIE	
+Reprise planifiée
+	Chambre	Montrive	71,00 €	S04	TECH-052	21/12/2026 08:58:00
+
+EPS-325848
+	V4	
+EN ATTENTE VALIDATION	
+Câble refixé
+	Aérien	Rivesol	180,00 €	S06	TECH-072	21/12/2026 07:46:00
+
+EPS-325813
+	V4	
+KO ANOMALIE	
+En attente du retour terrain
+	Aérien	Brumelle	236,00 €	S01	TECH-061	21/12/2026 09:23:00
+
+EPS-325764
+	V4	
+KO ANOMALIE	
+Photo jointe, conforme
+	Immeuble	Montrive	191,00 €	S09	TECH-033	21/12/2026 08:52:00
+
+EPS-325680
+	V4	
+EN COURS ANALYSE	
+Câble refixé
+	Chambre	Rivesol	188,00 €	S05	TECH-016	21/12/2026 08:19:00
+
+EPS-325645
+	V4	
+EN ATTENTE VALIDATION	
+En attente du retour terrain
+	Chambre	Rivesol	248,00 €	S06	TECH-093	21/12/2026 07:10:00
+
+EPS-325624
+	V4	
+EN ATTENTE VALIDATION	
+Câble refixé
+	Aérien	Hautelande	196,00 €	S04	TECH-039	21/12/2026 07:57:00
+
+EPS-325547
+	V4	
+RÉALISÉ OK	
+Reprise planifiée
+	Aérien	Clairval	158,00 €	S08	TECH-071	21/12/2026 09:36:00
+
+EPS-325463
+	V4	
+EN ATTENTE VALIDATION	
+Contrôle terminé
+	Chambre	Clairval	220,00 €	S01	TECH-046	21/12/2026 07:10:00
+
+EPS-325421
+	V4	
+EN ATTENTE VALIDATION	
+En attente du retour terrain
+	Chambre	Clairval	304,00 €	S02	TECH-096	21/12/2026 09:47:00
+
+EPS-325302
+	V4	
+EN ATTENTE VALIDATION	
+Pièce manquante
+	Façade	Brumelle	204,00 €	S09	TECH-044	21/12/2026 08:44:00
+
+EPS-325288
+	V4	
+KO ANOMALIE	
+Câble refixé
+	Façade	Montrive	136,00 €	S03	TECH-086	21/12/2026 07:28:00
+
+EPS-325176
+	V4	
+KO ANOMALIE	
+Câble refixé
+	Façade	Clairval	114,00 €	S01	TECH-039	21/12/2026 09:43:00
+
+EPS-325141
+	V4	
+EN COURS ANALYSE	
+En attente du retour terrain
+	Immeuble	Montrive	183,00 €	S02	TECH-014	21/12/2026 08:16:00
+
+EPS-325092
+	V4	
+RÉALISÉ OK	
+Photo jointe, conforme
+	Aérien	Hautelande	232,00 €	S07	TECH-076	21/12/2026 07:25:00
+
+EPS-324938
+	V4	
+EN COURS ANALYSE	
+Étiquette posée
+	Façade	Clairval	89,00 €	S05	TECH-046	21/12/2026 09:26:00
+Lignes par page
+50 Rows
+PAGE
+1
+OF 103
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Rechercher une référence EPS… | Contrôle terminé | Photo jointe, conforme | Reprise planifiée | Câble refixé | Client absent, nouveau rendez-vous | En attente du retour terrain | Câble refixé | Reprise planifiée | Reprise planifiée | Pièce manquante | Photo jointe, conforme | Contrôle terminé | Client absent, nouveau rendez-vous | Étiquette posée | Client absent, nouveau rendez-vous | Contrôle terminé | Photo jointe, conforme | Photo jointe, conforme | Étiquette posée | Photo jointe, conforme | Reprise planifiée | Reprise planifiée | Câble refixé | Reprise planifiée | Photo jointe, conforme | Câble refixé | En attente du retour terrain | Étiquette posée | En attente du retour terrain | Contrôle terminé | Photo jointe, conforme | Photo jointe, conforme | Contrôle terminé | Client absent, nouveau rendez-vous | Reprise planifiée | Câble refixé | En attente du retour terrain | Photo jointe, conforme | Câble refixé | En attente du retour terrain | Câble refixé | Reprise planifiée | Contrôle terminé | En attente du retour terrain | Pièce manquante | Câble refixé | Câble refixé | En attente du retour terrain | Photo jointe, conforme | Étiquette posée

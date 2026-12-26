@@ -1,0 +1,92 @@
+Orvane OS
+/pilot/parametrage
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+BILLING ENGINE
+Moteur de paramétrage
+
+Importez la feuille « Feuil1 » : les règles de la grille choisie sont appliquées aux lignes à contester, le résultat est téléchargé.
+
+Grille Orvane
+EPS-… · prix Orvane
+Grille Lumea
+LOR-… · prix Lumea
+
+MAT, Support devis et SUPPORT : mêmes règles pour les deux grilles.
+
+INST
+Orvane
+Lumea
+Aérien
+AERIEN
+256 · 258 · 293,71 · 296,58
+457,39
+Façade
+FACADE
+231 · 234 · 265,08 · 267,94
+400,92
+Chambre
+CHAMBRE
+185 · 188 · 212,58 · 215,44
+276,92
+Immeuble
+INTERIEUR
+94 · 97 · 107,59 · 110,45
+160,22
+Déport E3
+DEPORT
+76 · 78 · 86,59 · 89,45
+—
+PLP E1
+PLP · EXISTANTE
+60 · 63 · 68,45 · 71,31
+81,9
+MES
+Orvane
+Lumea
+Branchement IAD
+≥ 1 diag
+9
+10
+Branchement IAD TV
+TV
+13
+14
+MES 1P / + diag
+≥ 1 diag
+21 / 29
+25,5 / 43,76
+MES 2P / + diag
+≥ 2 diags
+22 / 30
+30,75 / 49,01
+MES 3P / + diag
+3 diags
+24 / 33
+36,0 / 54,26
+LOGISTIQUE
+Orvane
+Lumea
+Par répéteur posé
+nombreRepeteursPoses
+15
+16
+Glissez le fichier « Feuil1 » ici · grille Orvane
+ou cliquez pour parcourir · .xlsx, .xls, .csv
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Grille de prix | Montants reconnus

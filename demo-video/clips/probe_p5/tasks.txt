@@ -1,0 +1,71 @@
+Orvane OS
+/admin/tasks
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+PILOTAGE
+Dispatch des tâches
+
+Choisissez un mode, sélectionnez les tâches puis les pilotes qui vont les traiter.
+
+Manuel
+Choisir les tâches une par une
+Lot automatique
+Répartir tout un projet
+Filtre intelligent
+Cibler par valeur de colonne
+PROJET SOURCE
+Choisir un projet
+Tâches en attente
+0
+Choisissez un projet
+Les tâches non assignées apparaîtront ici.
+Pilotes
+0 / 8
+IN
+Inès
+51% de charge
+KA
+Karim
+41% de charge
+LÉ
+Léa
+34% de charge
+HU
+Hugo
+37% de charge
+SA
+Samir
+24% de charge
+CL
+Clara
+43% de charge
+TH
+Théo
+53% de charge
+YA
+Yara
+25% de charge
+0 tâche(s) → aucun pilote
+Lancer le dispatch
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | Mode de dispatch

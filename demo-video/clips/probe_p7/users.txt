@@ -1,0 +1,41 @@
+Orvane OS
+/admin/users
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+ORGANISATION
+Contrôle des accès
+
+Créez des comptes, activez ou suspendez un pilote et choisissez les modules qu'il peut ouvrir.
+
+Créer un compte
+Gérer les pilotes
+Identifiant
+Mot de passe
+Rôle
+Pilote
+Traite les tâches qui lui sont assignées.
+Administrateur
+Dispatch, contrôle et configuration.
+Créer le compte pilote
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | Sections | prenom.nom | Au moins 8 caractères | Afficher | Rôle

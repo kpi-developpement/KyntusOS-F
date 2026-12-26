@@ -1,0 +1,358 @@
+Orvane OS
+/pilot/tissue-records
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+Lumea records
+LIVE 3D
+Dossiers Lumea, versions et historique
+Vider la base
+Extract Excel
+Suivi global
+Export équipe
+Recherche globale
+Importer
+Secteur
+CAT: RACC
+Période
+2026
+M-12
+Toutes les versions
+DOSSIERS ACTIFS
+3 726
+50 lignes affichées (page 1)
+SECTEUR & PÉRIODE
+RACC · M-12
+Année 2026 · 4 versions
+ALERTES STATUT
+0
+Aucune anomalie de statut
+AUDIT COMMENTAIRES
+0
+Commentaires intègres
+LUMEA SECTOR VERIFIED SECURE — 0 STATUS OR COMMENT ANOMALIES DETECTED
+Tableau Lumea
+Synchro en direct
+3 726 RECORDS
+EPS	VER	STATUT	COMMENTAIRE PILOTE	TYPE	VILLE	MONTANT	SECTEUR	TECHNICIEN	DATE
+
+LOR-101293
+	V4	
+EN COURS ANALYSE	
+En attente du retour terrain
+	Aérien	Ormeval	123,00 €	S04	TECH-093	21/12/2026 09:37:00
+
+LOR-101139
+	V4	
+KO ANOMALIE	
+Reprise planifiée
+	Chambre	Hautelande	135,00 €	S02	TECH-085	21/12/2026 09:33:00
+
+LOR-101118
+	V4	
+EN ATTENTE VALIDATION	
+Pièce manquante
+	Façade	Valbourg	256,00 €	S04	TECH-078	21/12/2026 07:54:00
+
+LOR-101083
+	V4	
+EN ATTENTE VALIDATION	
+Reprise planifiée
+	Immeuble	Valbourg	236,00 €	S08	TECH-025	21/12/2026 08:22:00
+
+LOR-101069
+	V4	
+KO ANOMALIE	
+En attente du retour terrain
+	Chambre	Ormeval	408,00 €	S06	TECH-084	21/12/2026 09:56:00
+
+LOR-101048
+	V4	
+RÉALISÉ OK	
+Câble refixé
+	Aérien	Hautelande	207,00 €	S01	TECH-092	21/12/2026 09:57:00
+
+LOR-100908
+	V4	
+EN COURS ANALYSE	
+Photo jointe, conforme
+	Façade	Montrive	172,00 €	S08	TECH-022	21/12/2026 07:43:00
+
+LOR-100677
+	V4	
+EN COURS ANALYSE	
+En attente du retour terrain
+	Chambre	Hautelande	161,00 €	S03	TECH-011	21/12/2026 07:31:00
+
+LOR-100621
+	V4	
+EN ATTENTE VALIDATION	
+En attente du retour terrain
+	Façade	Ormeval	269,00 €	S03	TECH-094	21/12/2026 08:53:00
+
+LOR-100593
+	V4	
+EN COURS ANALYSE	
+Client absent, nouveau rendez-vous
+	Façade	Valbourg	218,00 €	S05	TECH-031	21/12/2026 09:43:00
+
+LOR-100103
+	V4	
+RÉALISÉ OK	
+Contrôle terminé
+	Aérien	Port-Lys	412,00 €	S09	TECH-075	21/12/2026 08:35:00
+
+LOR-100068
+	V4	
+RÉALISÉ OK	
+Photo jointe, conforme
+	Immeuble	Valbourg	229,00 €	S03	TECH-064	21/12/2026 07:47:00
+
+LOR-99802
+	V4	
+KO ANOMALIE	
+Étiquette posée
+	Chambre	Rivesol	154,00 €	S01	TECH-033	21/12/2026 09:32:00
+
+LOR-99599
+	V4	
+RÉALISÉ OK	
+Contrôle terminé
+	Immeuble	Clairval	104,00 €	S05	TECH-087	21/12/2026 07:50:00
+
+LOR-99557
+	V4	
+EN ATTENTE VALIDATION	
+En attente du retour terrain
+	Immeuble	Ormeval	329,00 €	S03	TECH-024	21/12/2026 09:24:00
+
+LOR-99522
+	V4	
+EN COURS ANALYSE	
+Étiquette posée
+	Aérien	Ormeval	91,00 €	S05	TECH-087	21/12/2026 08:28:00
+
+LOR-99473
+	V4	
+KO ANOMALIE	
+Client absent, nouveau rendez-vous
+	Chambre	Montrive	352,00 €	S06	TECH-018	21/12/2026 08:39:00
+
+LOR-99466
+	V4	
+KO ANOMALIE	
+Étiquette posée
+	Chambre	Montrive	242,00 €	S01	TECH-086	21/12/2026 08:22:00
+
+LOR-99459
+	V4	
+EN COURS ANALYSE	
+Reprise planifiée
+	Immeuble	Ormeval	418,00 €	S06	TECH-018	21/12/2026 07:37:00
+
+LOR-99396
+	V4	
+EN COURS ANALYSE	
+Photo jointe, conforme
+	Façade	Valbourg	366,00 €	S09	TECH-097	21/12/2026 09:44:00
+
+LOR-99375
+	V4	
+EN ATTENTE VALIDATION	
+Contrôle terminé
+	Aérien	Brumelle	199,00 €	S07	TECH-088	21/12/2026 08:10:00
+
+LOR-99354
+	V4	
+EN COURS ANALYSE	
+Étiquette posée
+	Façade	Valbourg	337,00 €	S06	TECH-038	21/12/2026 07:52:00
+
+LOR-99312
+	V4	
+EN COURS ANALYSE	
+Câble refixé
+	Aérien	Rivesol	124,00 €	S03	TECH-095	21/12/2026 07:25:00
+
+LOR-99249
+	V4	
+EN COURS ANALYSE	
+Client absent, nouveau rendez-vous
+	Façade	Brumelle	90,00 €	S09	TECH-019	21/12/2026 07:32:00
+
+LOR-99235
+	V4	
+EN ATTENTE VALIDATION	
+Reprise planifiée
+	Chambre	Port-Lys	417,00 €	S01	TECH-080	21/12/2026 08:33:00
+
+LOR-99200
+	V4	
+EN ATTENTE VALIDATION	
+Câble refixé
+	Chambre	Valbourg	240,00 €	S03	TECH-066	21/12/2026 07:34:00
+
+LOR-99165
+	V4	
+RÉALISÉ OK	
+En attente du retour terrain
+	Façade	Brumelle	344,00 €	S02	TECH-012	21/12/2026 09:30:00
+
+LOR-99130
+	V4	
+KO ANOMALIE	
+Étiquette posée
+	Aérien	Ormeval	144,00 €	S08	TECH-064	21/12/2026 09:55:00
+
+LOR-99011
+	V4	
+KO ANOMALIE	
+Reprise planifiée
+	Immeuble	Brumelle	370,00 €	S09	TECH-026	21/12/2026 09:22:00
+
+LOR-99004
+	V4	
+KO ANOMALIE	
+Photo jointe, conforme
+	Chambre	Brumelle	151,00 €	S05	TECH-074	21/12/2026 07:43:00
+
+LOR-98983
+	V4	
+EN ATTENTE VALIDATION	
+Contrôle terminé
+	Façade	Port-Lys	269,00 €	S01	TECH-016	21/12/2026 09:37:00
+
+LOR-98962
+	V4	
+EN ATTENTE VALIDATION	
+Étiquette posée
+	Façade	Port-Lys	196,00 €	S08	TECH-013	21/12/2026 09:24:00
+
+LOR-98864
+	V4	
+EN COURS ANALYSE	
+Câble refixé
+	Chambre	Brumelle	339,00 €	S03	TECH-088	21/12/2026 07:50:00
+
+LOR-98822
+	V4	
+EN ATTENTE VALIDATION	
+Pièce manquante
+	Chambre	Valbourg	70,00 €	S09	TECH-032	21/12/2026 07:31:00
+
+LOR-98626
+	V4	
+EN COURS ANALYSE	
+Photo jointe, conforme
+	Façade	Hautelande	372,00 €	S08	TECH-023	21/12/2026 08:14:00
+
+LOR-98437
+	V4	
+EN COURS ANALYSE	
+En attente du retour terrain
+	Chambre	Valbourg	217,00 €	S07	TECH-088	21/12/2026 09:26:00
+
+LOR-98423
+	V4	
+KO ANOMALIE	
+Contrôle terminé
+	Immeuble	Rivesol	365,00 €	S07	TECH-073	21/12/2026 09:14:00
+
+LOR-98416
+	V4	
+EN ATTENTE VALIDATION	
+Câble refixé
+	Façade	Rivesol	213,00 €	S09	TECH-037	21/12/2026 08:35:00
+
+LOR-98269
+	V4	
+EN ATTENTE VALIDATION	
+En attente du retour terrain
+	Immeuble	Brumelle	161,00 €	S06	TECH-074	21/12/2026 09:42:00
+
+LOR-98185
+	V4	
+EN ATTENTE VALIDATION	
+Client absent, nouveau rendez-vous
+	Façade	Port-Lys	218,00 €	S08	TECH-022	21/12/2026 09:40:00
+
+LOR-98157
+	V4	
+RÉALISÉ OK	
+En attente du retour terrain
+	Façade	Ormeval	214,00 €	S06	TECH-062	21/12/2026 07:32:00
+
+LOR-98143
+	V4	
+KO ANOMALIE	
+Photo jointe, conforme
+	Immeuble	Montrive	367,00 €	S07	TECH-019	21/12/2026 08:50:00
+
+LOR-98115
+	V4	
+RÉALISÉ OK	
+Reprise planifiée
+	Façade	Brumelle	99,00 €	S09	TECH-050	21/12/2026 08:17:00
+
+LOR-98073
+	V4	
+KO ANOMALIE	
+Client absent, nouveau rendez-vous
+	Façade	Ormeval	314,00 €	S04	TECH-048	21/12/2026 09:20:00
+
+LOR-97933
+	V4	
+EN ATTENTE VALIDATION	
+En attente du retour terrain
+	Aérien	Rivesol	258,00 €	S03	TECH-027	21/12/2026 07:18:00
+
+LOR-97926
+	V4	
+KO ANOMALIE	
+Pièce manquante
+	Immeuble	Ormeval	247,00 €	S02	TECH-073	21/12/2026 07:31:00
+
+LOR-97877
+	V4	
+EN ATTENTE VALIDATION	
+En attente du retour terrain
+	Immeuble	Brumelle	212,00 €	S06	TECH-064	21/12/2026 08:17:00
+
+LOR-97681
+	V4	
+KO ANOMALIE	
+Client absent, nouveau rendez-vous
+	Aérien	Port-Lys	367,00 €	S04	TECH-042	21/12/2026 07:13:00
+
+LOR-97618
+	V4	
+KO ANOMALIE	
+Étiquette posée
+	Façade	Rivesol	252,00 €	S06	TECH-068	21/12/2026 07:13:00
+
+LOR-97611
+	V4	
+RÉALISÉ OK	
+Reprise planifiée
+	Immeuble	Hautelande	380,00 €	S07	TECH-015	21/12/2026 09:14:00
+Lignes par page
+50 Rows
+PAGE
+1
+OF 75
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Rechercher une référence EPS… | En attente du retour terrain | Reprise planifiée | Pièce manquante | Reprise planifiée | En attente du retour terrain | Câble refixé | Photo jointe, conforme | En attente du retour terrain | En attente du retour terrain | Client absent, nouveau rendez-vous | Contrôle terminé | Photo jointe, conforme | Étiquette posée | Contrôle terminé | En attente du retour terrain | Étiquette posée | Client absent, nouveau rendez-vous | Étiquette posée | Reprise planifiée | Photo jointe, conforme | Contrôle terminé | Étiquette posée | Câble refixé | Client absent, nouveau rendez-vous | Reprise planifiée | Câble refixé | En attente du retour terrain | Étiquette posée | Reprise planifiée | Photo jointe, conforme | Contrôle terminé | Étiquette posée | Câble refixé | Pièce manquante | Photo jointe, conforme | En attente du retour terrain | Contrôle terminé | Câble refixé | En attente du retour terrain | Client absent, nouveau rendez-vous | En attente du retour terrain | Photo jointe, conforme | Reprise planifiée | Client absent, nouveau rendez-vous | En attente du retour terrain | Pièce manquante | En attente du retour terrain | Client absent, nouveau rendez-vous | Étiquette posée | Reprise planifiée | Page précédente | Page suivante

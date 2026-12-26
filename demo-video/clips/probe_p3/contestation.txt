@@ -1,0 +1,92 @@
+Orvane OS
+/pilot/contestation
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+FACTURATION
+Fichier de contestation
+
+Croise le Global Telvo, la facture et le contrôle CA, puis génère le fichier Excel de contestation.
+
+Facture Orvane
+Identifiants EPS-…
+Facture Lumea
+Identifiants LOR-…
+01
+Obligatoire
+Global Telvo
+
+Une ligne par passage. Vr = nombre de passages en attente validation partenaire.
+
+idIntervention
+etat
+typeIntervention
+Commentaire Telvo
+A3_FIN_CMD
+KX
+C1_NOK_POSE
+C1_PHOTO
+sousCategorieControlePhoto
+période
+INSTALLATION
+MATERIEL
+MES
+SUPPORT
+LOGISTIQUE
+GOULOTTE
+TOTAL
+Déposer ou choisir le fichier
+02
+Obligatoire
+Facture
+
+Nos montants. Le bloc 3 prend le max entre Telvo et la facture, colonne par colonne.
+
+idIntervention
+INST
+MES
+MATERIEL
+SUPPORT
+LOGISTIQUE
+GOULOTTE
+TOTAL
+Diff
+Déposer ou choisir le fichier
+03
+Optionnel
+Contrôle CA
+
+Les dossiers en double sont fusionnés : on garde les valeurs renseignées.
+
+Type d'installation validé par la CA
+Typologie PBO-PTO validée par la CA
+Typologie PBO-PTO déclarée par le technicien
+Statut du RDV
+Déposer ou choisir le fichier
+04
+Optionnel
+État VF
+
+Complète la colonne TVC restée vide après les règles Total = 0 et typologie CA.
+
+EPS
+ETAT VF (OK ou NOK)
+Déposer ou choisir le fichier
+0/4 fichiers chargés
+Générer la contestation
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Type de facture | Fichiers sources | Global Telvo | Facture | Contrôle CA | État VF

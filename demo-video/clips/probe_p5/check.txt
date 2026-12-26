@@ -1,0 +1,40 @@
+Orvane OS
+/admin/check
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+Recherche Excel & traçabilité pilote
+Inspecteur EPS
+Retrouvez une ligne par son numéro EPS (ex. EPS-12345) dans tous les fichiers importés.
+1. PROJET / TEMPLATE CIBLE
+🌐 TOUS LES PROJETS (OMNI-SCAN)
+📁 RACCORDEMENT DÉCEMBRE
+📁 SAV FIBRE
+📁 AUDIT PHOTOS
+📁 REPRISE MALFAÇONS
+📁 CONTRÔLE DE POSE
+📁 ZONES DENSES
+📁 CLÔTURES NOVEMBRE
+2. CODE EPS DU FICHIER EXCEL (OU VALEUR D'INTERVENTION)
+RECHERCHER EPS
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | Tapez le code EPS du fichier Excel (ex: EPS-84920)...

@@ -1,0 +1,72 @@
+Orvane OS
+/admin/templates
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+Architecte système
+Définissez les protocoles et les colonnes d'analyse des pilotes.
+1. NOM DU PROTOCOLE (PROJET / MISSION)
+2. NIVEAU DE COMPLEXITÉ (AI CORE)
+STANDARD LEVEL 1
+CALIBRATION AUTOMATIQUE ACTIVÉE
+01
+3. COLONNES D'ANALYSE AJOUTÉES (MODIFIABLES PAR LE PILOTE)
+INITIALISER LE PROTOCOLE
+PROTOCOLES ACTIFS
+7 PROTOCOLE(S)
+REF #0001
+Raccordement décembre
+2 COLONNE(S)
+ANALYSE
+DÉCISION
+REF #0002
+SAV fibre
+2 COLONNE(S)
+ANALYSE
+DÉCISION
+REF #0003
+Audit photos
+2 COLONNE(S)
+ANALYSE
+DÉCISION
+REF #0004
+Reprise malfaçons
+2 COLONNE(S)
+ANALYSE
+DÉCISION
+REF #0005
+Contrôle de pose
+2 COLONNE(S)
+ANALYSE
+DÉCISION
+REF #0006
+Zones denses
+2 COLONNE(S)
+ANALYSE
+DÉCISION
+REF #0007
+Clôtures novembre
+2 COLONNE(S)
+ANALYSE
+DÉCISION
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications | Ex: FIBRE_OUJDA_PHASE_1 | Nom de la colonne (ex: COMMENTAIRE_PILOTE, ETAT_ANALYSE)... | Ajouter la colonne | Supprimer le protocole Raccordement décembre | Supprimer le protocole SAV fibre | Supprimer le protocole Audit photos | Supprimer le protocole Reprise malfaçons | Supprimer le protocole Contrôle de pose | Supprimer le protocole Zones denses | Supprimer le protocole Clôtures novembre

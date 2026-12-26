@@ -1,0 +1,35 @@
+Orvane OS
+/admin/export
+900
+O
+OrvaneOS
+Centre de commande
+Carte stratégique
+Dispatch des tâches
+Tableau tactique
+Live monitor
+CONTRÔLE
+Inspecteur
+EPS Tracer
+Omni-grid
+DONNÉES
+Extraction
+Injection
+ORGANISATION
+Équipe
+Configuration
+Accès
+Contrat qualité
+N
+Nora
+Administrateur
+DONNÉES
+Extraction Excel
+
+Téléchargez toutes les tâches validées d'un projet dans un fichier Excel.
+
+Projet à exporter
+Choisir un projet
+Seules les tâches au statut Validé sont incluses dans le fichier.
+Télécharger le fichier
+#### Navigation administrateur | Centre de commande | Centre de commande | Carte stratégique | Dispatch des tâches | Tableau tactique | Live monitor | Inspecteur | EPS Tracer | Omni-grid | Extraction | Injection | Équipe | Configuration | Accès | Contrat qualité | Se déconnecter | Notifications

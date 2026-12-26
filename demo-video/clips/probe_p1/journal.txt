@@ -1,0 +1,20 @@
+page: Permissions policy violation: unload is not allowed in this document.
+page: Permissions policy violation: unload is not allowed in this document.
+login 900 28.9 s
+page: Permissions policy violation: unload is not allowed in this document.
+page: Permissions policy violation: unload is not allowed in this document.
+portal 900 5.9 s
+page: Permissions policy violation: unload is not allowed in this document.
+page: Permissions policy violation: unload is not allowed in this document.
+centre 900 6.8 s
+page: Permissions policy violation: unload is not allowed in this document.
+page: Permissions policy violation: unload is not allowed in this document.
+pageerror: Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+bloqué raw.githack.com
+page: Failed to load resource: net::ERR_FAILED
+bloqué cdn.jsdelivr.net
+pageerror: TypeError: Failed to fetch
+pageerror: Error: Could not load potsdamer_platz_1k.hdr: Failed to fetch
+pageerror: Error: Could not load potsdamer_platz_1k.hdr: Failed to fetch
+strategic 900 4.7 s
+probe_p1 0 images

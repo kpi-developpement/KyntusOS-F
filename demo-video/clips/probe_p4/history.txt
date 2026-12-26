@@ -1,0 +1,259 @@
+Orvane OS
+/pilot/history
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+ARCHIVE
+Historique des missions
+
+Pilote Inès · toutes les tâches terminées, validées ou rejetées.
+
+55
+Opérations terminées
+51%
+Taux de validation
+100%
+Intégrité pilote
+Missions
+55
+Tous les projets
+STATUT
+PROJET
+RÉFÉRENCE EPS
+IMPORTÉ LE
+Validé
+Clôtures novembre
+EPS-209133
+17/12/2026 · 08:34
+Validé
+Clôtures novembre
+EPS-209072
+18/12/2026 · 08:37
+En attente
+Clôtures novembre
+EPS-209003
+14/12/2026 · 08:45
+Validé
+Clôtures novembre
+EPS-208952
+20/12/2026 · 08:54
+Validé
+Clôtures novembre
+EPS-208889
+21/12/2026 · 08:16
+En attente
+Clôtures novembre
+EPS-208840
+16/12/2026 · 08:47
+En attente
+Zones denses
+EPS-208619
+14/12/2026 · 08:32
+Validé
+Zones denses
+EPS-208548
+21/12/2026 · 08:17
+Validé
+Zones denses
+EPS-208287
+17/12/2026 · 08:47
+Validé
+Contrôle de pose
+EPS-208176
+15/12/2026 · 08:37
+En attente
+Contrôle de pose
+EPS-208125
+16/12/2026 · 08:25
+Rejeté
+Contrôle de pose
+EPS-208058
+19/12/2026 · 08:36
+Validé
+Contrôle de pose
+EPS-208007
+19/12/2026 · 08:27
+Validé
+Contrôle de pose
+EPS-207952
+20/12/2026 · 08:42
+En attente
+Contrôle de pose
+EPS-207891
+16/12/2026 · 08:26
+En attente
+Contrôle de pose
+EPS-207840
+21/12/2026 · 08:25
+Validé
+Contrôle de pose
+EPS-207789
+15/12/2026 · 08:47
+En attente
+Reprise malfaçons
+EPS-207518
+14/12/2026 · 08:39
+Validé
+Reprise malfaçons
+EPS-207426
+20/12/2026 · 08:27
+Validé
+Reprise malfaçons
+EPS-207277
+21/12/2026 · 08:14
+En attente
+Reprise malfaçons
+EPS-207230
+21/12/2026 · 08:26
+En attente
+Audit photos
+EPS-206998
+16/12/2026 · 08:43
+Validé
+Audit photos
+EPS-206933
+17/12/2026 · 08:52
+En attente
+Audit photos
+EPS-206888
+15/12/2026 · 08:41
+Validé
+Audit photos
+EPS-206837
+17/12/2026 · 08:17
+Validé
+Audit photos
+EPS-206727
+16/12/2026 · 08:14
+Validé
+Audit photos
+EPS-206674
+15/12/2026 · 08:35
+En attente
+Audit photos
+EPS-206619
+17/12/2026 · 08:49
+Validé
+Audit photos
+EPS-206584
+20/12/2026 · 08:16
+Rejeté
+Audit photos
+EPS-206545
+14/12/2026 · 08:17
+Validé
+Audit photos
+EPS-206492
+17/12/2026 · 08:45
+En attente
+SAV fibre
+EPS-206264
+21/12/2026 · 08:33
+Rejeté
+SAV fibre
+EPS-206229
+21/12/2026 · 08:59
+Validé
+SAV fibre
+EPS-206048
+17/12/2026 · 08:20
+Validé
+SAV fibre
+EPS-205942
+18/12/2026 · 08:52
+Rejeté
+Raccordement décembre
+EPS-205526
+19/12/2026 · 08:43
+Rejeté
+Raccordement décembre
+EPS-205477
+21/12/2026 · 08:13
+Validé
+Raccordement décembre
+EPS-205418
+21/12/2026 · 08:21
+Rejeté
+Raccordement décembre
+EPS-205302
+14/12/2026 · 08:59
+Validé
+Raccordement décembre
+EPS-205200
+20/12/2026 · 08:49
+En attente
+Raccordement décembre
+EPS-205064
+20/12/2026 · 08:15
+Validé
+Raccordement décembre
+EPS-205035
+20/12/2026 · 08:25
+Validé
+Raccordement décembre
+EPS-205015
+16/12/2026 · 08:51
+En attente
+Raccordement décembre
+EPS-205008
+20/12/2026 · 08:56
+En attente
+Raccordement décembre
+EPS-205000
+16/12/2026 · 08:48
+Validé
+Raccordement décembre
+EPS-204993
+19/12/2026 · 08:28
+Validé
+Raccordement décembre
+EPS-204990
+17/12/2026 · 08:14
+En attente
+Raccordement décembre
+EPS-204979
+17/12/2026 · 08:29
+Validé
+Raccordement décembre
+EPS-204957
+20/12/2026 · 08:44
+Rejeté
+Raccordement décembre
+EPS-204950
+16/12/2026 · 08:20
+En attente
+Raccordement décembre
+EPS-204945
+17/12/2026 · 08:53
+En attente
+Raccordement décembre
+EPS-204890
+18/12/2026 · 08:59
+Validé
+Raccordement décembre
+EPS-204883
+18/12/2026 · 08:51
+En attente
+Raccordement décembre
+EPS-204872
+16/12/2026 · 08:10
+En attente
+Raccordement décembre
+EPS-204807
+19/12/2026 · 08:39
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Rechercher un EPS…

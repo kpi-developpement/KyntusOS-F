@@ -1,0 +1,73 @@
+Orvane OS
+/pilot/home
+900
+OrvaneOS
+Mardi 22 Décembre
+09:12
+I
+Inès
+ESPACE PILOTE
+Bonjour, Inès.
+On lance quoi aujourd'hui ?
+Rechercher un module
+/
+
+11
+modules ouverts pour votre compte
+
+Disponible
+01 · DATA ENTRY
+Analyse
+Analyse et édition des données brutes.
+Ouvrir le module
+Disponible
+02 · TACTICAL
+Tableau de tâches
+Pilotage et suivi des tâches en temps réel.
+Ouvrir le module
+Disponible
+03 · BILLING
+Facture
+Moteur de calcul et génération des factures.
+Ouvrir le module
+Nouveau
+04 · DISPUTE
+Contestation
+Croisement Global · Facture · CA et détection des anomalies.
+Ouvrir le module
+Disponible
+05 · LIVE
+API Telvo
+Interventions synchronisées en direct depuis Telvo.
+Ouvrir le module
+Disponible
+06 · TERRAIN
+Base de données
+Gestion centrale des données et versions.
+Ouvrir le module
+Disponible
+07 · LUMEA
+Lumea Records
+Gestion dédiée des dossiers Lumea et versions.
+Ouvrir le module
+Disponible
+08 · FINANCE
+Ventilation
+Suivi et répartition des flux financiers.
+Ouvrir le module
+Disponible
+09 · SPLIT
+Détail partenaires
+Une feuille par partenaire du TCD, fichier complet renvoyé.
+Ouvrir le module
+Disponible
+10 · RULES
+Paramétrage
+Configuration des règles de facturation.
+Ouvrir le module
+Disponible
+11 · LOGS
+Archive
+Historique, logs et KPIs des missions.
+Ouvrir le module
+#### Se déconnecter | Bonjour, | Inès. | On lance quoi | Rechercher un module… | Modules | Ouvrir Analyse | Ouvrir Tableau de tâches | Ouvrir Facture | Ouvrir Contestation | Ouvrir API Telvo | Ouvrir Base de données | Ouvrir Lumea Records | Ouvrir Ventilation | Ouvrir Détail partenaires | Ouvrir Paramétrage | Ouvrir Archive

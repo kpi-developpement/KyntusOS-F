@@ -1,0 +1,307 @@
+Orvane OS
+/pilot/board
+900
+OrvaneOS
+Analyse
+Tâches
+Facturation
+Contestation
+API Telvo
+Terrain
+Lumea
+Ventilation
+Partenaires
+Paramétrage
+Archive
+Aller à…
+Ctrl K
+I
+Inès
+Pilote
+IS
+PILOTAGE & ANALYSE EPS
+Inès
+Zones denses
+43%
+TRAITÉ
+4
+À FAIRE
+0
+EN COURS
+1
+TERMINÉ
+2
+VALIDÉ ADMIN
+MISSION
+ZONES DENSES
+Motifs Contester / Valider
+Comparateur EPS
+Filtres : à traiter seulement
+Textes longs
+Confort
+Colonnes 14/14
+7 / 7 lignes
+COLONNE
+Toutes les colonnes
+STATUT
+Tous les statuts
+COPIER (7) EPS
+TERMINER SÉLECTION
+PURGER DOUBLONS
+	
+RÉFÉRENCE EPS
+	
+STATUT
+	
+ANALYSE
+	
+DÉCISION
+	
+TYPE
+	
+VILLE
+	
+MONTANT
+	
+NACELLE
+	
+SECTEUR
+	
+DATE POSE
+	
+ANOMALIE 1
+	
+ANOMALIE 2
+	
+TECHNICIEN
+	
+INTERVENTION
+	
+GROUPE DE CATÉGORIE RACCO LOGEMENT
+	
+TYPOLOGIE PBO-PTO DÉCLARÉE PAR LE TECHNICIEN
+
+	
+EPS-208287
+	
+VALIDÉ ADMIN
+	
+	
+	
+Immeuble
+	
+Montrive
+	
+231,00 €
+	
+Oui
+	
+S01
+	
+17/12/2026
+	
+Câble non fixé
+	
+Étiquette absente
+	
+TECH-086
+	
+EPS-208287
+	
+Immeuble
+	
+Façade
+
+	
+EPS-208332
+	
+À FAIRE
+0/2
+	
+	
+	
+Immeuble
+	
+Clairval
+	
+363,00 €
+	
+Non
+	
+S04
+	
+16/12/2026
+	
+Câble non fixé
+	
+Câble non fixé
+	
+TECH-069
+	
+EPS-208332
+	
+Immeuble
+	
+Aérien
+
+	
+EPS-208385
+	
+À FAIRE
+0/2
+	
+	
+	
+Façade
+	
+Ormeval
+	
+267,00 €
+	
+Non
+	
+S08
+	
+01/12/2026
+	
+RAS
+	
+Câble non fixé
+	
+TECH-034
+	
+EPS-208385
+	
+Façade
+	
+Immeuble
+
+	
+EPS-208438
+	
+À FAIRE
+0/2
+	
+	
+	
+Façade
+	
+Brumelle
+	
+233,00 €
+	
+Non
+	
+S01
+	
+07/12/2026
+	
+Étiquette absente
+	
+RAS
+	
+TECH-098
+	
+EPS-208438
+	
+Façade
+	
+Aérien
+
+	
+EPS-208495
+	
+À FAIRE
+0/2
+	
+	
+	
+Immeuble
+	
+Rivesol
+	
+312,00 €
+	
+Non
+	
+S07
+	
+10/12/2026
+	
+Étiquette absente
+	
+Réf. illisible
+	
+TECH-076
+	
+EPS-208495
+	
+Immeuble
+	
+Immeuble
+
+	
+EPS-208548
+	
+VALIDÉ ADMIN
+	
+	
+	
+Immeuble
+	
+Rivesol
+	
+90,00 €
+	
+Oui
+	
+S05
+	
+14/12/2026
+	
+Photo manquante
+	
+Étiquette absente
+	
+TECH-044
+	
+EPS-208548
+	
+Immeuble
+	
+Aérien
+
+	
+EPS-208619
+	
+TERMINÉ
+2/2
+	
+	
+	
+Chambre
+	
+Brumelle
+	
+138,00 €
+	
+Non
+	
+S08
+	
+05/12/2026
+	
+Photo manquante
+	
+Câble non fixé
+	
+TECH-088
+	
+EPS-208619
+	
+Chambre
+	
+Façade
+Filtre par colonne (plusieurs valeurs, plusieurs colonnes) · ⠿ pour déplacer · icône motif dans une case.
+7 ligne(s) filtrée(s)
+#### Navigation pilote | Accueil Orvane OS | Analyse | Tâches | Facturation | Contestation | API Telvo | Terrain | Lumea | Ventilation | Partenaires | Paramétrage | Archive | Ouvrir la recherche de modules | Inès | Se déconnecter | Connecté | Zones denses | 3 / 7 traités | Afficher : À faire | Afficher : En cours | Afficher : Terminé | Afficher : Validé admin | Quand un filtre de colonne est actif, n'afficher que les EPS À faire / En cours | Densité des lignes | Recherche globale (EPS, texte, commentaire)... | Tout sélectionner | Trier A → Z / Z → A | Filtrer / trier cette colonne | Trier A → Z / Z → A | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | ANALYSE | Trier A → Z / Z → A | Texte complet (cliquer pour compacter) | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | DÉCISION | Trier A → Z / Z → A | Texte complet (cliquer pour compacter) | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Type | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Ville | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Montant | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Nacelle | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Secteur | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Date pose | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Anomalie 1 | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Anomalie 2 | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Technicien | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Intervention | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Groupe de catégorie Racco Logement | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | Glisser pour déplacer la colonne | Typologie PBO-PTO déclarée par le technicien | Trier A → Z / Z → A | Afficher tout le texte | Filtrer / trier cette colonne | EPS-208287 | Copier cet EPS | Validé par l'Admin dans le Kanban — lecture seule | Validé par l'Admin | Validé par l'Admin | Immeuble | Montrive | 231,00 € | Oui | S01 | 17/12/2026 | Câble non fixé | Étiquette absente | TECH-086 | EPS-208287 | Immeuble | Façade | EPS-208332 | Copier cet EPS | Cliquer pour démarrer | Saisir une analyse… | Choisir un motif Contestable / Validé | Saisir une analyse… | Choisir un motif Contestable / Validé | Immeuble | Clairval | 363,00 € | Non | S04 | 16/12/2026 | Câble non fixé | Câble non fixé | TECH-069 | EPS-208332 | Immeuble | Aérien | EPS-208385 | Copier cet EPS | Cliquer pour démarrer | Saisir une analyse… | Choisir un motif Contestable / Validé | Saisir une analyse… | Choisir un motif Contestable / Validé | Façade | Ormeval | 267,00 € | Non | S08 | 01/12/2026 | RAS | Câble non fixé | TECH-034 | EPS-208385 | Façade | Immeuble | EPS-208438 | Copier cet EPS | Cliquer pour démarrer | Saisir une analyse… | Choisir un motif Contestable / Validé | Saisir une analyse… | Choisir un motif Contestable / Validé | Façade | Brumelle | 233,00 € | Non | S01 | 07/12/2026 | Étiquette absente | RAS | TECH-098 | EPS-208438 | Façade | Aérien | EPS-208495 | Copier cet EPS | Cliquer pour démarrer | Saisir une analyse… | Choisir un motif Contestable / Validé | Saisir une analyse… | Choisir un motif Contestable / Validé | Immeuble | Rivesol | 312,00 € | Non | S07 | 10/12/2026 | Étiquette absente | Réf. illisible | TECH-076 | EPS-208495 | Immeuble | Immeuble | EPS-208548 | Copier cet EPS | Validé par l'Admin dans le Kanban — lecture seule | Validé par l'Admin | Validé par l'Admin | Immeuble | Rivesol | 90,00 € | Oui | S05 | 14/12/2026 | Photo manquante | Étiquette absente | TECH-044 | EPS-208548 | Immeuble | Aérien | EPS-208619 | Copier cet EPS | Terminé (en attente validation Admin). Cliquer pour rouvrir. | Saisir une analyse… | Choisir un motif Contestable / Validé | Saisir une analyse… | Choisir un motif Contestable / Validé | Chambre | Brumelle | 138,00 € | Non | S08 | 05/12/2026 | Photo manquante | Câble non fixé | TECH-088 | EPS-208619 | Chambre | Façade | Avancement de la mission
