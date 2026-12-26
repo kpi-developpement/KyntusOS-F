@@ -52,6 +52,7 @@ def records(tab, base, pre, n, cat='RACC'):
         e = HERO if (k == n - 1 and pre == 'EPS') else f'{pre}-{base + k * 7}'; nv = 4 if e == HERO else R.choices([1, 2, 3, 4], [.4, .3, .2, .1])[0]
         for v in range(1, nv + 1):
             etat = ETA[0] if (v < nv or R.random() < .3) else R.choice(ETA[1:]); com = COM[(k + v) % len(COM)] if not (k % 23 == 0) else COM[0]
+            com = ['Câble posé en façade', 'Photo manquante, à renvoyer', 'Photo reçue', 'Contrôle terminé, conforme'][v - 1] if e == HERO else com
             d = {'etat': etat, 'commentaire': com, 'Ville': R.choice(VILLES), 'Technicien': f'TECH-{R.randint(11, 98):03d}', 'Type': R.choice(TYP), 'Montant': f'{R.randint(60, 420)},00 €', 'Secteur': f'S{R.randint(1, 9):02d}'}
             rows.append((v, k, e, d))
     rows.sort(key=lambda r: (r[0], r[1]))
