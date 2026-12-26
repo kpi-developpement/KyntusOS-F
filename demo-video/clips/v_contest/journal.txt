@@ -1,3 +1,14 @@
 page: Permissions policy violation: unload is not allowed in this document.
 taille 2880 x 1960
-60 images, 1928 ms/image
+60 images, 1933 ms/image
+page: Bad uncompressed size: 1053 != 0
+page: Bad uncompressed size: 586 != 0
+page: Bad uncompressed size: 183 != 0
+page: Bad uncompressed size: 433 != 0
+page: Bad uncompressed size: 137 != 0
+page: Bad uncompressed size: 9643 != 0
+page: Bad uncompressed size: 496 != 0
+page: Bad uncompressed size: 564 != 0
+page: Bad uncompressed size: 2157377 != 0
+120 images, 2027 ms/image
+v_contest 129 images

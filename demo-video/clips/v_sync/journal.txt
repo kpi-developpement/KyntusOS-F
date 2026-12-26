@@ -1,5 +1,6 @@
 page: Permissions policy violation: unload is not allowed in this document.
 taille 2880 x 2240
-60 images, 726 ms/image
+60 images, 657 ms/image
 sans repère barre
-120 images, 731 ms/image
+120 images, 672 ms/image
+v_sync 158 images
