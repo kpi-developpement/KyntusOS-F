@@ -1,0 +1,69 @@
+name: demo-video
+on:
+  push:
+    branches: [demo-video]
+    paths: ['demo-video/capture/run.json']
+permissions: { contents: read }
+concurrency: { group: demo-video, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs: { scenes: "${{ steps.s.outputs.scenes }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "scenes=$(jq -c .scenes demo-video/capture/run.json)" >> "$GITHUB_OUTPUT"
+      - id: c
+        uses: actions/cache@v4
+        with: { path: /tmp/b, key: "app-${{ hashFiles('frontend/**', 'Workflow/**', 'demo-video/prep.py') }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven, cache-dependency-path: Workflow/pom.xml }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          python3 demo-video/prep.py . /tmp/app && mkdir -p /tmp/b
+          (cd /tmp/app/Workflow && mvn -q -B package -Dmaven.test.skip=true && cp target/*-SNAPSHOT.jar /tmp/b/app.jar) & M=$!
+          cd /tmp/app/frontend && npm ci --no-audit --no-fund && BACKEND_URL=http://127.0.0.1:8082 NEXT_TELEMETRY_DISABLED=1 npx next build
+          cp -r .next/standalone /tmp/b/front && cp -r .next/static /tmp/b/front/.next/static && { [ -d public ] && cp -r public /tmp/b/front/public || true; }
+          wait $M
+      - name: données inventées
+        run: |
+          pip install -q openpyxl && rm -rf /tmp/b/data && python3 demo-video/seed.py /tmp/b/data && mkdir -p /tmp/pv && cd /tmp/pv && unzip -q -o /tmp/b/app.jar 'BOOT-INF/lib/*'
+          $JAVA_HOME_21_X64/bin/java -cp 'BOOT-INF/lib/*' $GITHUB_WORKSPACE/demo-video/Pivot.java /tmp/b/data/partenaires.json /tmp/b/data/Partenaires_decembre.xlsx
+          tar cf /tmp/b.tar -C /tmp b
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: /tmp/b.tar, compression-level: 1, retention-days: 1 }
+  film:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { scene: "${{ fromJSON(needs.build.outputs.scenes) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app, path: /tmp }
+      - run: |
+          tar xf /tmp/b.tar -C /tmp && export PATH=$JAVA_HOME_21_X64/bin:$PATH && bash demo-video/capture/serve.sh /tmp/b
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          cd demo-video/capture && npm i --no-audit --no-fund --silent && mkdir -p /tmp/out/${{ matrix.scene }}
+          DEMO_DATA=/tmp/b/data node capture.mjs ${{ matrix.scene }} /tmp/out/${{ matrix.scene }} 2>&1 | tee /tmp/out/${{ matrix.scene }}/journal.txt; exit ${PIPESTATUS[0]}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "clip-${{ matrix.scene }}", path: "/tmp/out", compression-level: 0, retention-days: 1 }
+  range:
+    needs: film
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: demo-video }
+      - uses: actions/download-artifact@v4
+        with: { pattern: clip-*, path: /tmp/clips, merge-multiple: true }
+      - run: |
+          mkdir -p demo-video/clips && for d in /tmp/clips/*/; do n=$(basename $d); rm -rf demo-video/clips/$n; cp -r $d demo-video/clips/$n; done; find demo-video/clips -size +95M -print -delete
+          git config user.name demo-video && git config user.email demo-video@users.noreply.github.com
+          git add demo-video/clips && git commit -qm "Clips filmés (données inventées) [skip ci]" && for i in 1 2 3; do git pull -q --rebase origin demo-video && git push -q origin HEAD:demo-video && break; done
