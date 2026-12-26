@@ -86,7 +86,7 @@ def xl(name, head, rows, sheet='Feuil1'):
     wb.save(f'{OUT}/{name}')
 N = 1240; ids = [HERO] + [f'EPS-{620000 + k * 13}' for k in range(1, N)]
 xl('A_VIDE_decembre.xlsx', ['CODE_INTER', 'ETAT', 'VILLE', 'LIBELLE', 'PTO_INSTALLED', 'CATEG_RACC_LOGMNT_REAL', 'CATEG_RACC_LOGMNT_REAL_TIC', 'CODE_INSEE', 'INSTALLATION', 'MES', 'MATERIEL', 'SUPPORT', 'LOGISTIQUE', 'DEPLACEMENT', 'COEFF_ZONE', 'CODE_POSTAL', 'PRIX_HT_GOULOTTE', 'PRIX_HT_ETH', 'INTERNET_STATUS', 'PHONE_STATUS', 'TV_STATUS', 'TOTAL'],
-   [[i, 'TERMINEE_OK', R.choice(VILLES), R.choice(['Fibre Essentiel', 'Fibre Plus', 'Fibre Pro']), 'O', R.choice(['Aérien', 'Façade', 'Chambre', 'Immeuble']), R.choice(['Aérien', 'Façade', 'Chambre', 'Immeuble']), f'{R.randint(10000, 12999)}', 0, 0, 0, 0, 0, 0, 1, '', 0, 0, 'OK', R.choice(['OK', 'NOK']), R.choice(['OK', 'NOK']), 0] for i in ids])
+   [[i, 'TERMINEE_OK', 'Valbourg' if i == HERO else R.choice(VILLES), R.choice(['Fibre Essentiel', 'Fibre Plus', 'Fibre Pro']), 'O', *(['Aérien'] * 2 if i == HERO else [R.choice(['Aérien', 'Façade', 'Chambre', 'Immeuble']), R.choice(['Aérien', 'Façade', 'Chambre', 'Immeuble'])]), f'{R.randint(10000, 12999)}', 0, 0, 0, 0, 0, 0, 1, '', 0, 0, 'OK', R.choice(['OK', 'NOK']), R.choice(['OK', 'NOK']), 0] for i in ids])
 xl('TVC_decembre.xlsx', ['EPS', 'DURÉE', 'ANALYSE', 'METRAGE BY MAPS'], [[i, f'{R.randint(1, 5)}:{R.randint(10, 59)}', 'conforme' if R.random() < .8 else 'à revoir', R.randint(20, 240)] for i in ids[::4]])
 xl('REPETEUR_decembre.xlsx', ['INTERVENTION', 'IMEIS RÉPÉTEURS'], [[i, ','.join(f'REP{R.randint(10**6, 10**7)}' for _ in range(R.randint(1, 2)))] for i in ids[::3]])
 xl('DIAG_WIFI_decembre.xlsx', ['INTERVENTION', 'DIAGNOSTIC WIFI RÉALISÉ'], [[i, R.choice(['OUI', 'OUI', 'NON'])] for i in ids[::2]])
@@ -108,11 +108,11 @@ xl('Etat_VF.xlsx', ['EPS', 'ETAT VF (OK ou NOK)'], vf)
 xl('Parametrage_decembre.xlsx', ['idIntervention', 'Action', 'INST', 'Type installation', 'typeIntervention', 'typeRaccordement ', 'estZoneComplexe', 'estPreAppel', 'MES', 'estMiseEnService', 'estBranchement', 'estDiagnosticWifi', 'estDiagnosticInternet', 'estDiagnosticTelephone', 'estDiagnosticTv', 'LOGISTIQUE', 'nombreRepeteursPoses'],
    [[i, 'Contester' if R.random() < .7 else 'Valider', R.choice([256, 258, 293.71, 231, 185, 188, 94, 97, 76, 60, 63]), R.choice(['O', 'E1', 'E2']), '', '', 'false', 'false', R.choice([9, 13, 21, 22, 24, 29, 30, 33]), 'false', 'false', 'false', 'false', 'false', 'false', R.choice([0, 15, 30]), 0] for i in cid])
 PART = ['Alizé Réseaux', 'Boréal Fibre', 'Cassini Télécom', 'Delta Pose', 'Escale Réseau', 'Fjord Liaisons', 'Granit Travaux', 'Horizon Câblage', 'Isère Nova', 'Jade Connect', 'Kappa Terrain', 'Lagune Réseaux', 'Mistral Pose', 'Nacre Télécom', 'Onyx Fibre', 'Prisme Travaux']
-vent = [[i, R.choices(PART, [16 - k * .8 for k in range(16)])[0], R.choice(VILLES), R.choice(TYP), f'2026-12-{R.randint(1, 20):02d}', round(R.uniform(38, 260), 2)] for i in ids]
+vent = [[i, R.choices(PART, [16 - k * .8 for k in range(16)])[0], 'Valbourg' if i == HERO else R.choice(VILLES), 'Aérien' if i == HERO else R.choice(TYP), f'2026-12-{R.randint(1, 20):02d}', round(R.uniform(38, 260), 2)] for i in ids]
 wb = openpyxl.Workbook(); H = ['CODE_INTER', 'PARTENAIRE', 'VILLE', 'TYPE', 'DATE', 'Mt SST']
 for n, k in (('TCE', 0), ('PPE', 1), ('Contrôle Qualité', 2)):
     ws = wb.active if k == 0 else wb.create_sheet(); ws.title = n; ws.append(H)
     for r in vent[k::3]: ws.append([r[0], r[1], r[2], r[3], r[4], f'{r[5]:.2f} €'])
 wb.save(OUT + '/Ventilation_decembre.xlsx'); json.dump([H] + vent, open(OUT + '/partenaires.json', 'w'))
-xl('Injection_janvier.xlsx', ['Intervention', 'Ville', 'Type', 'Secteur', 'Technicien', 'Montant'], [[HERO if k == 0 else f'EPS-{905000 + k * 3}', R.choice(VILLES), R.choice(TYP), f'S{R.randint(1, 9):02d}', f'TECH-{R.randint(11, 98):03d}', f'{R.randint(60, 420)},00 €'] for k in range(320)])
+xl('Injection_janvier.xlsx', ['Intervention', 'Ville', 'Type', 'Secteur', 'Technicien', 'Montant'], [[HERO, 'Valbourg', 'Aérien', 'S04', 'TECH-042', '231,00 €'] if k == 0 else [f'EPS-{905000 + k * 3}', R.choice(VILLES), R.choice(TYP), f'S{R.randint(1, 9):02d}', f'TECH-{R.randint(11, 98):03d}', f'{R.randint(60, 420)},00 €'] for k in range(320)])
 print('données prêtes', tid - 1, 'tâches')
