@@ -1,1 +1,1 @@
-{"run": 2, "scenes": ["login", "home", "board", "kanban", "sync", "timeline", "terrain", "lumea", "facture", "contest", "param", "part", "vent", "archive", "portal", "centre", "dispatch", "tactique", "live", "tracer", "strategic", "inspect", "omni", "equipe", "inject", "extract", "config", "acces", "audit"]}
+{"run": 3, "scenes": ["timeline", "decision"]}

@@ -34,7 +34,7 @@ const F = f => path.join(s0, f);
 const T1 = "template_id=1 and assigned_to=2";
 const V = { vw: 1440, vh: 900 };
 const film = {
-  login: { as: null, before: ["update users set password='orvane-2026' where username='Inès'"], async play(s) {
+  login: { gl: true, as: null, before: ["update users set password='orvane-2026' where username='Inès'"], async play(s) {
     await s.open('/login'); await s.settle(1500); await put(s, 760, 760); s.start(); await s.hold(1.5); await rects(s, { card: ['[class*="LoginPage-module"][class*="__card"]'], mascot: ['[class*="__mascot"]'] });
     await tap(s, '#kx-user', { d: .4 }); await s.type('Inès', 9); await s.hold(.12); await tap(s, '#kx-pass', { d: .3 }); s.mark('pass'); await s.type('orvane-2026', 16); await s.hold(.25);
     await rects(s, { btn: ['button[type=submit]'] }); await tap(s, 'button[type=submit]', { d: .4, wait: 700 }); s.mark('ok'); await s.hold(1.1); } },
@@ -58,21 +58,22 @@ const film = {
     for (let k = 1; k <= N; k++) { for (let j = 0; j < 300; j++) { const r = await pc(); if (r.statut !== 'EN_COURS' && r.statut !== 'EN_ATTENTE') break; if ((r.pourcentage || 0) >= k / N * 100 - 9) break; await s.settle(250); } if (k % 10 === 0) await s.settle(150); await s.frame(); }
     s.mark('done'); await s.settle(2500); await s.hold(2.4); await s.rect('grid', 'table'); await s.shot('sync_fin'); } },
   timeline: { ...V, sync: true, async play(s) {
-    await s.open('/pilot/api'); await s.skip(.4); await s.settle(2500); await s.skip(2); await s.page.locator('th', { hasText: /Vers/i }).first().click().catch(() => {}); await s.settle(1200); await s.skip(1); await put(s, 900, 840); s.start(); await s.hold(.4);
-    await tap(s, '.nx-eps', { i: 1, d: .5, wait: 900 }); s.mark('open'); await s.hold(1.8); await s.rect('modal', '[role=dialog], .nx-modal'); await s.shot('timeline_fin'); await s.page.keyboard.press('Escape'); await s.hold(.5);
-    await tap(s, s.page.locator('button', { hasText: 'Contester' }), { d: .5 }); s.mark('dec'); await s.hold(.5); const ta = s.page.locator('textarea').last(); await tap(s, ta, { d: .35 }); await s.type('Photo conforme, pose justifiée', 26); await s.hold(.15);
-    await tap(s, s.page.locator('button', { hasText: 'Confirmer la' }), { d: .4, wait: 900 }); s.mark('sent'); await s.hold(1.6); await s.shot('decision_fin'); } },
+    await s.open('/pilot/api'); await s.skip(.4); await s.settle(2500); await s.skip(1); await s.page.locator('th', { hasText: /Vers/i }).first().click().catch(() => {}); await s.settle(1200); await s.skip(.6); const [x, y] = await mid(s, '.nx-eps', 1); await put(s, x + 60, y + 50); s.start(); await s.hold(.1);
+    await tap(s, '.nx-eps', { i: 1, d: .25, wait: 900 }); s.mark('open'); await s.hold(1.4); await s.shot('timeline_fin'); } },
+  decision: { ...V, sync: true, async play(s) {
+    await s.open('/pilot/api'); await s.skip(.4); await s.settle(2500); await s.skip(1.6); const b = s.page.locator('button', { hasText: 'Contester' }); const [x, y] = await mid(s, b); await put(s, x - 70, y + 60); s.start(); await s.hold(.1);
+    await tap(s, b, { d: .3 }); s.mark('dec'); await s.hold(.35); await tap(s, s.page.locator('textarea').last(), { d: .25 }); await s.type('Photo conforme, pose justifiée', 30); await tap(s, s.page.locator('button', { hasText: 'Confirmer la' }), { d: .3, wait: 900 }); s.mark('sent'); await s.hold(1.1); await s.shot('decision_fin'); } },
   terrain: { ...V, async play(s) {
     await warm(s, '/pilot/recorde'); await put(s, 760, 700); s.start(); await s.hold(.5); await tap(s, 'input[placeholder*="Rechercher une référence"]', { d: .45 }); const e = await s.psql("select eps_reference from pilot_records where version='V4' order by id desc offset 7 limit 1"); await s.type(e, 16); await s.settle(1200); await s.hold(.5); await s.settle(600); s.mark('found'); await s.hold(.8);
     await tap(s, s.page.locator('tbody').getByText(e), { d: .45, wait: 1000 }); s.mark('hist'); await s.hold(2.4); await s.shot('terrain_fin'); } },
-  lumea: { ...V, async play(s) {
+  lumea: { gl: true, ...V, async play(s) {
     await warm(s, '/pilot/tissue-records', { t: 1 }); await put(s, 300, 800); s.start(); await s.go(1.4, { to: [980, 420], arc: 90, e: 'soft' }); await s.rect('kpi', 'main'); 
     await tap(s, s.page.locator('tbody').getByText(/^LOR-/), { i: 1, d: .5, wait: 1000 }); s.mark('hist'); await s.hold(2.6); await s.shot('lumea_fin'); } },
   facture: { ...V, vh: 960, async play(s) {
     await warm(s, '/pilot/facture'); await put(s, 1100, 800); s.start(); await s.hold(.4); const free = await s.gate('**/api/facture/**'); const inp = s.page.locator('input[type=file]').first(); s.mark('drop');
     for (const f of ['A_VIDE_decembre', 'TVC_decembre', 'REPETEUR_decembre', 'DIAG_WIFI_decembre', 'QUESTIONS_decembre', 'INTERVENTION_decembre']) { await inp.setInputFiles(F(f + '.xlsx')); await s.settle(120); await s.hold(.2); } await s.shot('facture_1'); await s.hold(.3);
     const g = s.page.locator('button', { hasText: 'GÉNÉRER LA FACTURE' }); await rects(s, { gen: [g] }); await tap(s, g, { d: .5 }); s.mark('gen'); await s.hold(.9); await s.shot('facture_2'); free(); await s.settle(9000); s.mark('done'); await s.hold(.5); await roll(s, 'table', { off: 190 }); await s.hold(2.2); await s.shot('facture_fin'); } },
-  contest: { ...V, vh: 980, async play(s) {
+  contest: { gl: true, ...V, vh: 980, async play(s) {
     await warm(s, '/pilot/contestation'); await put(s, 1200, 940); s.start(); await s.hold(.35); const free = await s.gate('**/api/contestation/**'); const inp = s.page.locator('input[type=file]'); for (let i = 0; i < 4; i++) await s.rect('slot' + i, '[class*="Contestation"][class*="__dropBtn"]', i);
     for (const [i, f] of ['Global_decembre', 'Facture_decembre', 'Controle_CA', 'Etat_VF'].entries()) { await inp.nth(i).setInputFiles(F(f + '.xlsx')); await s.settle(150); s.mark('file'); await s.hold(.4); } await s.shot('contest_1');
     const g = s.page.locator('button', { hasText: 'Générer la contestation' }); await rects(s, { gen: [g] }); await tap(s, g, { d: .5 }); s.mark('gen'); await s.hold(.7); free(); await s.settle(3000); s.mark('done'); await s.hold(.4); await roll(s, '[class*="__results"]', { off: 90 }); await s.hold(2.2); await s.shot('contest_fin'); } },
@@ -95,7 +96,7 @@ const film = {
     await warm(s, '/admin/eps-tracer'); await put(s, 1100, 800); s.start(); await s.hold(.4); await tap(s, 'textarea', { d: .4 }); const e = EPS(); const list = Array.from({ length: 48 }, (_, k) => e[(k * 11 + 5) % e.length]).concat(['EPS-999001', 'EPS-999014']);
     for (let k = 0; k < 10; k++) { await s.page.keyboard.insertText(list.slice(k * 5, k * 5 + 5).join('\n') + '\n'); await s.hold(.07); } s.mark('pasted'); await s.hold(.25); await tap(s, s.page.locator('button', { hasText: 'Tracer' }), { d: .45, wait: 1800 }); s.mark('done'); await s.hold(1.2); await s.shot('tracer_1');
     await s.page.evaluate(() => { let b = null, m = 0; for (const x of document.querySelectorAll('*')) { const d = x.scrollHeight - x.clientHeight; if (d > m && /auto|scroll/.test(getComputedStyle(x).overflowY)) { m = d; b = x; } } window.__sc = b || document.scrollingElement; }); const m = await s.page.evaluate(() => __sc.scrollHeight - __sc.clientHeight); await s.frames(1.1, k => s.page.evaluate(y => { __sc.scrollTop = y; }, Math.min(m, 620) * (k * k * (3 - 2 * k)))); await s.hold(1.4); await s.shot('tracer_fin'); } },
-  strategic: { as: 'Nora', ...V, async play(s) {
+  strategic: { gl: true, as: 'Nora', ...V, async play(s) {
     await s.open('/admin/strategic'); await s.settle(4000); await s.skip(1); await s.settle(2500); await s.skip(1.2); await put(s, 1000, 520); s.start(); await s.hold(.4); await s.rect('view', 'canvas'); await s.page.mouse.down(); await s.go(2.6, { to: [430, 440], arc: 30, e: 'soft' }); await s.page.mouse.up(); await s.go(.5, { to: [720, 520] }); await s.hold(1.4); await s.shot('strategic_fin'); } },
   inspect: { as: 'Nora', ...V, async play(s) { await warm(s, '/admin/check'); await put(s, 900, 700); s.start(); await s.hold(.3); const e = EPS(); await tap(s, 'input[placeholder*="Tapez"]', { d: .35 }); await s.type(e[3], 22); await tap(s, s.page.locator('button', { hasText: /RECHERCHER|Rechercher/ }), { d: .3, wait: 1500 }); s.mark('done'); await s.hold(2.4); await s.shot('inspect_fin'); } },
   omni: { as: 'Nora', ...V, async play(s) { await warm(s, '/admin/data'); await put(s, 800, 700); s.start(); await s.hold(.3); await lux(s, '[class*="LuxSelect"][class*="__trigger"]', 'SAV fibre', { d: .35, wait: 1200 }); s.mark('done'); await s.hold(2.2); await s.shot('omni_fin'); } },
