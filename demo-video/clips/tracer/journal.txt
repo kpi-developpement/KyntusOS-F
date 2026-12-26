@@ -1,6 +1,4 @@
 page: Permissions policy violation: unload is not allowed in this document.
-taille 2880 x 1960
-60 images, 1912 ms/image
-120 images, 2146 ms/image
-180 images, 2223 ms/image
-tracer 181 images
+taille 2880 x 2640
+60 images, 392 ms/image
+tracer 112 images

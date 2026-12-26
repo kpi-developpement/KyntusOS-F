@@ -1,4 +1,4 @@
 page: Permissions policy violation: unload is not allowed in this document.
-taille 2880 x 1800
-60 images, 2467 ms/image
+taille 2880 x 2080
+60 images, 496 ms/image
 archive 104 images

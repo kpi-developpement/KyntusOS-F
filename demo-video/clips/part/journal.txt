@@ -1,5 +1,4 @@
 page: Permissions policy violation: unload is not allowed in this document.
 taille 2880 x 1800
-pageerror: TypeError: Cannot read properties of undefined (reading 'toLocaleString')
-60 images, 1105 ms/image
-part 93 images
+60 images, 463 ms/image
+part 114 images

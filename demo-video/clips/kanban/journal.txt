@@ -1,4 +1,4 @@
 page: Permissions policy violation: unload is not allowed in this document.
 taille 2880 x 1800
-60 images, 1944 ms/image
+60 images, 436 ms/image
 kanban 114 images
