@@ -13,12 +13,14 @@ const ease = { lin: t => t, io: t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/
 
 const psql = q => execFileSync('psql', ['-h', '127.0.0.1', '-U', 'demo', 'demo', '-tAc', q], { env: { ...process.env, PGPASSWORD: 'demo' } }).toString().trim();
 for (const q of o.before || []) psql(q);
+if (o.sync) { await fetch('http://127.0.0.1:8082/api/bytel/sync?period=2026_M12', { method: 'POST' }); for (let i = 0; i < 400; i++) { const r = await (await fetch('http://127.0.0.1:8082/api/bytel/sync/status?period=2026_M12')).json(); if (!/EN_/.test(r.statut)) { console.log('source', r.statut); break; } await new Promise(q => setTimeout(q, 500)); } }
 const USER = o.as ? psql(`select json_build_object('id',id,'username',username,'role',role,'active',active,'permissions',permissions) from users where username='${o.as}'`) : null;
 const browser = await chromium.launch({ channel: 'chrome', headless: true, env: { ...process.env, LANG: 'fr_FR.UTF-8', LANGUAGE: 'fr_FR' }, args: ['--lang=fr-FR', '--hide-scrollbars', '--force-color-profile=srgb', '--font-render-hinting=none', '--disable-lcd-text', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const ctx = await browser.newContext({ viewport: { width: o.vw, height: o.vh }, deviceScaleFactor: o.dpr, locale: 'fr-FR', timezoneId: 'Africa/Casablanca', reducedMotion: 'no-preference' });
 await ctx.addInitScript({ path: path.join(HERE, 'vclock.js') });
 await ctx.addInitScript(u => { try { sessionStorage.setItem('kx-loader-seen', '1'); if (u && !localStorage.getItem('kyntus_user')) localStorage.setItem('kyntus_user', u); } catch (e) {} }, USER);
-await ctx.route(u => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname) && /^http/.test(u.protocol), r => { console.log('bloqué', new URL(r.request().url()).hostname); r.abort(); });
+const ASSETS = /^(raw\.githack\.com|cdn\.jsdelivr\.net|raw\.githubusercontent\.com)$/; // décor 3D public (HDR, police)
+await ctx.route(u => !ASSETS.test(u.hostname) && !/^(127\.0\.0\.1|localhost)$/.test(u.hostname) && /^http/.test(u.protocol), r => { console.log('bloqué', new URL(r.request().url()).hostname); r.abort(); });
 const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page);
 page.on('console', m => { if (m.type() === 'error') console.log('page:', m.text().slice(0, 200)); });
 page.on('pageerror', e => console.log('pageerror:', String(e).slice(0, 200)));

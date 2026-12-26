@@ -21,7 +21,7 @@ FE, BE = DST + '/frontend/src', DST + '/Workflow/src/main/java/com/kyntus/Workfl
 R = [(r'Kyntus', 'Orvane'), (r'KYNTUS', 'ORVANE'), (r'TISSEO', 'LUMEA'), (r'Tisseo', 'Lumea'), (r'TISSUE', 'LUMEA'), (r'(?<![A-Za-z])Tissue(?![A-Za-z])', 'Lumea'),
      (r'BYTEL', 'TELVO'), (r'(?<![A-Za-z])Bytel(?![A-Za-z])', 'Telvo'), (r'telenco', 'fixation'), (r'TELENCO', 'FIXATION'), (r'CATT LOG', 'LOGEMENT'), (r'MF-3762-6DKT', 'RX-4410-2ABC'),
      (r'EPS-0016243542', 'EPS-204817'), (r'EPS-0016677821', 'EPS-204903'), (r'EPS-M002973905', 'EPS-205126'), (r'EPS-0021045162', 'EPS-204817'),
-     (r'<b>Port 8082</b>', '<b>En ligne</b>'), (r'http://10\.10\.10\.25', 'http://127.0.0.1'), (r'http://localhost:8741', '#'), (r'elabdi', 'nora')]
+     (r'<b>Port 8082</b>', '<b>En ligne</b>'), (r'http://10\.10\.10\.25', 'http://127.0.0.1'), (r'http://localhost:8741', '#'), (r'elabdi', 'nora'), (r'FIBRE_OUJDA_PHASE_1', 'FIBRE_PHASE_1'), (r'l&apos;API Gringotts', 'l&apos;API partenaire'), (r"l'API Gringotts", "l'API partenaire")]
 for p in list(walk(FE, ('.tsx', '.ts'))) + [DST + '/frontend/next.config.ts']:
     s = o = rd(p)
     for a, b in R: s = re.sub(a, b, s)
